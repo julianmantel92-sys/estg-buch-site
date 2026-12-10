@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="100%" height="100%" style="background-color: #ffffff; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0284c7"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Title & Subtitle -->
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="700" fill="#0f172a">Das gesetzliche Ermittlungsschema der Einkommensteuer (§ 2 EStG)</text>
+  <text x="480" y="64" text-anchor="middle" font-size="13" font-weight="400" fill="#64748b">Stufenweise Überleitung von den sieben Einkunftsarten zum zu versteuernden Einkommen (zvE)</text>
+
+  <!-- Flow Lines -->
+  <!-- Box 1 -> Box 2 -->
+  <line x1="480" y1="170" x2="480" y2="215" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Box 2 -> Box 3 Left (Einkommen) -->
+  <path d="M 380 280 L 260 280 L 260 335" fill="none" stroke="#0284c7" stroke-width="2" marker-end="url(#arrow-blue)"/>
+
+  <!-- Decision Badge Left -->
+  <rect x="270" y="269" width="80" height="22" rx="4" fill="#e0f2fe"/>
+  <text x="310" y="284" text-anchor="middle" font-size="10" font-weight="700" fill="#0369a1">ABZÜGE</text>
+
+  <!-- Box 2 -> Box 4 Right (zvE) -->
+  <path d="M 580 280 L 700 280 L 700 335" fill="none" stroke="#10b981" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <!-- Decision Badge Right -->
+  <rect x="610" y="269" width="80" height="22" rx="4" fill="#d1fae5"/>
+  <text x="650" y="284" text-anchor="middle" font-size="10" font-weight="700" fill="#047857">TARIFBASIS</text>
+
+  <!-- Box 1: Stufe 1 (Top Card) -->
+  <g filter="url(#shadow)">
+    <rect x="250" y="95" width="460" height="75" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="480" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">1. Stufe: Die 7 Einkunftsarten (§ 2 Abs. 1 &amp; 2 EStG)</text>
+    <text x="480" y="148" text-anchor="middle" font-size="12" fill="#475569">Gewinneinkünfte (Gewinn §§ 4–7k) vs. Überschusseinkünfte (Überschuss §§ 8–9a)</text>
+  </g>
+
+  <!-- Box 2: Stufe 2 (Middle Card) -->
+  <g filter="url(#shadow)">
+    <rect x="260" y="225" width="440" height="90" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+    <text x="480" y="255" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">2. Stufe: Summe (SdE) &amp; Gesamtbetrag der Einkünfte (GdE)</text>
+    <text x="480" y="278" text-anchor="middle" font-size="12" fill="#1e40af">Verrechnung horizontaler &amp; vertikaler Salden (§ 2 Abs. 3 EStG; Beachte § 2a EStG)</text>
+    <text x="480" y="298" text-anchor="middle" font-size="11" font-weight="600" fill="#3b82f6">Kürzung um Altersentlastung (§ 24a) &amp; Alleinerziehende (§ 24b) = GdE</text>
+  </g>
+
+  <!-- Box 3: Einkommen (Left Result Card) -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="345" width="380" height="150" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+    <rect x="90" y="360" width="160" height="22" rx="4" fill="#e0f2fe"/>
+    <text x="170" y="375" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">PERSONENBEZOGENE ABZÜGE</text>
+    <text x="90" y="405" font-size="16" font-weight="700" fill="#0c4a6e">Einkommen (§ 2 Abs. 4 EStG)</text>
+    <text x="90" y="428" font-size="12" fill="#0369a1">GdE vermindert um Sonderausgaben (§ 10) &amp; agBel (§ 33)</text>
+    <rect x="90" y="442" width="340" height="38" rx="6" fill="#ffffff" stroke="#bae6fd" stroke-width="1"/>
+    <text x="260" y="466" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">Einkommen = GdE ./. Sonderausgaben ./. agBel</text>
+  </g>
+
+  <!-- Box 4: zvE (Right Result Card) -->
+  <g filter="url(#shadow)">
+    <rect x="510" y="345" width="380" height="150" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+    <rect x="530" y="360" width="160" height="22" rx="4" fill="#d1fae5"/>
+    <text x="610" y="375" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">STEUERLICHE BEMESSUNGSBASIS</text>
+    <text x="530" y="405" font-size="16" font-weight="700" fill="#064e3b">Zu versteuerndes Einkommen (zvE)</text>
+    <text x="530" y="428" font-size="12" fill="#047857">Einkommen ./. Kinderfreibetrag (§ 32 Abs. 6 EStG)</text>
+    <rect x="530" y="442" width="340" height="38" rx="6" fill="#ffffff" stroke="#a7f3d0" stroke-width="1"/>
+    <text x="700" y="466" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">zvE (§ 2 Abs. 5 EStG) → Basis für Tarif (§ 32a)</text>
+  </g>
+
+  <!-- Footer note -->
+  <text x="480" y="525" text-anchor="middle" font-size="11" font-style="italic" fill="#64748b">Hinweis: Kapitalerträge mit Abgeltungsteuer (§ 32d Abs. 1, § 43 Abs. 5) sind nach § 2 Abs. 5b EStG nicht einzubeziehen.</text>
+</svg>
+

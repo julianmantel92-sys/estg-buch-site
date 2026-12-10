@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1%-Regelung vs. Fahrtenbuch-Vergleichsrechner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-light: rgba(99, 102, 241, 0.08);
+      --secondary: #1e293b;
+      --bg: #ffffff;
+      --text: #343a40;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.08);
+      --warning: #f59e0b;
+      --warning-light: rgba(245, 158, 11, 0.08);
+      --danger: #ef4444;
+      --danger-light: rgba(239, 68, 68, 0.08);
+      --sky: #0284c7;
+      --sky-light: rgba(2, 132, 199, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: transparent;
+      padding: 10px;
+      line-height: 1.5;
+    }
+
+    .widget-container {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      padding: 24px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .widget-header {
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .widget-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .widget-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-layout {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+
+    /* Form Styles */
+    .inputs-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    input[type="number"], select {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    /* Results Styles */
+    .results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .comparison-card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      background: #f8fafc;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .comparison-card.recommended {
+      border-color: var(--success);
+      background: var(--success-light);
+    }
+
+    .recommendation-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--success);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .benefit-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .benefit-row.total {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--secondary);
+      border-top: 1px dashed var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    .savings-alert {
+      background: var(--sky-light);
+      border: 1px solid rgba(2, 132, 199, 0.15);
+      color: var(--sky);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .law-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="widget-container">
+    <div class="widget-header">
+      <div class="widget-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        1%-Regelung vs. Fahrtenbuch-Rechner
+      </div>
+      <div class="widget-subtitle">
+        Trage deine Fahrzeugdaten ein, um den monatlichen und jährlichen geldwerten Vorteil zu vergleichen.
+      </div>
+    </div>
+
+    <div class="grid-layout">
+      <!-- Input Panel -->
+      <div class="inputs-panel">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="blp">Bruttolistenpreis (BLP) in EUR</label>
+            <input type="number" id="blp" value="60000" step="1000">
+          </div>
+          <div class="form-group">
+            <label for="propulsion">Antriebsart (EStG-Faktor)</label>
+            <select id="propulsion">
+              <option value="1.0">Verbrenner (1,0%)</option>
+              <option value="0.5">Hybrid / Elektro &gt; 100k EUR (0,5%)</option>
+              <option value="0.25" selected>Elektro &le; 100k EUR ab 07/2025 (0,25%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="distance">Wohnung-Arbeit (km)</label>
+            <input type="number" id="distance" value="20" min="0">
+          </div>
+          <div class="form-group">
+            <label for="commute-type">Versteuerung Wegezeiten</label>
+            <select id="commute-type">
+              <option value="pauschal">Pauschal (0,03% / km / Monat)</option>
+              <option value="einzel">Einzelbewertung (0,002% / km / Fahrt)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="trips-group" class="form-group" style="display: none;">
+          <label for="trips">Anzahl Fahrten Wohnung-Arbeit pro Monat</label>
+          <input type="number" id="trips" value="10" min="0" max="15">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="afa-costs">Jährliche AfA / Leasingrate (EUR)</label>
+            <input type="number" id="afa-costs" value="8000" min="0" step="500">
+          </div>
+          <div class="form-group">
+            <label for="running-costs">Laufende Kosten p.a. ohne AfA (EUR)</label>
+            <input type="number" id="running-costs" value="4000" min="0" step="250">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="total-km">Gesamte Fahrleistung p.a. (km)</label>
+          <input type="number" id="total-km" value="25000" step="1000">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="private-km">Davon private Kilometer p.a. (km)</label>
+            <input type="number" id="private-km" value="5000" step="500">
+          </div>
+          <div class="form-group">
+            <label for="commute-km">Davon Pendelkilometer p.a. (km)</label>
+            <input type="number" id="commute-km" value="7200" step="100">
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="results-panel">
+        <!-- 1% Rule Card -->
+        <div class="comparison-card" id="card-1percent">
+          <div class="recommendation-badge" id="badge-1percent" style="display: none;">Empfohlen</div>
+          <div class="card-title">
+            <span>1%-Pauschalmethode</span>
+            <span class="law-note">§ 8 Abs. 2 Satz 2 & 3 EStG</span>
+          </div>
+          <div class="benefit-row">
+            <span>Bemessungsgrundlage (reduziert):</span>
+            <span id="1p-bmg">15.000 EUR</span>
+          </div>
+          <div class="benefit-row">
+            <span>Privatnutzung (monatlich):</span>
+            <span id="1p-private">150 EUR</span>
+          </div>
+          <div class="benefit-row">
+            <span>Fahrten Wohnung-Arbeit (monatlich):</span>
+            <span id="1p-commute">90 EUR</span>
+          </div>
+          <div class="benefit-row" id="deckel-alert" style="display: none; color: var(--danger); font-weight: 500;">
+            <span>Kostendeckelung aktiv (R 8.1 LStR)</span>
+            <span>Ja</span>
+          </div>
+          <div class="benefit-row total">
+            <span>Monatlicher geldwerter Vorteil:</span>
+            <span id="1p-total-m">240 EUR</span>
+          </div>
+          <div class="benefit-row">
+            <span>Jährlicher geldwerter Vorteil:</span>
+            <span id="1p-total-a">2.880 EUR</span>
+          </div>
+        </div>
+
+        <!-- Fahrtenbuch Card -->
+        <div class="comparison-card" id="card-fb">
+          <div class="recommendation-badge" id="badge-fb" style="display: none;">Empfohlen</div>
+          <div class="card-title">
+            <span>Fahrtenbuch-Methode</span>
+            <span class="law-note">§ 8 Abs. 2 Satz 4 EStG</span>
+          </div>
+          <div class="benefit-row">
+            <span>Fahrzeug-Kostensatz:</span>
+            <span id="fb-cost-rate">0,48 EUR/km</span>
+          </div>
+          <div class="benefit-row">
+            <span>Privatnutzung (jährlich):</span>
+            <span id="fb-private-a">2.400 EUR</span>
+          </div>
+          <div class="benefit-row">
+            <span>Fahrten Wohnung-Arbeit (jährlich):</span>
+            <span id="fb-commute-a">3.456 EUR</span>
+          </div>
+          <div class="benefit-row total">
+            <span>Jährlicher geldwerter Vorteil:</span>
+            <span id="fb-total-a">5.856 EUR</span>
+          </div>
+          <div class="benefit-row">
+            <span>Monatlicher geldwerter Vorteil:</span>
+            <span id="fb-total-m">488 EUR</span>
+          </div>
+        </div>
+
+        <!-- Savings summary -->
+        <div class="savings-alert" id="savings-alert">
+          Die 1%-Regelung spart 2.976 EUR p.a. gegenüber dem Fahrtenbuch!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Elements
+    const blpInput = document.getElementById('blp');
+    const propulsionInput = document.getElementById('propulsion');
+    const distanceInput = document.getElementById('distance');
+    const commuteTypeInput = document.getElementById('commute-type');
+    const tripsGroup = document.getElementById('trips-group');
+    const tripsInput = document.getElementById('trips');
+    const afaCostsInput = document.getElementById('afa-costs');
+    const runningCostsInput = document.getElementById('running-costs');
+    const totalKmInput = document.getElementById('total-km');
+    const privateKmInput = document.getElementById('private-km');
+    const commuteKmInput = document.getElementById('commute-km');
+
+    const disp1pBmg = document.getElementById('1p-bmg');
+    const disp1pPrivate = document.getElementById('1p-private');
+    const disp1pCommute = document.getElementById('1p-commute');
+    const disp1pTotalM = document.getElementById('1p-total-m');
+    const disp1pTotalA = document.getElementById('1p-total-a');
+    const deckelAlert = document.getElementById('deckel-alert');
+
+    const dispFbCostRate = document.getElementById('fb-cost-rate');
+    const dispFbPrivateA = document.getElementById('fb-private-a');
+    const dispFbCommuteA = document.getElementById('fb-commute-a');
+    const dispFbTotalA = document.getElementById('fb-total-a');
+    const dispFbTotalM = document.getElementById('fb-total-m');
+
+    const card1p = document.getElementById('card-1percent');
+    const cardFb = document.getElementById('card-fb');
+    const badge1p = document.getElementById('badge-1percent');
+    const badgeFb = document.getElementById('badge-fb');
+    const savingsAlert = document.getElementById('savings-alert');
+
+    commuteTypeInput.addEventListener('change', () => {
+      if (commuteTypeInput.value === 'einzel') {
+        tripsGroup.style.display = 'flex';
+      } else {
+        tripsGroup.style.display = 'none';
+      }
+      calculate();
+    });
+
+    // Auto-update commute km based on distance
+    distanceInput.addEventListener('input', () => {
+      const dist = parseFloat(distanceInput.value) || 0;
+      // standard commute days estimated at 180 p.a. for standard logbook
+      commuteKmInput.value = Math.round(dist * 2 * 180);
+      calculate();
+    });
+
+    [blpInput, propulsionInput, tripsInput, afaCostsInput, runningCostsInput, totalKmInput, privateKmInput, commuteKmInput].forEach(el => {
+      el.addEventListener('input', calculate);
+    });
+
+    function calculate() {
+      // Inputs
+      const blp = parseFloat(blpInput.value) || 0;
+      const factor = parseFloat(propulsionInput.value) || 1.0;
+      const distance = parseFloat(distanceInput.value) || 0;
+      const commuteType = commuteTypeInput.value;
+      const trips = parseFloat(tripsInput.value) || 0;
+      const afaCosts = Math.max(0, parseFloat(afaCostsInput.value) || 0);
+      const runningCosts = Math.max(0, parseFloat(runningCostsInput.value) || 0);
+      // § 6 Abs. 1 Nr. 4 S. 3 Nr. 3-5 EStG: Im Fahrtenbuch wird nur die AfA/Leasingrate geviertelt bzw. halbiert!
+      const actualCostsFahrtenbuch = afaCosts * factor + runningCosts;
+      // R 8.1 Abs. 9 Nr. 1 S. 8 LStR: Bei der Kostendeckelung zählen stets 100 % der tatsächlichen Arbeitgeber-Gesamtkosten (volle AfA)!
+      const actualCostsDeckelung = afaCosts + runningCosts;
+      const totalKm = parseFloat(totalKmInput.value) || 1;
+      const privateKm = parseFloat(privateKmInput.value) || 0;
+      const commuteKm = parseFloat(commuteKmInput.value) || 0;
+
+      // 1. 1%-Rule calculations (erst vollen BLP auf volle 100 EUR abrunden, dann Faktor 0,25/0,5/1,0)
+      const effectiveFactor = (factor === 0.25 && blp > 100000) ? 0.5 : factor;
+      const bmg = Math.floor(blp / 100) * 100 * effectiveFactor;
+      disp1pBmg.textContent = bmg.toLocaleString('de-DE') + ' EUR' + (factor === 0.25 && blp > 100000 ? ' (0,5 % da BLP > 100k!)' : '');
+
+      const privateMonthly = Math.round(bmg * 0.01 * 100) / 100;
+      disp1pPrivate.textContent = privateMonthly.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR';
+
+      let commuteMonthly = 0;
+      if (commuteType === 'pauschal') {
+        commuteMonthly = Math.round(bmg * 0.0003 * distance * 100) / 100;
+      } else {
+        const cappedTrips = Math.min(15, Math.max(0, trips)); // max. 180 Tage/Jahr = 15/Monat (BMF 04.04.2018)
+        commuteMonthly = Math.round(bmg * 0.00002 * distance * cappedTrips * 100) / 100; // 0,002 % = 0.00002!
+      }
+      disp1pCommute.textContent = commuteMonthly.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR';
+
+      let totalMonthly1p = privateMonthly + commuteMonthly;
+      let totalAnnual1p = totalMonthly1p * 12;
+
+      // Kostendeckelung check (stets gegen volle Arbeitgeber-Gesamtkosten inkl. voller AfA!)
+      if (totalAnnual1p > actualCostsDeckelung) {
+        totalAnnual1p = actualCostsDeckelung;
+        totalMonthly1p = Math.round((actualCostsDeckelung / 12) * 100) / 100;
+        deckelAlert.style.display = 'flex';
+      } else {
+        deckelAlert.style.display = 'none';
+      }
+
+      disp1pTotalM.textContent = totalMonthly1p.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR';
+      disp1pTotalA.textContent = totalAnnual1p.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' EUR';
+
+      // 2. Fahrtenbuch calculations (inkl. geviertelte/halbierte AfA nach § 6 Abs. 1 Nr. 4 S. 3 EStG)
+      const actualCostsFbEff = afaCosts * effectiveFactor + runningCosts;
+      const costRate = totalKm > 0 ? actualCostsFbEff / totalKm : 0;
+      dispFbCostRate.textContent = costRate.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 4 }) + ' EUR/km';
+
+      const privateAnnualFb = Math.round(privateKm * costRate);
+      const commuteAnnualFb = Math.round(commuteKm * costRate);
+      const totalAnnualFb = privateAnnualFb + commuteAnnualFb;
+      const totalMonthlyFb = Math.round(totalAnnualFb / 12);
+
+      dispFbPrivateA.textContent = privateAnnualFb.toLocaleString('de-DE') + ' EUR';
+      dispFbCommuteA.textContent = commuteAnnualFb.toLocaleString('de-DE') + ' EUR';
+      dispFbTotalA.textContent = totalAnnualFb.toLocaleString('de-DE') + ' EUR';
+      dispFbTotalM.textContent = totalMonthlyFb.toLocaleString('de-DE') + ' EUR';
+
+      // Recommendation
+      card1p.classList.remove('recommended');
+      cardFb.classList.remove('recommended');
+      badge1p.style.display = 'none';
+      badgeFb.style.display = 'none';
+
+      if (totalAnnual1p < totalAnnualFb) {
+        card1p.classList.add('recommended');
+        badge1p.style.display = 'block';
+        const diff = totalAnnualFb - totalAnnual1p;
+        savingsAlert.textContent = `Die 1%-Regelung spart ${diff.toLocaleString('de-DE')} EUR p.a. gegenüber dem Fahrtenbuch!`;
+        savingsAlert.style.backgroundColor = 'var(--success-light)';
+        savingsAlert.style.borderColor = 'rgba(16, 185, 129, 0.15)';
+        savingsAlert.style.color = 'var(--success)';
+      } else {
+        cardFb.classList.add('recommended');
+        badgeFb.style.display = 'block';
+        const diff = totalAnnual1p - totalAnnualFb;
+        savingsAlert.textContent = `Die Fahrtenbuch-Methode spart ${diff.toLocaleString('de-DE')} EUR p.a. gegenüber der 1%-Regelung!`;
+        savingsAlert.style.backgroundColor = 'var(--success-light)';
+        savingsAlert.style.borderColor = 'rgba(16, 185, 129, 0.15)';
+        savingsAlert.style.color = 'var(--success)';
+      }
+    }
+
+    // Initial run
+    calculate();
+
+    // Auto-Resize via postMessage
+    function sendHeight() {
+      const height = document.documentElement.scrollHeight || document.body.scrollHeight;
+      window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+    }
+    window.addEventListener('load', sendHeight);
+    window.addEventListener('resize', sendHeight);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(sendHeight).observe(document.body);
+    new MutationObserver(sendHeight).observe(document.body, { attributes: true, childList: true, subtree: true });
+  </script>
+</body>
+</html>

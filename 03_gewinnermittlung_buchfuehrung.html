@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>3&nbsp; Steuerliche Gewinnermittlung, Buchführungspflicht und Betriebsausgabenabzug – Einkommensteuerrecht (EStG)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./04__selbstaendige_arbeit_18_estg.html" rel="next">
+<link href="./02_gewerbebetrieb_veraeusserung.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0a0bae3333c019e7294b8a0c69903e74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="site_libs/quarto-contrib/quarto-project/moodle/drag.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02_gewerbebetrieb_veraeusserung.html">Gewerbebetrieb &amp; Gewinnermittlung</a></li><li class="breadcrumb-item"><a href="./03_gewinnermittlung_buchfuehrung.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Steuerliche Gewinnermittlung, Buchführungspflicht und Betriebsausgabenabzug</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Einkommensteuerrecht (EStG)</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Suchen"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Einkommensteuerrecht — Themenübersicht</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Grundlagen der Einkommensteuer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_steuerpflicht.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Die persönliche Steuerpflicht und das System der Einkommensermittlung</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Gewerbebetrieb &amp; Gewinnermittlung</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_gewerbebetrieb_veraeusserung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Einkünfte aus Gewerbebetrieb, Veräußerungstatbestände und Teileinkünfteverfahren</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_gewinnermittlung_buchfuehrung.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Steuerliche Gewinnermittlung, Buchführungspflicht und Betriebsausgabenabzug</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Selbständige Arbeit &amp; Freie Berufe</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04__selbstaendige_arbeit_18_estg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Einkünfte aus selbständiger Arbeit nach § 18 EStG</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_01_Parnterschaft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Partnerschaftsgesellschaft (PartG / PartG mbB) &amp; Freie Berufe im Einkommensteuerrecht</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Nichtselbständige Arbeit &amp; Lohnsteuer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05__nicht_selbständige_Arbeit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Einkünfte aus nichtselbständiger Arbeit (§ 19 EStG) und Verlustausgleich (§ 2 Abs. 3 EStG)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_02_lohnsteuerabzug_elstam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Lohnsteuerabzugsverfahren, Steuerklassen, ELStAM &amp; Faktorverfahren (§§ 38–39f EStG)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_03_dienstwagenregelung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dienstwagenregelung</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Kapitalvermögen &amp; Abgeltungsteuer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_Einkünfte_aus_Kapitalvermögen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Einkünfte aus Kapitalvermögen (§ 20 EStG), Abgeltungsteuer (§ 32d EStG) und Teileinkünfteverfahren</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+   
+  <ul>
+  <li><a href="#steuerbilanzieller-gewinnbegriff-und-buchführungspflicht-nach-4-estg" id="toc-steuerbilanzieller-gewinnbegriff-und-buchführungspflicht-nach-4-estg" class="nav-link active" data-scroll-target="#steuerbilanzieller-gewinnbegriff-und-buchführungspflicht-nach-4-estg"><span class="header-section-number">3.1</span> Steuerbilanzieller Gewinnbegriff und Buchführungspflicht nach § 4 EStG</a>
+  <ul class="collapse">
+  <li><a href="#der-betriebsvermögensvergleich-nach-4-abs.-1-und-5-estg" id="toc-der-betriebsvermögensvergleich-nach-4-abs.-1-und-5-estg" class="nav-link" data-scroll-target="#der-betriebsvermögensvergleich-nach-4-abs.-1-und-5-estg"><span class="header-section-number">3.1.1</span> Der Betriebsvermögensvergleich nach § 4 Abs. 1 und § 5 EStG</a></li>
+  <li><a href="#buchführungspflichten-nach-140-141-ao-und-abgrenzung-zur-eür-4-abs.-3-estg" id="toc-buchführungspflichten-nach-140-141-ao-und-abgrenzung-zur-eür-4-abs.-3-estg" class="nav-link" data-scroll-target="#buchführungspflichten-nach-140-141-ao-und-abgrenzung-zur-eür-4-abs.-3-estg"><span class="header-section-number">3.1.2</span> Buchführungspflichten nach §§ 140, 141 AO und Abgrenzung zur EÜR (§ 4 Abs. 3 EStG)</a></li>
+  <li><a href="#nicht-abziehbare-betriebsausgaben-und-schuldzinsendeckelung-4-abs.-4a-und-abs.-5-estg" id="toc-nicht-abziehbare-betriebsausgaben-und-schuldzinsendeckelung-4-abs.-4a-und-abs.-5-estg" class="nav-link" data-scroll-target="#nicht-abziehbare-betriebsausgaben-und-schuldzinsendeckelung-4-abs.-4a-und-abs.-5-estg"><span class="header-section-number">3.1.3</span> Nicht abziehbare Betriebsausgaben und Schuldzinsendeckelung (§ 4 Abs. 4a und Abs. 5 EStG)</a></li>
+  </ul></li>
+  <li><a href="#methodischer-quick-check" id="toc-methodischer-quick-check" class="nav-link" data-scroll-target="#methodischer-quick-check"><span class="header-section-number">3.2</span> Methodischer Quick-Check</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<header class="custom-sticky-header">
+  <div class="header-container">
+    <div class="header-left">
+      <span class="course-badge">Praxis-Ratgeber</span>
+    </div>
+    <div class="header-center">
+      <span class="header-title">Erbrecht &amp; Nachfolgeplanung</span>
+    </div>
+    <div class="header-right">
+      <span class="header-semester">Stand: 2026</span>
+    </div>
+  </div>
+</header>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02_gewerbebetrieb_veraeusserung.html">Gewerbebetrieb &amp; Gewinnermittlung</a></li><li class="breadcrumb-item"><a href="./03_gewinnermittlung_buchfuehrung.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Steuerliche Gewinnermittlung, Buchführungspflicht und Betriebsausgabenabzug</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-gewinnermittlung" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Steuerliche Gewinnermittlung, Buchführungspflicht und Betriebsausgabenabzug</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Betriebsvermögensvergleich, Einnahmen-Überschuss-Rechnung, Buchführungspflichten nach AO/HGB sowie außerbilanzielle Korrekturen nach §§ 4, 5 EStG</em></p>
+<p>Während die Einkunftsartenvorschriften festlegen, <strong>ob</strong> gewerbliche, land- und forstwirtschaftliche oder freiberufliche Einkünfte vorliegen, regeln die §§ 4 und 5 EStG im Zusammenspiel mit §§ 140, 141 AO und dem Handelsgesetzbuch, <strong>wie</strong> der steuerliche Gewinn rechnerisch ermittelt wird und welche Aufwendungen außerbilanziell korrigiert werden müssen.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Querverweis im Vorlesungsbuch
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Die materiell-rechtliche Abgrenzung des Gewerbebetriebs (§ 15 EStG), die Verlustbeschränkung bei Kommanditisten (§ 15a EStG), die Veräußerungstatbestände (§§ 16, 17 EStG) sowie das Teileinkünfteverfahren (§§ 3 Nr. 40, 3c Abs. 2 EStG) finden Sie in <a href="./02_gewerbebetrieb_veraeusserung.html"><strong>Kapitel 2: Gewerbebetrieb, Veräußerungen &amp; Teileinkünfteverfahren</strong></a>.</p>
+</div>
+</div>
+<section id="steuerbilanzieller-gewinnbegriff-und-buchführungspflicht-nach-4-estg" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="steuerbilanzieller-gewinnbegriff-und-buchführungspflicht-nach-4-estg"><span class="header-section-number">3.1</span> Steuerbilanzieller Gewinnbegriff und Buchführungspflicht nach § 4 EStG</h2>
+<p>Die quantitative Bemessungsgrundlage der gewerblichen Einkünfte wird durch den steuerlichen Gewinnbegriff operationalisiert. Das Einkommensteuergesetz folgt dabei nach <span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 1 EStG: Gewinn ist der Unterschiedsbetrag zwischen dem Betriebsvermögen am Schluss des Wirtschaftsjahres und dem Betriebsvermögen am Schluss des vorangegangenen Wirtschaftsjahres, vermehrt um den Wert der Entnahmen und vermindert um den Wert der Einlagen.">§ 4 Abs. 1 Satz 1 EStG</span> der Reinvermögenszugangstheorie (Schanz-Dittel-Verfahren).</p>
+<section id="der-betriebsvermögensvergleich-nach-4-abs.-1-und-5-estg" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="der-betriebsvermögensvergleich-nach-4-abs.-1-und-5-estg"><span class="header-section-number">3.1.1</span> Der Betriebsvermögensvergleich nach § 4 Abs. 1 und § 5 EStG</h3>
+<p>Nach <span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 1 EStG: Steuerlicher Betriebsvermögensvergleich.">§ 4 Abs. 1 Satz 1 EStG</span> ist der Gewinn der Unterschiedsbetrag zwischen dem Betriebsvermögen am Schluss des Wirtschaftsjahres und dem Betriebsvermögen am Schluss des vorangegangenen Wirtschaftsjahres, vermehrt um den Wert der Entnahmen und vermindert um den Wert der Einlagen:</p>
+<p><span class="math display">\[\text{Gewinn} = \text{BV}_t - \text{BV}_{t-1} + \text{Entnahmen} - \text{Einlagen}\]</span></p>
+<ul>
+<li><strong>Entnahmen (<span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 2 EStG: Entnahmen sind alle Wirtschaftsgüter (Bargeld, Waren, Erzeugnisse, Nutzungen und Leistungen), die der Steuerpflichtige dem Betrieb für sich, für seinen Haushalt oder für andere betriebsfremde Zwecke im Laufe des Wirtschaftsjahres entnommen hat.">§ 4 Abs. 1 Satz 2 EStG</span>):</strong> Da Privataufwendungen nach <span class="law-tooltip" data-text="§ 12 Nr. 1 EStG: Nicht abziehbar sind die für den Haushalt des Steuerpflichtigen und für den Unterhalt seiner Familienangehörigen aufgewendeten Beträge.">§ 12 Nr. 1 EStG</span> das steuerliche Ergebnis nicht mindern dürfen, müssen Entnahmen dem Unterschiedsbetrag hinzugerechnet werden. Die Bewertung erfolgt grundsätzlich mit dem Teilwert (<span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 EStG: Entnahmen sind mit dem Teilwert anzusetzen.">§ 6 Abs. 1 Nr. 4 EStG</span>).</li>
+<li><strong>Einlagen (<span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 8 EStG: Einlagen sind alle Wirtschaftsgüter (Bareinzahlungen und sonstige Wirtschaftsgüter), die der Steuerpflichtige dem Betrieb im Laufe des Wirtschaftsjahres zugeführt hat.">§ 4 Abs. 1 Satz 8 EStG</span>):</strong> Private Zuführungen werden vom Unterschiedsbetrag abgezogen, um eine nicht steuerbare Zufuhr aus der Privatsphäre rechnerisch zu neutralisieren. Die Bewertung erfolgt nach <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 5 EStG: Einlagen sind mit dem Teilwert, maximal mit den fortgeführten Anschaffungskosten anzusetzen.">§ 6 Abs. 1 Nr. 5 EStG</span>.</li>
+<li><strong>Maßgeblichkeitsprinzip (<span class="law-tooltip" data-text="§ 5 Abs. 1 Satz 1 EStG: Bei Gewerbetreibenden, die auf Grund gesetzlicher Vorschriften verpflichtet sind, Bücher zu führen und regelmäßig Abschlüsse zu machen, ist für den Schluss des Wirtschaftsjahres das Betriebsvermögen anzusetzen, das nach den handelsrechtlichen Grundsätzen ordnungsmäßiger Buchführung auszuweisen ist.">§ 5 Abs. 1 Satz 1 EStG</span>):</strong> Für buchführungspflichtige Kaufleute ist die handelsrechtliche Rechnungslegung bindend für die Steuerbilanz, es sei denn, steuerliche Zwingend- oder Wahlrechte durchbrechen die Handelsbilanz (z. B. steuerliche AfA-Vorschriften oder steuerliche Abzugsverbote).</li>
+</ul>
+</section>
+<section id="buchführungspflichten-nach-140-141-ao-und-abgrenzung-zur-eür-4-abs.-3-estg" class="level3" data-number="3.1.2">
+<h3 data-number="3.1.2" class="anchored" data-anchor-id="buchführungspflichten-nach-140-141-ao-und-abgrenzung-zur-eür-4-abs.-3-estg"><span class="header-section-number">3.1.2</span> Buchführungspflichten nach §§ 140, 141 AO und Abgrenzung zur EÜR (§ 4 Abs. 3 EStG)</h3>
+<p>Die Art der Gewinnermittlung knüpft an das Vorliegen einer handels- oder steuerrechtlichen Buchführungspflicht an:</p>
+<ol type="1">
+<li><strong>Form- und Personenhandelsgesellschaften (<span class="law-tooltip" data-text="§ 140 AO: Wer nach anderen Gesetzen als den Steuergesetzen Bücher und Aufzeichnungen zu führen hat, die für die Besteuerung von Bedeutung sind, hat die Verpflichtungen, die ihm nach den anderen Gesetzen obliegen, auch für die Besteuerung zu erfüllen.">§ 140 AO</span> i. V. m. <span class="law-tooltip" data-text="§ 6 HGB: Formkaufmann.">§ 6 HGB</span>):</strong> Kapitalgesellschaften (GmbH, AG) und Personenhandelsgesellschaften (OHG, KG, GmbH &amp; Co.&nbsp;KG) sind kraft ihrer Rechtsform stets voll buchführungspflichtig nach <span class="law-tooltip" data-text="§ 238 Abs. 1 HGB: Buchführungspflicht.">§ 238 HGB</span>. Sie müssen zwingend nach <span class="law-tooltip" data-text="§ 5 Abs. 1 EStG: Betriebsvermögensvergleich für Kaufleute.">§ 5 Abs. 1 EStG</span> bilanzieren; eine Befreiung nach <span class="law-tooltip" data-text="§ 241a HGB befreit nur Einzelkaufleute von der handelsrechtlichen Buchführungspflicht, nicht Gesellschaften.">§ 241a HGB</span> scheidet bei Handelsgesellschaften von vornherein aus.</li>
+<li><strong>Einzelgewerbetreibende und Schwellenwertprüfung (<span class="law-tooltip" data-text="§ 241a HGB: Befreiung von der Pflicht zur Buchführung und Erstellung eines Inventars für Einzelkaufleute, die an zwei aufeinander folgenden Geschäftsjahren nicht mehr als 800.000 Euro Umsatzerlöse und 80.000 Euro Jahresüberschuss aufweisen.">§ 241a HGB</span> und <span class="law-tooltip" data-text="§ 141 Abs. 1 AO: Originäre Buchführungspflicht bei Überschreiten von 800.000 Euro Umsatz oder 80.000 Euro Gewinn.">§ 141 AO</span>):</strong>
+<ul>
+<li><em>Einzelkaufleute (e. K.):</em> Sind nach dem HGB grundsätzlich kaufmännisch buchführungspflichtig (§ 238 HGB). Sie sind jedoch nach <span class="law-tooltip" data-text="§ 241a HGB: Befreiung von der Buchführungspflicht bei Umsatz bis 800.000 € und Gewinn bis 80.000 €.">§ 241a HGB</span> gesetzlich von der Buchführung befreit, wenn ihr Gesamtumsatz <strong>höchstens 800.000 €</strong> und ihr Jahresüberschuss <strong>höchstens 80.000 €</strong> an zwei aufeinander folgenden Geschäftsjahren beträgt (Wahlrecht zur EÜR nach <span class="law-tooltip" data-text="§ 4 Abs. 3 EStG: Einnahmen-Überschuss-Rechnung.">§ 4 Abs. 3 EStG</span>).</li>
+<li><em>Kleingewerbetreibende (Nichtkaufleute nach <span class="law-tooltip" data-text="§ 1 Abs. 2 HGB: Gewerbebetrieb ohne kaufmännische Organisation ist kein Handelsgewerbe.">§ 1 Abs. 2 HGB</span> / GbR):</em> Unterliegen keinem Handelsregisterzwang und haben keine Buchführungspflicht nach HGB. Sie werden steuerlich erst dann nach <span class="law-tooltip" data-text="§ 141 Abs. 1 AO: Originäre steuerliche Buchführungspflicht.">§ 141 AO</span> bilanzierungspflichtig, wenn sie dieselben Schwellenwerte (<strong>Umsatz &gt; 800.000 €</strong> oder <strong>Gewinn &gt; 80.000 €</strong>) überschreiten und das Finanzamt sie gesondert dazu auffordert (<span class="law-tooltip" data-text="§ 141 Abs. 2 AO: Beginn ab dem Folge-Wirtschaftsjahr nach Bekanntgabe.">§ 141 Abs. 2 AO</span>).</li>
+</ul></li>
+<li><strong>Privilegierung der freien Berufe (<span class="law-tooltip" data-text="§ 18 EStG: Einkünfte aus selbständiger Arbeit.">§ 18 EStG</span>):</strong> Freiberufler sind niemals Kaufleute und fallen auch nicht unter <span class="law-tooltip" data-text="§ 141 AO erfasst nach seinem Wortlaut nur gewerbliche Unternehmer und Land- und Forstwirte.">§ 141 AO</span>. Sie dürfen ihren Gewinn unabhängig von Umsatz- und Gewinnhöhe stets vereinfacht nach <span class="law-tooltip" data-text="§ 4 Abs. 3 EStG: Einnahmen-Überschuss-Rechnung.">§ 4 Abs. 3 EStG</span> als Einnahmen-Überschuss-Rechnung (Zufluss-/Abflussprinzip nach <span class="law-tooltip" data-text="§ 11 Abs. 1, 2 EStG regelt das Zufluss- und Abflussprinzip bei Überschussrechnungen.">§ 11 EStG</span>) ermitteln.</li>
+</ol>
+<div id="fig-buchfuehrungspflicht" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-buchfuehrungspflicht-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/kapitel-15/buchfuehrungspflicht-pruefung.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-buchfuehrungspflicht-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;3.1: Zweistufiges Prüfungsschema zur Buchführungspflicht und Gewinnermittlung
+</figcaption>
+</figure>
+</div>
+<!-- Excalidraw-Quellcode: diagrams/kapitel-15/buchfuehrungspflicht-pruefung.excalidraw -->
+</section>
+<section id="nicht-abziehbare-betriebsausgaben-und-schuldzinsendeckelung-4-abs.-4a-und-abs.-5-estg" class="level3" data-number="3.1.3">
+<h3 data-number="3.1.3" class="anchored" data-anchor-id="nicht-abziehbare-betriebsausgaben-und-schuldzinsendeckelung-4-abs.-4a-und-abs.-5-estg"><span class="header-section-number">3.1.3</span> Nicht abziehbare Betriebsausgaben und Schuldzinsendeckelung (§ 4 Abs. 4a und Abs. 5 EStG)</h3>
+<p>Betriebsausgaben nach <span class="law-tooltip" data-text="§ 4 Abs. 4 EStG: Betriebsausgaben sind die Aufwendungen, die durch den Betrieb veranlasst sind.">§ 4 Abs. 4 EStG</span> mindern grundsätzlich den Gewinn. Der Katalog des <span class="law-tooltip" data-text="§ 4 Abs. 5 Satz 1 EStG: Die folgenden Betriebsausgaben dürfen den Gewinn nicht mindern...">§ 4 Abs. 5 EStG</span> durchbricht das objektive Nettoprinzip jedoch aus sozialpolitischen Gründen und zur Missbrauchsabwehr an der Grenze zur privaten Lebensführung:</p>
+<ul>
+<li><strong>Geschenke an Personen, die nicht Arbeitnehmer sind (<span class="law-tooltip" data-text="§ 4 Abs. 5 Satz 1 Nr. 1 EStG: Aufwendungen für Geschenke an Personen, die nicht Arbeitnehmer des Steuerpflichtigen sind, dürfen den Gewinn nicht mindern, wenn die Anschaffungs- oder Herstellungskosten der dem Empfänger im Wirtschaftsjahr zugewendeten Gegenstände insgesamt 50 Euro nicht übersteigen.">§ 4 Abs. 5 Satz 1 Nr. 1 EStG</span>):</strong> Geschenke bis maximal <strong>50 € netto</strong> (Freigrenze!) pro Empfänger und Wirtschaftsjahr sind abziehbar. Wird diese Grenze um auch nur einen Cent überschritten (z. B. 50,01 €), greift das <strong>Totalabzugsverbot</strong> (0 % Abzug).</li>
+<li><strong>Geschäftliche Bewirtung (<span class="law-tooltip" data-text="§ 4 Abs. 5 Satz 1 Nr. 2 EStG: Aufwendungen für die Bewirtung von Personen aus geschäftlichem Anlass dürfen den Gewinn nicht mindern, soweit sie 30 Prozent übersteigen und soweit sie nach der allgemeinen Verkehrsauffassung als unangemessen anzusehen sind.">§ 4 Abs. 5 Satz 1 Nr. 2 EStG</span>):</strong> Bewirtungsaufwendungen aus geschäftlichem Anlass sind lediglich zu <strong>70 %</strong> als Betriebsausgabe abziehbar; 30 % bleiben zwingend steuerlich unberücksichtigt. Voraussetzung ist ein schriftlicher, zeitnaher Nachweis (Ort, Tag, Teilnehmer, Anlass) und eine maschinell erstellte Rechnung.</li>
+<li><strong>Formelle Dokumentationspflicht (<span class="law-tooltip" data-text="§ 4 Abs. 7 EStG: Aufwendungen im Sinne des Absatzes 5 Satz 1 Nr. 1 bis 4, 6b und 7 müssen einzeln und getrennt von den sonstigen Betriebsausgaben aufgezeichnet werden. Soweit diese Aufwendungen nicht bereits nach Absatz 5 den Gewinn nicht mindern dürfen, bleiben sie bei der Gewinnermittlung unberücksichtigt, wenn sie nicht getrennt aufgezeichnet sind.">§ 4 Abs. 7 EStG</span>):</strong> Die genannten Aufwendungen müssen zwingend <strong>zeitnah und getrennt</strong> von den sonstigen Betriebsausgaben auf besonderen Konten verbucht werden. Bei Verletzung dieser Pflicht entfällt der Abzug selbst dann vollständig, wenn die Aufwendungen materiell abzugsfähig gewesen wären.</li>
+<li><strong>Schuldzinsenabzug bei Überentnahmen (<span class="law-tooltip" data-text="§ 4 Abs. 4a EStG: Schuldzinsen sind nach Maßgabe der folgenden Sätze nicht abziehbar, wenn Überentnahmen getätigt worden sind. Eine Überentnahme ist der Betrag, um den die Entnahmen die Summe aus Gewinn und Einlagen des Wirtschaftsjahres übersteigen.">§ 4 Abs. 4a EStG</span>):</strong> Werden für private Zwecke mehr Mittel entnommen als durch Gewinn und Einlagen erwirtschaftet wurden (Überentnahme), kürzt das Finanzamt den Zinsabzug typisierend um <strong>6 %</strong> der Überentnahme (Sockelfreibetrag: 2.050 €; Darlehen zur Finanzierung von Anlagevermögen bleiben voll geschützt).</li>
+</ul>
+<details><summary>💡 Deep Dive: Rechenbeispiele zu § 4 Abs. 1 (BV-Vergleich), § 4 Abs. 5 (Nicht abziehbare BA) und § 4 Abs. 4a (Überentnahmen)</summary>
+<ul>
+<li><p><strong>Fall 1 — Ermittlung des steuerlichen Gewinns nach § 4 Abs. 1 EStG:</strong> Einzelunternehmer E weist zum 31.12.2025 ein steuerliches Betriebsvermögen (Eigenkapital) von 180.000 € und zum 31.12.2026 von 230.000 € aus. Im Kalenderjahr 2026 tätigte E private Bar- und Sachentnahmen von 45.000 € und führte dem Geschäftskonto aus privaten Ersparnissen 15.000 € als Einlage zu.</p>
+<p><span class="math display">\[\begin{aligned}
+&amp; \text{Betriebsvermögen am 31.12.2026} &amp;&amp; 230.000\ \text{€} \\
+-\ &amp; \text{Betriebsvermögen am 31.12.2025} &amp;&amp; 180.000\ \text{€} \\
+\hline
+=\ &amp; \text{Vermögensmehrung (Unterschiedsbetrag)} &amp;&amp; \mathbf{+50.000\ \text{€}} \\
++\ &amp; \text{Hinzurechnung der Entnahmen (§ 4 Abs. 1 Satz 2 EStG)} &amp;&amp; +45.000\ \text{€} \\
+-\ &amp; \text{Kürzung der Einlagen (§ 4 Abs. 1 Satz 8 EStG)} &amp;&amp; -15.000\ \text{€} \\
+\hline
+=\ &amp; \mathbf{\text{Steuerlicher Gewinn (§ 4 Abs. 1 Satz 1 EStG)}} &amp;&amp; \mathbf{80.000\ \text{€}}
+\end{aligned}\]</span></p></li>
+<li><p><strong>Fall 2 — Außerbilanzielle Gewinnkorrektur nach § 4 Abs. 5 Satz 1 EStG:</strong> In der Gewinn- und Verlustrechnung eines bilanzierenden Kaufmanns sind als Betriebsaufwand gebucht:</p>
+<ol type="1">
+<li>Geschenk an Geschäftspartner A: Ein Bildband für 48 € (netto). <span class="math inline">\(\rightarrow\)</span> Liegt innerhalb der 50-€-Freigrenze des § 4 Abs. 5 Satz 1 Nr. 1 EStG: Voll abzugsfähig (<span class="math inline">\(48\ \text{€}\)</span>).</li>
+<li>Geschenk an Geschäftspartner B: Eine Luxus-Aktentasche für 75 € (netto). <span class="math inline">\(\rightarrow\)</span> Freigrenze überschritten: <strong>0 € abzugsfähig</strong>, der volle Aufwand von <span class="math inline">\(75\ \text{€}\)</span> muss dem Gewinn außerbilanziell hinzugerechnet werden.</li>
+<li>Bewirtung potenzieller Neukunden im Restaurant: Rechnungsbetrag 1.000 € (netto, ordnungsgemäß dokumentiert). <span class="math inline">\(\rightarrow\)</span> <span class="math inline">\(70\,\% = 700\ \text{€}\)</span> sind abziehbar, <span class="math inline">\(30\,\% = \mathbf{300\ \text{€}}\)</span> sind nach § 4 Abs. 5 Satz 1 Nr. 2 EStG nicht abziehbar und gewinnerhöhend zu korrigieren.</li>
+</ol>
+<p>Die gesamte außerbilanzielle Gewinnerhöhung beträgt: <span class="math display">\[\text{Außerbilanzielle Korrektur} = 75 + 300 = \mathbf{+375\ \text{€}}\]</span></p></li>
+<li><p><strong>Fall 3 — Schuldzinsenabzugsbeschränkung bei Überentnahmen (<span class="law-tooltip" data-text="§ 4 Abs. 4a Satz 1 EStG: Schuldzinsen sind nach Maßgabe der folgenden Sätze nicht abziehbar, wenn Überentnahmen getätigt worden sind. Eine Überentnahme ist der Betrag, um den die Entnahmen die Summe aus Gewinn und Einlagen des Wirtschaftsjahres übersteigen.">§ 4 Abs. 4a EStG</span>):</strong> Einzelunternehmerin M ermittelt für das Wirtschaftsjahr 2026 einen steuerlichen Gewinn nach <span class="law-tooltip" data-text="§ 4 Abs. 1 EStG: Gewinnermittlung durch Betriebsvermögensvergleich.">§ 4 Abs. 1 EStG</span> von 70.000 €. Sie tätigte Privateinlagen von 10.000 € und Privatentnahmen von 130.000 €. Kumulierte Über- oder Unterentnahmen aus Vorjahren bestehen nicht (Saldo 0 €). In der Gewinn- und Verlustrechnung sind insgesamt 8.500 € betriebliche Schuldzinsen als Aufwand verbucht, wovon 3.500 € auf ein langfristiges Darlehen zur Anschaffung einer Fertigungsanlage (Anlagevermögen) entfallen.</p>
+<p><em>Schritt 1: Ermittlung der Überentnahme des Wirtschaftsjahres:</em> <span class="math display">\[\begin{aligned}
+\text{Überentnahme} &amp;= \text{Entnahmen} - (\text{Gewinn} + \text{Einlagen}) \\
+&amp;= 130.000\ \text{€} - (70.000\ \text{€} + 10.000\ \text{€}) = 130.000 - 80.000 = \mathbf{50.000\ \text{€}}
+\end{aligned}\]</span></p>
+<p><em>Schritt 2: Typisierte Zinskürzung (6 % nach <span class="law-tooltip" data-text="§ 4 Abs. 4a Satz 3 EStG: Die nicht abziehbaren Schuldzinsen werden typisiert mit 6 Prozent der Überentnahme des Wirtschaftsjahres zuzüglich der Überentnahmen vorangegangener Wirtschaftsjahre ermittelt.">§ 4 Abs. 4a Satz 3 EStG</span>):</em> <span class="math display">\[\text{Kürzungsbetrag typisiert} = 0{,}06 \cdot 50.000\ \text{€} = \mathbf{3.000\ \text{€}}\]</span></p>
+<p><em>Schritt 3: Schutz des Anlagevermögens und gesetzliche Höchstbetragsdeckelung:</em></p>
+<ul>
+<li>Zinsen für das Investitionsdarlehen ins Anlagevermögen (<span class="math inline">\(3.500\ \text{€}\)</span>) bleiben nach <span class="law-tooltip" data-text="§ 4 Abs. 4a Satz 5 EStG: Bei der Ermittlung der anzusetzenden Schuldzinsen bleiben Schuldzinsen für Darlehen zur Finanzierung von Wirtschaftsgütern des Anlagevermögens unberücksichtigt.">§ 4 Abs. 4a Satz 5 EStG</span> vollständig vom Zinsabzugsverbot verschont.</li>
+<li>Verbleibende abzugsfähige Schuldzinsen (Betriebsmittel-/Kontokorrentkredite): <span class="math display">\[\text{Maßgebliche Schuldzinsen} = 8.500 - 3.500 = 5.000\ \text{€}\]</span></li>
+<li>Gesetzlicher Höchstbetrag nach Abzug des Sockelbetrags von 2.050 € (<span class="law-tooltip" data-text="§ 4 Abs. 4a Satz 4 EStG: Der Hinzurechnungsbetrag ist höchstens der um 2.050 Euro verminderte Betrag der im Wirtschaftsjahr angefallenen maßgeblichen Schuldzinsen.">§ 4 Abs. 4a Satz 4 EStG</span>): <span class="math display">\[\text{Höchstbetrag} = 5.000\ \text{€} - 2.050\ \text{€} = \mathbf{2.950\ \text{€}}\]</span></li>
+</ul>
+<p><em>Schritt 4: Außerbilanzielle Hinzurechnung und steuerlicher Endgewinn:</em></p>
+<ul>
+<li>Da der gesetzliche Höchstbetrag (<span class="math inline">\(2.950\ \text{€}\)</span>) niedriger ist als die rechnerischen 6 % der Überentnahme (<span class="math inline">\(3.000\ \text{€}\)</span>), greift die <strong>gesetzliche Deckelung</strong>: Es dürfen maximal <span class="math inline">\(2.950\ \text{€}\)</span> hinzugerechnet werden.</li>
+<li>Außerbilanziell nicht abziehbare Schuldzinsen: <span class="math inline">\(\mathbf{+2.950\ \text{€}}\)</span>.</li>
+<li>Steuerlicher Gewinn nach Zinskorrektur: <span class="math display">\[\text{Korrigierter steuerlicher Gewinn} = 70.000\ \text{€} + 2.950\ \text{€} = \mathbf{72.950\ \text{€}}\]</span></li>
+</ul></li>
+</ul>
+</details>
+<section id="reinvermögenszugangstheorie-4-abs.-1-estg" class="level4 unnumbered unlisted flip-card">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="reinvermögenszugangstheorie-4-abs.-1-estg">Reinvermögenszugangstheorie (§ 4 Abs. 1 EStG)</h4>
+<p>Das steuerliche Einkommen wird als derjenige Wertzuwachs definiert, der in einer Periode unter Aufrechterhaltung des Vermögensstandes konsumiert werden könnte. Dies bedingt die rechnerische Hinzurechnung privater Entnahmen und die Kürzung privater Einlagen.</p>
+</section>
+<div class="drag-exercise">
+<p>Der steuerbilanzielle Betriebsvermögensvergleich nach § 4 Abs. 1 Satz 1 EStG ermittelt den Periodengewinn über den Unterschiedsbetrag des steuerlichen <em>Betriebsvermögens</em> am Schluss des Wirtschaftsjahres gegenüber dem vorangegangenen Stichtag. Um Verzerrungen durch die private Lebensführung des Unternehmers nach dem objektiven Nettoprinzip zu neutralisieren, wird dieser Unterschiedsbetrag um den Wert aller getätigten <em>Entnahmen</em> vermehrt und um den Wert aller geleisteten <em>Einlagen</em> gemindert. Werden betriebliche Schuldzinsen durch übermäßige Entnahmen überlagert, ordnet § 4 Abs. 4a EStG eine pauschalierte Abzugskürzung in Höhe von <em>6 Prozent</em> der Überentnahmen an, wobei Zinsen für Darlehen zur Anschaffung von Wirtschaftsgütern des <em>Anlagevermögens</em> vollständig geschützt bleiben. <!-- Distraktoren: Umlaufvermögens, 30 Prozent, Betriebsausgaben --></p>
+</div>
+<p>Überprüfen Sie die steuerliche Buchführungspflicht nach §§ 140, 141 AO und ermitteln Sie den steuerlichen Gewinn über den Betriebsvermögensvergleich nach § 4 Abs. 1 EStG sowie außerbilanzielle Korrekturen nach § 4 Abs. 5 EStG im nachfolgenden interaktiven Rechner:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-03/widget-gewinnermittlung-betriebsausgaben-rechner.html" width="100%" height="700px" frameborder="0" style="border:none;" title="Gewinnermittlungs- und Betriebsausgaben-Simulator">
+</iframe>
+</div>
+<p>Testen Sie Ihre Sicherheit bei Buchführungspflichten, Betriebsvermögensvergleich, § 4 Abs. 5 und § 4 Abs. 4a EStG in der folgenden 4-stufigen interaktiven Mandantenakte:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-03/widget-case-mandantenakte-gewinnermittlung.html" width="100%" height="750px" frameborder="0" style="border:none;" title="Interaktive Mandantenakte: Gewinnermittlung &amp; Buchführungspflicht (§§ 4, 5 EStG, AO/HGB)">
+</iframe>
+</div>
+</section>
+</section>
+<section id="methodischer-quick-check" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="methodischer-quick-check"><span class="header-section-number">3.2</span> Methodischer Quick-Check</h2>
+<p>Überprüfen Sie Ihr Verständnis zu Betriebsvermögensvergleich, Buchführungspflichten und außerbilanziellen Betriebsausgabenkorrekturen anhand der folgenden fünf Klausurfragen:</p>
+<div class="quick-check">
+<p><strong>Frage 1 — Betriebsvermögensvergleich nach § 4 Abs. 1 EStG</strong> Für das Wirtschaftsjahr eines Einzelunternehmers liegen folgende steuerliche Eckdaten vor:<br>– Betriebsvermögen zum 31.12. des Vorjahres: <strong>120.000 €</strong><br>– Betriebsvermögen zum 31.12. des laufenden Jahres: <strong>155.000 €</strong><br>– Private Entnahmen: <strong>40.000 €</strong><br>– Private Einlagen (aus Erbschaft): <strong>15.000 €</strong><br>Wie hoch ist der steuerliche Gewinn nach <span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 1 EStG: Gewinn ist der Unterschiedsbetrag zwischen dem Betriebsvermögen am Schluss des Wirtschaftsjahres und dem Betriebsvermögen am Schluss des vorangegangenen Wirtschaftsjahres, vermehrt um den Wert der Entnahmen und vermindert um den Wert der Einlagen.">§ 4 Abs. 1 Satz 1 EStG</span>?</p>
+<ul>
+<li>10.000 € (35.000 € Vermögensmehrung abzüglich 40.000 € Entnahmen zuzüglich 15.000 € Einlagen).</li>
+<li>35.000 € (reine Differenz der Betriebsvermögen ohne Berücksichtigung privater Vorgänge).</li>
+<li><strong>60.000 € (35.000 € Vermögensmehrung zuzüglich 40.000 € Entnahmen abzüglich 15.000 € Einlagen).</strong></li>
+<li>90.000 € (Addition aller drei Größen).</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Exakt gerechnet! Nach der gesetzlichen Formel des <span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 1 EStG: Reinvermögenszugangstheorie.">§ 4 Abs. 1 Satz 1 EStG</span> gilt: <span class="math inline">\(\text{Gewinn} = (155.000 - 120.000) + 40.000 - 15.000 = 35.000 + 25.000 = \mathbf{60.000\ \text{€}}\)</span>. Entnahmen müssen hinzugerechnet werden, damit privater Konsum den steuerlichen Gewinn nicht mindert; Einlagen werden abgezogen, damit rein private Vermögenszuführungen nicht besteuert werden.</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p><strong>Frage 2 (Buchführungspflicht bei Freiberuflern):</strong> Die freiberufliche Rechtsanwältin Dr.&nbsp;K erzielt in ihrer Kanzlei (Einzelpraxis) im Kalenderjahr einen Umsatz von 1.500.000 € und einen Reingewinn von 450.000 €. Welche steuerliche Buchführungspflicht trifft Dr.&nbsp;K?</p>
+<ul>
+<li>Sie ist nach <span class="law-tooltip" data-text="§ 140 AO: Derivative Buchführungspflicht für Kaufleute nach anderen Gesetzen.">§ 140 AO</span> i. V. m. § 238 HGB buchführungspflichtig, da ihr Umsatz 800.000 € übersteigt.</li>
+<li>Sie ist nach <span class="law-tooltip" data-text="§ 141 Abs. 1 AO: Originäre steuerliche Buchführungspflicht für gewerbliche Unternehmer und Landwirte ab 800.000 € Umsatz oder 80.000 € Gewinn.">§ 141 Abs. 1 AO</span> buchführungspflichtig, da ihr Gewinn 80.000 € übersteigt.</li>
+<li><strong>Sie ist weder nach § 140 AO noch nach § 141 AO buchführungspflichtig und darf ihren Gewinn stets durch Einnahmen-Überschuss-Rechnung nach § 4 Abs. 3 EStG ermitteln.</strong></li>
+<li>Sie muss zwingend bilanzieren, es sei denn, sie beantragt eine individuelle Freistellung beim Finanzamt.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Perfekt subsumiert! Freiberufler (<span class="law-tooltip" data-text="§ 18 EStG: Einkünfte aus selbständiger Arbeit.">§ 18 EStG</span>) betreiben kein Handelsgewerbe und sind niemals Kaufleute im Sinne des Handelsgesetzbuchs; eine derivative Buchführungspflicht nach <span class="law-tooltip" data-text="§ 140 AO verweist auf außersteuerliche Buchführungspflichten wie § 238 HGB.">§ 140 AO</span> scheidet daher aus. Die originäre steuerliche Buchführungspflicht des <span class="law-tooltip" data-text="§ 141 Abs. 1 Satz 1 AO nennt ausdrücklich nur gewerbliche Unternehmer sowie Land- und Forstwirte.">§ 141 Abs. 1 Satz 1 AO</span> erfasst dem Gesetzeswortlaut nach ausschließlich gewerbliche Unternehmer sowie Land- und Forstwirte. Freiberufler dürfen ihren Gewinn daher stets vereinfacht nach <span class="law-tooltip" data-text="§ 4 Abs. 3 EStG: Überschuss der Betriebseinnahmen über die Betriebsausgaben (EÜR).">§ 4 Abs. 3 EStG</span> ermitteln – völlig unabhängig von der Höhe des Umsatzes oder Gewinns.</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p><strong>Frage 3 (Einzelkaufmann &amp; Befreiung nach § 241a HGB vs.&nbsp;§ 141 AO):</strong> Ein im Handelsregister eingetragener Einzelkaufmann (e. K.) erzielt in zwei aufeinanderfolgenden Geschäftsjahren jeweils einen Jahresumsatz von 720.000 € und einen Jahresüberschuss von 68.000 €. Muss er bilanzieren?</p>
+<ul>
+<li>Ja, weil jeder im Handelsregister eingetragene Kaufmann ohne Ausnahme über <span class="law-tooltip" data-text="§ 140 AO: Derivative Buchführungspflicht.">§ 140 AO</span> i. V. m. § 238 HGB bilanzierungspflichtig ist.</li>
+<li><strong>Nein, als Einzelkaufmann ist er nach § 241a HGB von der handelsrechtlichen Buchführungspflicht befreit (Umsatz ≤ 800.000 € und Gewinn ≤ 80.000 €); da auch die Grenzen des § 141 AO nicht überschritten sind, darf er eine EÜR nach § 4 Abs. 3 EStG erstellen.</strong></li>
+<li>Ja, weil die steuerliche Grenze in <span class="law-tooltip" data-text="§ 141 Abs. 1 AO: 800.000 € Umsatz oder 80.000 € Gewinn.">§ 141 AO</span> bereits bei 600.000 € Umsatz greift.</li>
+<li>Nein, weil die Buchführungspflicht nach HGB nur für Kapitalgesellschaften gilt.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Richtig! Durch das Wachstumschancengesetz wurden sowohl die Befreiungsgrenzen des <span class="law-tooltip" data-text="§ 241a HGB: Einzelkaufleute, die an den Abschlussstichtagen von zwei aufeinander folgenden Geschäftsjahren nicht mehr als 800.000 € Umsatzerlöse und 80.000 € Jahresüberschuss aufweisen, sind von der Pflicht zur Buchführung befreit.">§ 241a HGB</span> als auch die steuerlichen Grenzen des <span class="law-tooltip" data-text="§ 141 Abs. 1 AO: 800.000 € Umsatz oder 80.000 € Gewinn.">§ 141 Abs. 1 AO</span> auf <strong>800.000 € Umsatz und 80.000 € Gewinn</strong> angehoben. Da der Einzelkaufmann beide Schwellen unterschreitet, greift weder § 140 AO noch § 141 AO — er darf die EÜR (<span class="law-tooltip" data-text="§ 4 Abs. 3 EStG: Einnahmen-Überschuss-Rechnung.">§ 4 Abs. 3 EStG</span>) wählen. <em>(Hinweis: Für eine GmbH als Formkaufmann nach § 6 HGB gilt § 241a HGB hingegen niemals!)</em></p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p><strong>Frage 4 — Nicht abziehbare Betriebsausgaben nach § 4 Abs. 5 EStG</strong> Ein Unternehmer verbucht im laufenden Wirtschaftsjahr folgende geschäftlich veranlasste Aufwendungen:<br>– Weihnachtsgeschenk an einen Großkunden: <strong>65 € netto</strong><br>– Geschäftliche Bewirtung desselben Kunden (ordnungsgemäßer Beleg vorhanden): <strong>1.000 € netto</strong><br>In welcher Höhe sind außerbilanzielle Gewinnerhöhungen nach <span class="law-tooltip" data-text="§ 4 Abs. 5 EStG: Katalog nicht abziehbarer Betriebsausgaben (u. a. Nr. 1 Geschenke über 50 €, Nr. 2 Bewirtung zu 30 %).">§ 4 Abs. 5 EStG</span> vorzunehmen?</p>
+<ul>
+<li>+315 € (15 € übersteigender Geschenkbetrag + 300 € nicht abziehbarer Bewirtungsanteil).</li>
+<li><strong>+365 € (volle 65 € Geschenk wegen Überschreitens der 50-€-Freigrenze + 300 € nicht abziehbarer 30-%-Anteil der Bewirtung).</strong></li>
+<li>+765 € (volle 65 € Geschenk + 700 € Bewirtung).</li>
+<li>0 € (beide Aufwendungen sind betrieblich veranlasst nach § 4 Abs. 4 EStG).</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Präzise gelöst! Die 50-€-Grenze für Geschenke an Geschäftsfreunde (<span class="law-tooltip" data-text="§ 4 Abs. 5 Satz 1 Nr. 1 EStG: Freigrenze von 50 Euro pro Empfänger und Wirtschaftsjahr.">§ 4 Abs. 5 Satz 1 Nr. 1 EStG</span>) ist eine <strong>Freigrenze</strong> (kein Freibetrag): Bei 65 € entfällt der Betriebsausgabenabzug in voller Höhe (+65 € Hinzurechnung). Bei angemessener geschäftlicher Bewirtung (<span class="law-tooltip" data-text="§ 4 Abs. 5 Satz 1 Nr. 2 EStG: 70 % abziehbar, 30 % nicht abziehbar.">§ 4 Abs. 5 Satz 1 Nr. 2 EStG</span>) sind 70 % abziehbar und 30 % (300 €) nicht abziehbar. Gesamte außerbilanzielle Hinzurechnung: <span class="math inline">\(65 + 300 = \mathbf{+365\ \text{€}}\)</span>.</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p><strong>Frage 5 — Schuldzinsenabzug bei Überentnahmen nach § 4 Abs. 4a EStG</strong> Bei einem Einzelunternehmer ergeben sich zum Jahresende folgende Kennzahlen:<br>– Kumulierte Überentnahmen: <strong>50.000 €</strong><br>– Gesamte betriebliche Schuldzinsen: <strong>8.500 €</strong><br>– Davon Zinsen für ein Darlehen zum Kauf einer CNC-Maschine (Anlagevermögen): <strong>3.500 €</strong><br>Wie hoch ist der nicht abziehbare Schuldzinsenbetrag nach <span class="law-tooltip" data-text="§ 4 Abs. 4a EStG: Typisierte Hinzurechnung von 6 % der Überentnahmen, gedeckelt auf die maßgeblichen Schuldzinsen abzüglich eines Sockelbetrags von 2.050 €; Investitionsdarlehen für Anlagevermögen bleiben unberührt.">§ 4 Abs. 4a EStG</span>?</p>
+<ul>
+<li>3.000 € (6 % von 50.000 € ohne Begrenzung).</li>
+<li><strong>2.950 € (typisierte 3.000 € werden durch die Deckelungsrechnung 5.000 € maßgebliche Zinsen abzüglich 2.050 € Sockelbetrag auf 2.950 € begrenzt).</strong></li>
+<li>6.450 € (8.500 € abzüglich 2.050 € Sockelbetrag).</li>
+<li>0 € (Zinsen für betriebliche Kontokorrentkredite sind stets voll abziehbar).</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Exzellent! Nach <span class="law-tooltip" data-text="§ 4 Abs. 4a Satz 3 EStG: Typisierter Zinssatz von 6 % auf die Überentnahmen.">§ 4 Abs. 4a Satz 3 EStG</span> ergeben sich zunächst typisiert <span class="math inline">\(6\,\% \cdot 50.000 = 3.000\ \text{€}\)</span>. Nach Satz 5 bleiben Zinsen für Darlehen zur Finanzierung von Wirtschaftsgütern des Anlagevermögens (hier 3.500 € für die CNC-Maschine) vollständig außen vor; maßgebliche Schuldzinsen sind daher nur <span class="math inline">\(8.500 - 3.500 = 5.000\ \text{€}\)</span>. Die gesetzliche Deckelung nach Satz 4 lautet: <span class="math inline">\(5.000 - 2.050\ \text{(Sockelbetrag)} = \mathbf{2.950\ \text{€}}\)</span>. Da 2.950 € niedriger ist als 3.000 €, werden nur <strong>2.950 €</strong> außerbilanziell hinzugerechnet.</p>
+</blockquote>
+</div>
+<p>Vertiefen Sie Ihr Klausurwissen anhand eines durchgehenden Abschluss-Klausurfalls (<strong>Metallbau Weber e. K., VZ 2026</strong>), in dem Sie Buchführungspflicht, Betriebsvermögensvergleich und außerbilanzielle Korrekturen Schritt für Schritt bis zum endgültigen steuerlichen Gewinn durchrechnen:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-03/widget-klausurfall-gewinnermittlung-buchfuehrung.html" width="100%" height="820px" frameborder="0" style="border:none;" title="Abschluss-Klausurfall: Metallbau Weber e. K. (§§ 4, 5 EStG, AO/HGB)">
+</iframe>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // --- 00. DYNAMISCHER TITEL IM HEADER ---
+    try {
+      const titleEl = document.querySelector('h1.title');
+      const headerTitleEl = document.querySelector('.header-title');
+      if (titleEl && headerTitleEl) {
+        headerTitleEl.textContent = titleEl.textContent.trim();
+      }
+    } catch (e) {
+      console.error("Error setting header title:", e);
+    }
+
+    // --- 0. KONFIGURATION (Automatische Spracherkennung) ---
+  // Wir lesen das "lang"-Attribut aus dem HTML-Tag (das Quarto setzt)
+  const currentLang = document.documentElement.lang || 'en';
+  const isGerman = currentLang.startsWith('de'); // Erkennt 'de', 'de-DE', 'de-AT'
+
+  const t = isGerman ? {
+    // DEUTSCH
+    placeholder: "Ihre Überlegungen hier notieren...",
+  reveal: "Lösung anzeigen",
+  hide: "Lösung verbergen"
+  } : {
+    // ENGLISCH (Fallback)
+    placeholder: "Write your thoughts here...",
+  reveal: "Show Solution",
+  hide: "Hide Solution"
+  };
+
+  // --- MODUL 1: Click-to-Select (Gap Text) ---
+  try {
+    const dragExercises = document.querySelectorAll(".drag-exercise");
+    dragExercises.forEach((ex) => {
+      let distractorWords = [];
+
+      // 1. Extrahiere Distraktoren aus data-distractors Attribut
+      if (ex.dataset.distractors) {
+        distractorWords = distractorWords.concat(
+          ex.dataset.distractors.split(",").map(s => s.trim()).filter(Boolean)
+        );
+      }
+
+      // 2. Extrahiere Distraktoren aus HTML-Kommentaren (<!-- Distraktoren: Wort 1, Wort 2 -->)
+      const rawHTML = ex.innerHTML;
+      const commentMatch = rawHTML.match(/<!--\s*(?:distraktoren?|distractors?|extra|optionen?):\s*([\s\S]*?)\s*-->/i);
+      if (commentMatch) {
+        const extraFromComment = commentMatch[1].split(",").map(s => s.trim()).filter(Boolean);
+        distractorWords = distractorWords.concat(extraFromComment);
+      }
+
+      // 3. Bereinige HTML vom Distraktoren-Kommentar vor dem Gaps-Splitten
+      const cleanHTML = rawHTML.replace(/<!--\s*(?:distraktoren?|distractors?|extra|optionen?):[\s\S]*?-->/gi, "");
+      const parts = cleanHTML.split(/(<em>.*?<\/em>)/g);
+
+      let newHtml = '<div class="click-text">';
+      let words = [];
+      let wordIdCounter = 0;
+      
+      parts.forEach(part => {
+        if (part.startsWith("<em>") && part.endsWith("</em>")) {
+          const wordText = part.replace("<em>", "").replace("</em>", "");
+          words.push({text: wordText, id: wordIdCounter++ });
+          newHtml += `<span class="click-gap" data-answer="${wordText}"></span>`;
+        } else {
+          newHtml += part;
+        }
+      });
+
+      // Distraktor-Wörter (Nieten / min. +20 % Optionen) zum Wort-Pool hinzufügen
+      distractorWords.forEach(dW => {
+        words.push({ text: dW, id: wordIdCounter++ });
+      });
+
+      newHtml += '</div><div class="click-pool"></div><button class="check-btn">Check</button>';
+      ex.innerHTML = newHtml;
+
+    let selectedWordBtn = null;
+    const pool = ex.querySelector(".click-pool");
+      
+      words.sort(() => Math.random() - 0.5);
+
+      words.forEach(w => {
+        const btn = document.createElement("button");
+    btn.textContent = w.text;
+    btn.classList.add("pool-word");
+    btn.dataset.id = w.id;
+        
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("used")) return;
+    if (selectedWordBtn) selectedWordBtn.classList.remove("selected");
+    selectedWordBtn = btn;
+    btn.classList.add("selected");
+        });
+    pool.appendChild(btn);
+      });
+
+    const gaps = ex.querySelectorAll(".click-gap");
+      gaps.forEach(gap => {
+      gap.addEventListener("click", () => {
+        if (gap.classList.contains("filled")) {
+          const currentId = gap.dataset.currentId;
+          const originalBtn = pool.querySelector(`.pool-word[data-id="${currentId}"]`);
+          if (originalBtn) originalBtn.classList.remove("used");
+
+          gap.textContent = "";
+          gap.classList.remove("filled", "correct", "wrong");
+          delete gap.dataset.currentId;
+          return;
+        }
+        if (selectedWordBtn) {
+          gap.textContent = selectedWordBtn.textContent;
+          gap.classList.add("filled");
+          gap.dataset.currentId = selectedWordBtn.dataset.id;
+
+          selectedWordBtn.classList.remove("selected");
+          selectedWordBtn.classList.add("used");
+          selectedWordBtn = null;
+        }
+      });
+      });
+
+      ex.querySelector(".check-btn").addEventListener("click", () => {
+      gaps.forEach(gap => {
+        if (!gap.classList.contains("filled")) return;
+        if (gap.textContent.trim() === gap.dataset.answer.trim()) {
+          gap.classList.add("correct");
+          gap.classList.remove("wrong");
+        } else {
+          gap.classList.add("wrong");
+          gap.classList.remove("correct");
+        }
+      });
+      });
+    });
+  } catch (e) {console.error("Error in Drag Module:", e); }
+
+
+    // --- MODUL 2: Flip-Cards ---
+    try {
+    const cards = document.querySelectorAll(".flip-card");
+    cards.forEach(card => {
+      const title = card.querySelector("h4");
+    if(!title) return;
+
+    const content = card.innerHTML.replace(title.outerHTML, "");
+
+    card.innerHTML = `
+    <div class="flip-inner">
+      <div class="flip-front">
+        <div class="flip-content">
+          <span class="flip-icon">↻</span>
+          <h4>${title.innerHTML}</h4>
+        </div>
+      </div>
+      <div class="flip-back">
+        <div class="flip-content">${content}</div>
+      </div>
+    </div>
+    `;
+      
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".law-tooltip") || e.target.closest("a")) {
+          return;
+        }
+        card.classList.toggle("flipped");
+      });
+    });
+  } catch (e) {console.error("Error in Flip-Card Module:", e); }
+
+
+    // --- MODUL 3: Quick-Check (Quiz) ---
+    try {
+      document.querySelectorAll(".quick-check").forEach(qc => {
+        const listItems = qc.querySelectorAll("li");
+        const explanationBlock = qc.querySelector("blockquote");
+        const explanation = explanationBlock ? explanationBlock.innerHTML : "";
+
+        let questionText = "Test your knowledge:";
+        const p = qc.querySelector("p");
+        if (p && p !== explanationBlock) questionText = p.innerHTML;
+        else if (qc.firstChild.nodeType === 3) questionText = qc.firstChild.textContent;
+
+        let html = `<div class="qc-question">${questionText}</div><div class="qc-options">`;
+
+        listItems.forEach(li => {
+          const isCorrect = li.querySelector("strong") !== null;
+          const text = li.textContent;
+          html += `<button class="qc-btn" data-correct="${isCorrect}">${text}</button>`;
+        });
+
+        html += `</div><div class="qc-feedback" style="display:none;">${explanation}</div>`;
+        qc.innerHTML = html;
+
+        const btns = qc.querySelectorAll(".qc-btn");
+        const feedback = qc.querySelector(".qc-feedback");
+
+        btns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            btns.forEach(b => b.disabled = true);
+
+            if (btn.dataset.correct === "true") {
+              btn.classList.add("correct");
+              feedback.classList.add("show-correct");
+              feedback.innerHTML = "<strong>Correct!</strong> " + feedback.innerHTML;
+            } else {
+              btn.classList.add("wrong");
+              btns.forEach(b => { if (b.dataset.correct === "true") b.classList.add("correct-dimmed"); });
+              feedback.classList.add("show-wrong");
+              feedback.innerHTML = "<strong>Not quite.</strong> " + feedback.innerHTML;
+            }
+            feedback.style.display = "block";
+          });
+        });
+      });
+  } catch (e) {console.error("Error in Quiz Module:", e); }
+
+
+    // --- MODUL 4: Reflection Pattern (Case Study) ---
+    try {
+    const cases = document.querySelectorAll('.case-study');
+
+    cases.forEach((caseBox) => {
+      const solution = caseBox.querySelector('.solution');
+
+    if (solution) {
+        // 1. Textfeld
+        const inputArea = document.createElement('textarea');
+    inputArea.className = 'student-input';
+    inputArea.placeholder = t.placeholder;
+
+    // 2. Button
+    const button = document.createElement('button');
+    button.className = 'reveal-btn';
+    button.innerText = t.reveal;
+
+    // 3. Einfügen
+    caseBox.insertBefore(inputArea, solution);
+    caseBox.insertBefore(button, solution);
+
+    // 4. Klick-Logik
+    button.addEventListener('click', function() {
+          if (solution.style.display === 'block') {
+      solution.style.display = 'none';
+    button.innerText = t.reveal;
+          } else {
+      solution.style.display = 'block';
+    button.innerText = t.hide;
+          }
+        });
+      }
+    });
+  } catch (e) {console.error("Error in Reflection Module:", e); }
+
+    // WICHTIG: Erst hier endet der Event-Listener für alle Module!
+
+    // --- MODUL 5: Sidebar Logo ---
+
+    try {
+
+const logoData = document.getElementById('logo-data');
+
+    if (logoData) {
+
+const logoSrc = logoData.dataset.logoSrc;
+
+    if (logoSrc) {
+
+const sidebar = document.getElementById('quarto-margin-sidebar');
+
+    const toc = document.getElementById('TOC');
+
+
+
+    if (sidebar && toc) {
+
+// Logo-Container erstellen
+
+const logoContainer = document.createElement('div');
+
+    logoContainer.className = 'sidebar-logo';
+
+    logoContainer.innerHTML = `<img src="${logoSrc}" alt="Logo">`;
+
+
+
+      // Vor dem TOC einfügen
+
+      sidebar.insertBefore(logoContainer, toc);
+
+}
+
+}
+
+      // Verstecktes Element entfernen (Aufräumen)
+
+      logoData.remove();
+
+}
+
+} catch (e) {console.error("Error in Sidebar Logo Module:", e); }
+});
+
+// --- MODUL 6: Widget iFrame Auto-Resize ---
+window.addEventListener('message', function(event) {
+  if (!event.data || typeof event.data.iframeHeight !== 'number') return;
+  const targetH = Math.ceil(event.data.iframeHeight) + 'px';
+  const msgSrc = typeof event.data.src === 'string' ? event.data.src.split('/').pop() : '';
+  document.querySelectorAll('iframe').forEach(function(iframe) {
+    try {
+      if (iframe.contentWindow === event.source) {
+        iframe.style.height = targetH;
+        return;
+      }
+      if (msgSrc && iframe.getAttribute('src') && iframe.getAttribute('src').split('/').pop() === msgSrc) {
+        iframe.style.height = targetH;
+      }
+    } catch(e) {}
+  });
+});
+// --- MODUL 7: Viewport-Clamped .law-tooltip Floating Portal ---
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    const portal = document.createElement('div');
+    portal.id = 'law-tooltip-portal';
+    portal.setAttribute('role', 'tooltip');
+    document.body.appendChild(portal);
+    document.body.classList.add('law-tooltip-portal-ready');
+
+    let activeEl = null;
+
+    function positionPortal(el) {
+      const text = el.getAttribute('data-text');
+      if (!text) return;
+      portal.textContent = text;
+      portal.classList.add('visible');
+
+      const rect = el.getBoundingClientRect();
+      const tipRect = portal.getBoundingClientRect();
+      const margin = 12;
+
+      // Horizontal zentriert, aber strikt innerhalb [margin, innerWidth - tipWidth - margin] geklemmt
+      let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+      left = Math.max(margin, Math.min(left, window.innerWidth - tipRect.width - margin));
+
+      // Bevorzugt oberhalb; falls oben zu wenig Platz, automatisch unterhalb anzeigen
+      let top = rect.top - tipRect.height - 10;
+      if (top < margin) {
+        top = rect.bottom + 10;
+      }
+
+      portal.style.left = left + 'px';
+      portal.style.top = top + 'px';
+    }
+
+    function hidePortal() {
+      activeEl = null;
+      portal.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', function(e) {
+      const target = e.target.closest('.law-tooltip');
+      if (target) {
+        activeEl = target;
+        positionPortal(target);
+      }
+    });
+
+    document.addEventListener('mouseout', function(e) {
+      if (activeEl && !e.relatedTarget?.closest?.('.law-tooltip')) {
+        hidePortal();
+      }
+    });
+
+    window.addEventListener('scroll', hidePortal, { passive: true });
+    window.addEventListener('resize', hidePortal, { passive: true });
+  } catch (e) {
+    console.error('Error in Law-Tooltip Portal Module:', e);
+  }
+});
+    </script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./02_gewerbebetrieb_veraeusserung.html" class="pagination-link" aria-label="Einkünfte aus Gewerbebetrieb, Veräußerungstatbestände und Teileinkünfteverfahren">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Einkünfte aus Gewerbebetrieb, Veräußerungstatbestände und Teileinkünfteverfahren</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./04__selbstaendige_arbeit_18_estg.html" class="pagination-link" aria-label="Einkünfte aus selbständiger Arbeit nach § 18 EStG">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Einkünfte aus selbständiger Arbeit nach § 18 EStG</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

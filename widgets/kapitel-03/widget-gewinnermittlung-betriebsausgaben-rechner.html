@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gewinnermittlung & Betriebsausgaben-Simulator (§ 4, §§ 140, 141 AO)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff6a00;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --info: #0284c7;
+      --info-bg: #f0f9ff;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .widget-container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    .widget-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: white;
+      padding: 20px 24px;
+    }
+    .widget-header h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+    .widget-header p { font-size: 0.85rem; color: #94a3b8; }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #f1f5f9;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 16px;
+      background: none;
+      border: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      background: var(--card-bg);
+      border-bottom: 2px solid var(--primary);
+    }
+    .tab-content { padding: 20px 24px; display: none; }
+    .tab-content.active { display: block; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+    .form-control {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .result-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+    }
+    .result-box.alert-success { background: var(--success-bg); border-color: var(--success); }
+    .result-box.alert-danger { background: var(--danger-bg); border-color: var(--danger); }
+    .result-box.alert-warning { background: var(--warning-bg); border-color: var(--warning); }
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    .calc-row.total {
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-bottom: none;
+      border-top: 2px solid var(--border);
+      padding-top: 10px;
+      margin-top: 6px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .badge-success { background: #d1fae5; color: #065f46; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+    .badge-info { background: #e0f2fe; color: #0369a1; }
+  </style>
+</head>
+<body>
+
+<div class="widget-container">
+  <div class="widget-header">
+    <h2>Gewinnermittlungs- & Betriebsausgaben-Simulator</h2>
+    <p>Buchführungspflichten (§§ 140, 141 AO), Betriebsvermögensvergleich (§ 4 Abs. 1) & § 4 Abs. 5 EStG</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-bfp')">1. Buchführungspflicht-Prüfer</button>
+    <button class="tab-btn" onclick="switchTab('tab-bvv')">2. BV-Vergleich (§ 4 Abs. 1)</button>
+    <button class="tab-btn" onclick="switchTab('tab-ba')">3. Nicht abziehbare BA (§ 4 Abs. 5)</button>
+  </div>
+
+  <!-- TAB 1: Buchführungspflicht -->
+  <div id="tab-bfp" class="tab-content active">
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:16px;">
+      <div class="form-group">
+        <label for="bfp-status">Rechtliche Einordnung / Status:</label>
+        <select id="bfp-status" class="form-control" onchange="evalBfp()">
+          <option value="kaufmann-ist">Istkaufmann (§ 1 HGB) / Formkaufmann (GmbH, AG, OHG, KG)</option>
+          <option value="kaufmann-fiktiv">Eingetragener Kleingewerbetreibender (§ 5 HGB)</option>
+          <option value="kleingewerbe">Kleingewerbetreibender (nicht im HR eingetragen)</option>
+          <option value="freiberufler">Freiberufler (§ 18 EStG: Arzt, Anwalt, StB, Ingenieur)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="bfp-umsatz">Jahresumsatz (€):</label>
+        <input type="number" id="bfp-umsatz" class="form-control" value="850000" step="50000" oninput="evalBfp()">
+      </div>
+      <div class="form-group">
+        <label for="bfp-gewinn">Jahresgewinn (€):</label>
+        <input type="number" id="bfp-gewinn" class="form-control" value="95000" step="5000" oninput="evalBfp()">
+      </div>
+    </div>
+    <div id="bfp-result" class="result-box alert-success"></div>
+  </div>
+
+  <!-- TAB 2: BV-Vergleich -->
+  <div id="tab-bvv" class="tab-content">
+    <div style="background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 16px; margin-bottom: 16px;">
+      <div style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 4px;">
+        Gesetzliche Gewinnermittlungsformel (§ 4 Abs. 1 Satz 1 EStG)
+      </div>
+      <div style="font-size: 1.05rem; font-weight: 600; color: #1e293b; font-family: 'Cambria Math', 'KaTeX_Main', 'Times New Roman', Georgia, serif;">
+        Gewinn = (BV<sub>t</sub> &minus; BV<sub>t&minus;1</sub>) + Entnahmen &minus; Einlagen
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:14px;">
+      <div class="form-group">
+        <label>Betriebsvermögen Schluss (BV<sub>t</sub>) (€):</label>
+        <input type="number" id="bvv-bvt" class="form-control" value="250000" step="5000" oninput="calcBvv()">
+      </div>
+      <div class="form-group">
+        <label>Betriebsvermögen Vorjahr (BV<sub>t&minus;1</sub>) (€):</label>
+        <input type="number" id="bvv-bvt0" class="form-control" value="190000" step="5000" oninput="calcBvv()">
+      </div>
+      <div class="form-group">
+        <label>Entnahmen im Wirtschaftsjahr (€):</label>
+        <input type="number" id="bvv-entnahmen" class="form-control" value="45000" step="1000" oninput="calcBvv()">
+      </div>
+      <div class="form-group">
+        <label>Einlagen im Wirtschaftsjahr (€):</label>
+        <input type="number" id="bvv-einlagen" class="form-control" value="15000" step="1000" oninput="calcBvv()">
+      </div>
+    </div>
+    <div id="bvv-result" class="result-box alert-success"></div>
+  </div>
+
+  <!-- TAB 3: Nicht abziehbare BA -->
+  <div id="tab-ba" class="tab-content">
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+      Erfassung betrieblicher Aufwendungen und außerbilanzielle Korrektur nach § 4 Abs. 5 EStG.
+    </p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px;">
+      <div class="form-group">
+        <label>Geschenk Geschäftspartner 1 (€ netto):</label>
+        <input type="number" id="ba-gift1" class="form-control" value="45" step="5" oninput="calcBa()">
+        <span style="font-size:0.75rem; color:var(--text-muted);">Freigrenze: 50 € netto</span>
+      </div>
+      <div class="form-group">
+        <label>Geschenk Geschäftspartner 2 (€ netto):</label>
+        <input type="number" id="ba-gift2" class="form-control" value="70" step="5" oninput="calcBa()">
+        <span style="font-size:0.75rem; color:var(--text-muted);">Freigrenze: 50 € netto</span>
+      </div>
+      <div class="form-group">
+        <label>Geschäftliche Bewirtung (€ netto):</label>
+        <input type="number" id="ba-bewirtung" class="form-control" value="2000" step="100" oninput="calcBa()">
+        <span style="font-size:0.75rem; color:var(--text-muted);">70 % abziehbar / 30 % nicht abziehbar</span>
+      </div>
+      <div class="form-group">
+        <label>Verwarnungs-/Bußgelder (€):</label>
+        <input type="number" id="ba-bussgeld" class="form-control" value="250" step="50" oninput="calcBa()">
+        <span style="font-size:0.75rem; color:var(--text-muted);">§ 4 Abs. 5 Satz 1 Nr. 8 (0 % Abzug)</span>
+      </div>
+    </div>
+    <div id="ba-result" class="result-box alert-warning"></div>
+  </div>
+</div>
+<script>
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+    sendHeight();
+  }
+
+  function evalBfp() {
+    const status = document.getElementById('bfp-status').value;
+    const umsatz = parseFloat(document.getElementById('bfp-umsatz').value) || 0;
+    const gewinn = parseFloat(document.getElementById('bfp-gewinn').value) || 0;
+    const res = document.getElementById('bfp-result');
+
+    if (status === 'freiberufler') {
+      res.className = 'result-box alert-success';
+      res.innerHTML = `
+        <span class="badge badge-success">Freiberufler-Privileg (§ 18 EStG)</span>
+        <h4 style="color:#065f46; margin-bottom:4px;">Keine Buchführungspflicht — Dauerhaftes EÜR-Wahlrecht!</h4>
+        <p style="font-size:0.88rem; color:#047857;">
+          Freiberufler sind kein Gewerbe und daher <strong>niemals Kaufleute</strong> nach dem HGB (§ 140 AO scheidet aus). Da § 141 AO dem Gesetzeswortlaut nach nur für „gewerbliche Unternehmer sowie Land- und Forstwirte“ gilt, ist der Freiberufler <strong>völlig unabhängig von Umsatz (${umsatz.toLocaleString('de-DE')} €) und Gewinn (${gewinn.toLocaleString('de-DE')} €)</strong> niemals gesetzlich buchführungspflichtig. Er darf stets nach <strong>§ 4 Abs. 3 EStG (EÜR)</strong> abrechnen.
+        </p>
+      `;
+    } else if (status === 'kaufmann-ist' || status === 'kaufmann-fiktiv') {
+      res.className = 'result-box alert-danger';
+      res.innerHTML = `
+        <span class="badge badge-danger">Derivative Buchführungspflicht (§ 140 AO i. V. m. § 238 HGB)</span>
+        <h4 style="color:#991b1b; margin-bottom:4px;">Zwingender Betriebsvermögensvergleich nach § 5 Abs. 1 EStG!</h4>
+        <p style="font-size:0.88rem; color:#7f1d1d;">
+          Als Kaufmann nach HGB (${status === 'kaufmann-ist' ? 'Istkaufmann § 1 oder Formkaufmann § 6' : 'Fiktivkaufmann § 5 durch HR-Eintragung'}) greift über § 140 AO die handelsrechtliche Buchführungspflicht unmittelbar für das Steuerrecht durch. 
+          <strong>Rechtsfolge:</strong> Zwingende Bilanzierung nach § 5 Abs. 1 EStG unter Beachtung der GoB. <strong>Kein Wahlrecht zur Einnahmen-Überschuss-Rechnung!</strong>
+        </p>
+      `;
+    } else {
+      // Kleingewerbe
+      const limitExceeded = umsatz > 800000 || gewinn > 80000;
+      if (limitExceeded) {
+        res.className = 'result-box alert-warning';
+        res.innerHTML = `
+          <span class="badge badge-warning">Originäre steuerliche Buchführungspflicht (§ 141 AO)</span>
+          <h4 style="color:#92400e; margin-bottom:4px;">Schwellenwert des § 141 Abs. 1 AO überschritten!</h4>
+          <p style="font-size:0.88rem; color:#78350f;">
+            Der Kleingewerbetreibende überschreitet mit Umsatz (${umsatz.toLocaleString('de-DE')} € > 800.000 €) oder Gewinn (${gewinn.toLocaleString('de-DE')} € > 80.000 €) die Schwellenwerte.<br>
+            <strong>Wichtige Verfahrensregel (§ 141 Abs. 2 AO):</strong> Die Buchführungspflicht beginnt erst ab dem Wirtschaftsjahr, das auf die <strong>Bekanntgabe der amtlichen Mitteilung des Finanzamts</strong> folgt. Bis dahin darf weiterhin nach § 4 Abs. 3 EStG bilanziert werden.
+          </p>
+        `;
+      } else {
+        res.className = 'result-box alert-success';
+        res.innerHTML = `
+          <span class="badge badge-success">Keine Buchführungspflicht (Wahlrecht EÜR)</span>
+          <h4 style="color:#065f46; margin-bottom:4px;">Unterhalb der Schwellenwerte des § 141 AO</h4>
+          <p style="font-size:0.88rem; color:#047857;">
+            Umsatz (${umsatz.toLocaleString('de-DE')} € ≤ 800.000 €) und Gewinn (${gewinn.toLocaleString('de-DE')} € ≤ 80.000 €) liegen im Rahmen. Der Unternehmer hat die freie Wahl zwischen vereinfachter Einnahmen-Überschuss-Rechnung nach <strong>§ 4 Abs. 3 EStG</strong> oder freiwilliger Bilanzierung.
+          </p>
+        `;
+      }
+    }
+    sendHeight();
+  }
+
+  function calcBvv() {
+    const bvt = parseFloat(document.getElementById('bvv-bvt').value) || 0;
+    const bvt0 = parseFloat(document.getElementById('bvv-bvt0').value) || 0;
+    const entnahmen = parseFloat(document.getElementById('bvv-entnahmen').value) || 0;
+    const einlagen = parseFloat(document.getElementById('bvv-einlagen').value) || 0;
+
+    const diff = bvt - bvt0;
+    const gewinn = diff + entnahmen - einlagen;
+
+    const res = document.getElementById('bvv-result');
+    res.className = 'result-box alert-success';
+    res.innerHTML = `
+      <span class="badge badge-success">Steuerbilanzieller Gewinn (§ 4 Abs. 1 Satz 1 EStG)</span>
+      <h4 style="color:#065f46; margin-bottom:8px;">Reinvermögenszugangstheorie</h4>
+      <div class="calc-row"><span>Betriebsvermögen Schluss WJ (BV<sub>t</sub>):</span><span>${bvt.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row"><span>./. Betriebsvermögen Vorjahr (BV<sub>t&minus;1</sub>):</span><span>-${bvt0.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row"><span>= Vermögensunterschied (Eigenkapitalveränderung):</span><span><strong>${diff >= 0 ? '+' : ''}${diff.toLocaleString('de-DE')} €</strong></span></div>
+      <div class="calc-row"><span>+ Entnahmen (privater Konsum / Privatentnahmen):</span><span>+${entnahmen.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row"><span>./. Einlagen (private Vermögenseinzahlungen):</span><span>-${einlagen.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row total"><span>Steuerlicher Gewinn (§ 4 Abs. 1 EStG):</span><span>${gewinn.toLocaleString('de-DE')} €</span></div>
+      <p style="font-size:0.82rem; color:#047857; margin-top:8px;">
+        Entnahmen werden hinzugerechnet, damit Privataufwand den steuerlichen Erfolg nicht unberechtigt schmälert; Einlagen werden abgezogen, damit reines Privatvermögen nicht irrtümlich besteuert wird.
+      </p>
+    `;
+    sendHeight();
+  }
+
+  function calcBa() {
+    const g1 = parseFloat(document.getElementById('ba-gift1').value) || 0;
+    const g2 = parseFloat(document.getElementById('ba-gift2').value) || 0;
+    const bew = parseFloat(document.getElementById('ba-bewirtung').value) || 0;
+    const buss = parseFloat(document.getElementById('ba-bussgeld').value) || 0;
+
+    // Geschenke: Freigrenze 50 € netto
+    const g1_abz = g1 <= 50 ? g1 : 0;
+    const g1_hinz = g1 > 50 ? g1 : 0;
+
+    const g2_abz = g2 <= 50 ? g2 : 0;
+    const g2_hinz = g2 > 50 ? g2 : 0;
+
+    // Bewirtung: 70 % abziehbar, 30 % nicht abziehbar
+    const bew_abz = bew * 0.70;
+    const bew_hinz = bew * 0.30;
+
+    // Bußgeld: 0 % abziehbar
+    const buss_hinz = buss;
+
+    const total_hinz = g1_hinz + g2_hinz + bew_hinz + buss_hinz;
+
+    const res = document.getElementById('ba-result');
+    res.className = 'result-box alert-warning';
+    res.innerHTML = `
+      <span class="badge badge-warning">Außerbilanzielle Gewinnkorrektur (§ 4 Abs. 5 EStG)</span>
+      <h4 style="color:#92400e; margin-bottom:8px;">Aufwandsneutralisation</h4>
+      <div class="calc-row"><span>Geschenk 1 (${g1} €): ${g1 <= 50 ? 'Eingehalten (abziehbar)' : 'Freigrenze überschritten (0 % abziehbar)'}</span><span>${g1_hinz > 0 ? '+' + g1_hinz.toLocaleString('de-DE') + ' € Hinzurechnung' : '0 € Korrektur'}</span></div>
+      <div class="calc-row"><span>Geschenk 2 (${g2} €): ${g2 <= 50 ? 'Eingehalten (abziehbar)' : 'Freigrenze überschritten (0 % abziehbar)'}</span><span>${g2_hinz > 0 ? '+' + g2_hinz.toLocaleString('de-DE') + ' € Hinzurechnung' : '0 € Korrektur'}</span></div>
+      <div class="calc-row"><span>Geschäftliche Bewirtung (${bew.toLocaleString('de-DE')} €): 30 % nicht abziehbar</span><span>+${bew_hinz.toLocaleString('de-DE')} € Hinzurechnung</span></div>
+      <div class="calc-row"><span>Bußgelder (§ 4 Abs. 5 Satz 1 Nr. 8 EStG): 100 % nicht abziehbar</span><span>+${buss_hinz.toLocaleString('de-DE')} € Hinzurechnung</span></div>
+      <div class="calc-row total"><span>Gesamte außerbilanzielle Gewinnerhöhung:</span><span>+${total_hinz.toLocaleString('de-DE')} €</span></div>
+      <p style="font-size:0.82rem; color:#78350f; margin-top:8px;">
+        Nach § 4 Abs. 7 EStG müssen diese Aufwendungen getrennt von den übrigen Betriebsausgaben aufgezeichnet werden. Fehlt die getrennte Verbuchung, entfällt der Abzug in voller Höhe!
+      </p>
+    `;
+    sendHeight();
+  }
+
+  function sendHeight() {
+    const height = document.documentElement.scrollHeight;
+    window.parent.postMessage({ iframeHeight: height, frameHeight: height }, '*');
+  }
+  window.addEventListener('load', () => {
+    evalBfp();
+    calcBvv();
+    calcBa();
+  });
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+</script>
+</body>
+</html>

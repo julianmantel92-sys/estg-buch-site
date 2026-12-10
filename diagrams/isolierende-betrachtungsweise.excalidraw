@@ -1,0 +1,65 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "box-top",
+      "type": "rectangle",
+      "x": 240,
+      "y": 70,
+      "width": 480,
+      "height": 85,
+      "backgroundColor": "#f8fafc",
+      "strokeColor": "#94a3b8",
+      "label": "Ausgangssachverhalt: Steuerausländer besitzt Immobilie im Inland\nGebäude in Deutschland wird im ausländischen Betriebsvermögen bilanziert"
+    },
+    {
+      "id": "box-subsidiaritaet",
+      "type": "rectangle",
+      "x": 70,
+      "y": 200,
+      "width": 380,
+      "height": 110,
+      "backgroundColor": "#fff7ed",
+      "strokeColor": "#ea580c",
+      "label": "1. Subsidiaritätsprinzip (§ 21 Abs. 3 EStG)\nBetriebsvermögen verdrängt V&V!\nGewerberecht schluckt Vermietung"
+    },
+    {
+      "id": "box-betriebsstaette",
+      "type": "rectangle",
+      "x": 510,
+      "y": 200,
+      "width": 380,
+      "height": 110,
+      "backgroundColor": "#eff6ff",
+      "strokeColor": "#2563eb",
+      "label": "2. Inlandsbezug (§ 49 Abs. 1 Nr. 2 Buchst. a EStG)\nGewerbe in D erfordert inländische Betriebsstätte (§ 12 AO)\nEin vermietetes Gebäude ist KEINE Betriebsstätte!"
+    },
+    {
+      "id": "box-luecke",
+      "type": "rectangle",
+      "x": 260,
+      "y": 345,
+      "width": 440,
+      "height": 90,
+      "backgroundColor": "#fef2f2",
+      "strokeColor": "#dc2626",
+      "label": "🛑 FATALE BESTEUERUNGSLÜCKE OHNE § 49 ABS. 2 EStG\nKein Gewerbe (keine Betriebsstätte) + Keine V&V (verdrängt)\n= 0 € Steueranspruch in Deutschland!"
+    },
+    {
+      "id": "box-loesung",
+      "type": "rectangle",
+      "x": 160,
+      "y": 480,
+      "width": 640,
+      "height": 120,
+      "backgroundColor": "#ecfdf5",
+      "strokeColor": "#059669",
+      "label": "✅ DIE LÖSUNG: ISOLIERENDE BETRACHTUNGSWEISE (§ 49 ABS. 2 EStG)\nAusländisches Betriebsvermögen wird ausgeblendet (Scheuklappen-Regel)\nRechtsfolge: Inländische Einkünfte aus Vermietung und Verpachtung (§ 49 Abs. 1 Nr. 6 EStG)"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  }
+}

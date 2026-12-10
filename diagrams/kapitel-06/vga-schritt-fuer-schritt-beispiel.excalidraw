@@ -1,0 +1,421 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "quarto-lecture-steuerlehre",
+  "elements": [
+    {
+      "id": "r1",
+      "type": "rectangle",
+      "x": 40,
+      "y": 18,
+      "width": 880,
+      "height": 82,
+      "angle": 0,
+      "strokeColor": "#cbd5e1",
+      "backgroundColor": "#f8fafc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "t1",
+      "type": "text",
+      "x": 60,
+      "y": 28,
+      "width": 840,
+      "height": 62,
+      "angle": 0,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "text": "Schritt 1 · Ausgangsfall: Überhöhtes GF-Gehalt (Braun Tech GmbH)\nAlleingesellschafter-GF T. Braun erhält 180.000 € — fremdüblich: 130.000 € (Differenz: 50.000 €).",
+      "fontSize": 14,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "a1",
+      "type": "arrow",
+      "x": 480,
+      "y": 100,
+      "width": 10,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#2563eb",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          34
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "startArrowhead": null,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "r2",
+      "type": "rectangle",
+      "x": 40,
+      "y": 136,
+      "width": 880,
+      "height": 134,
+      "angle": 0,
+      "strokeColor": "#2563eb",
+      "backgroundColor": "#eff6ff",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "t2",
+      "type": "text",
+      "x": 60,
+      "y": 146,
+      "width": 840,
+      "height": 114,
+      "angle": 0,
+      "strokeColor": "#1e3a8a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "text": "Schritt 2 · 4 Tatbestandsmerkmale vGA (§ 8 Abs. 3 Satz 2 KStG)\n1. Vermögensminderung: 50.000 € | 2. Durch Gesellschaftsverhältnis veranlasst (Fremdvergleich)\n3. Einkommensauswirkung in GmbH-GuV | 4. Kein Gewinnverteilungsbeschluss → 50.000 € vGA!",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "a2l",
+      "type": "arrow",
+      "x": 480,
+      "y": 270,
+      "width": 10,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#dc2626",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          24
+        ],
+        [
+          -228,
+          24
+        ],
+        [
+          -228,
+          54
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "startArrowhead": null,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "a2r",
+      "type": "arrow",
+      "x": 480,
+      "y": 294,
+      "width": 10,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#ea580c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          228,
+          0
+        ],
+        [
+          228,
+          30
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "startArrowhead": null,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "r3l",
+      "type": "rectangle",
+      "x": 40,
+      "y": 326,
+      "width": 425,
+      "height": 196,
+      "angle": 0,
+      "strokeColor": "#dc2626",
+      "backgroundColor": "#fef2f2",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "t3l",
+      "type": "text",
+      "x": 56,
+      "y": 338,
+      "width": 392,
+      "height": 174,
+      "angle": 0,
+      "strokeColor": "#991b1b",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "text": "Schritt 3a · GmbH (§ 8 Abs. 3 S. 2 KStG)\n• Außerbilanzielle Hinzurechnung: +50.000,00 €\n• KSt (15 %) + SolZ: 7.912,50 €\n• GewSt (400 % = 14 %): 7.000,00 €\n→ Mehrsteuer GmbH: +14.912,50 € (29,825 %)",
+      "fontSize": 12.5,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "r3r",
+      "type": "rectangle",
+      "x": 495,
+      "y": 326,
+      "width": 425,
+      "height": 196,
+      "angle": 0,
+      "strokeColor": "#ea580c",
+      "backgroundColor": "#fff7ed",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "t3r",
+      "type": "text",
+      "x": 511,
+      "y": 338,
+      "width": 392,
+      "height": 174,
+      "angle": 0,
+      "strokeColor": "#9a3412",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "text": "Schritt 3b · Gesellschafter (§ 20 I Nr. 1 S. 2)\n• Fiktive Dividende: 50.000,00 €\n• Abgeltungsteuer (26,375 %): 13.187,50 €\n• LSt auf 50.000 € wird korrigiert\n• Falle § 32d II Nr. 4: ohne Korrektur Regeltarif!",
+      "fontSize": 12.5,
+      "fontFamily": 2,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "a3l",
+      "type": "arrow",
+      "x": 252,
+      "y": 522,
+      "width": 10,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#475569",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          228,
+          22
+        ],
+        [
+          228,
+          42
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "startArrowhead": null,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "a3r",
+      "type": "arrow",
+      "x": 707,
+      "y": 522,
+      "width": 10,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#475569",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          22
+        ],
+        [
+          -227,
+          22
+        ]
+      ],
+      "endArrowhead": "arrow",
+      "startArrowhead": null,
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "r4",
+      "type": "rectangle",
+      "x": 40,
+      "y": 566,
+      "width": 880,
+      "height": 76,
+      "angle": 0,
+      "strokeColor": "#475569",
+      "backgroundColor": "#f1f5f9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "roundness": {
+        "type": 3
+      },
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    },
+    {
+      "id": "t4",
+      "type": "text",
+      "x": 60,
+      "y": 578,
+      "width": 840,
+      "height": 54,
+      "angle": 0,
+      "strokeColor": "#0f172a",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "text": "Schritt 4 · Gesamtergebnis: 14.912,50 € (GmbH) + 13.187,50 € (Braun) = 28.100,00 € (56,20 %!)\nKeine Privatentnahme (§ 4 Abs. 1 EStG), sondern zweistufige Doppelbelastung!",
+      "fontSize": 13,
+      "fontFamily": 2,
+      "textAlign": "center",
+      "verticalAlign": "top",
+      "isDeleted": false,
+      "groupIds": [],
+      "boundElements": []
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff",
+    "gridSize": null
+  },
+  "files": {}
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abfärbe-, § 35-EStG- &amp; Praxisveräußerungs-Rechner (§ 18 EStG)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#ff6a00; --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --success:#10b981; --success-bg:#ecfdf5; --danger:#ef4444; --danger-bg:#fef2f2; --warning:#f59e0b; --warning-bg:#fffbeb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter', -apple-system, sans-serif; background:var(--bg); color:var(--text); padding:16px; line-height:1.5; }
+    .widget-container { max-width:860px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; box-shadow:0 4px 14px rgba(15,23,42,0.06); overflow:hidden; }
+    .widget-header { background:linear-gradient(135deg, #1e293b, #0f172a); color:#fff; padding:18px 24px; }
+    .widget-header h2 { font-size:1.18rem; font-weight:700; margin-bottom:4px; }
+    .widget-header p { font-size:0.83rem; color:#94a3b8; }
+    .tabs { display:flex; border-bottom:1px solid var(--border); background:#f1f5f9; }
+    .tab-btn { flex:1; padding:11px 14px; background:none; border:none; font-weight:600; font-size:0.87rem; color:var(--muted); cursor:pointer; }
+    .tab-btn.active { color:var(--primary); background:#fff; border-bottom:2px solid var(--primary); }
+    .tab-content { padding:20px 24px; display:none; }
+    .tab-content.active { display:block; }
+    .formula-card { background:#f8fafc; border:1px solid var(--border); border-left:4px solid var(--primary); border-radius:8px; padding:10px 14px; margin-bottom:14px; }
+    .formula-label { font-size:0.75rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:3px; }
+    .formula-math { font-size:0.98rem; font-weight:600; color:#1e293b; font-family:'Cambria Math', 'KaTeX_Main', 'Times New Roman', serif; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit, minmax(175px, 1fr)); gap:12px; }
+    .form-group { margin-bottom:10px; }
+    .form-group label { display:block; font-size:0.82rem; font-weight:600; margin-bottom:4px; }
+    .form-control { width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; font-family:inherit; }
+    .result-box { margin-top:14px; padding:15px; border-radius:8px; border-left:4px solid var(--primary); background:#f8fafc; }
+    .result-box.alert-success { background:var(--success-bg); border-color:var(--success); }
+    .result-box.alert-danger { background:var(--danger-bg); border-color:var(--danger); }
+    .calc-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dashed var(--border); font-size:0.87rem; gap:10px; }
+    .calc-row.total { font-weight:700; font-size:0.98rem; border-bottom:none; border-top:2px solid var(--border); padding-top:8px; margin-top:4px; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.74rem; font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+    .badge-success { background:#d1fae5; color:#065f46; }
+    .badge-danger { background:#fee2e2; color:#991b1b; }
+  </style>
+</head>
+<body>
+<div class="widget-container">
+  <div class="widget-header">
+    <h2>§ 35-EStG- &amp; Praxisveräußerungs-Rechner (§ 18 EStG)</h2>
+    <p>Simulieren Sie Abfärbung vs. Schwester-GbR (inkl. GewSt-Anrechnung) sowie den Praxisverkauf (§ 18 Abs. 3 &amp; R 4.6 EStR)</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('t-gewst', this)">1. Abfärbung, GewSt &amp; § 35 EStG</button>
+    <button class="tab-btn" onclick="switchTab('t-verkauf', this)">2. Praxisveräußerung (§ 18 Abs. 3)</button>
+  </div>
+
+  <div id="t-gewst" class="tab-content active">
+    <div class="formula-card">
+      <div class="formula-label">Gewerbesteuer &amp; pauschale ESt-Anrechnung (§ 11 GewStG, § 35 EStG)</div>
+      <div class="formula-math">Mehrbelastung = Messbetrag &middot; max(0; Hebesatz &minus; 400 %) &nbsp;mit&nbsp; Messbetrag = max(0; Gewinn &minus; 24.500 €) &middot; 3,5 %</div>
+    </div>
+    <div class="grid-3">
+      <div class="form-group"><label>Freiberufl. Umsatz (€):</label><input type="number" id="f-ums" class="form-control" value="280000" step="10000" oninput="calcGewst()"></div>
+      <div class="form-group"><label>Freiberufl. Ausgaben (€):</label><input type="number" id="f-aus" class="form-control" value="104000" step="5000" oninput="calcGewst()"></div>
+      <div class="form-group"><label>Gewerbl. Umsatz (€):</label><input type="number" id="g-ums" class="form-control" value="12000" step="1000" oninput="calcGewst()"></div>
+      <div class="form-group"><label>Gewerbl. Ausgaben (€):</label><input type="number" id="g-aus" class="form-control" value="8000" step="1000" oninput="calcGewst()"></div>
+      <div class="form-group"><label>GewSt-Hebesatz (%):</label><input type="number" id="hebesatz" class="form-control" value="450" min="200" max="600" step="10" oninput="calcGewst()"></div>
+    </div>
+    <div id="res-gewst" class="result-box"></div>
+  </div>
+
+  <div id="t-verkauf" class="tab-content">
+    <div class="formula-card">
+      <div class="formula-label">Praxisveräußerung (§ 18 Abs. 3 i. V. m. § 16 Abs. 2 &amp; 4 EStG)</div>
+      <div class="formula-math">Veräußerungsgewinn = Preis &minus; Kosten &minus; Buchwert &nbsp;|&nbsp; Offene Forderungen = laufender Übergangsgewinn (R 4.6 EStR)</div>
+    </div>
+    <div class="grid-3">
+      <div class="form-group"><label>Veräußerungspreis (€):</label><input type="number" id="p-preis" class="form-control" value="260000" step="10000" oninput="calcVerkauf()"></div>
+      <div class="form-group"><label>Veräußerungskosten (€):</label><input type="number" id="p-kosten" class="form-control" value="10000" step="1000" oninput="calcVerkauf()"></div>
+      <div class="form-group"><label>Buchwert Inventar (€):</label><input type="number" id="p-bw" class="form-control" value="90000" step="5000" oninput="calcVerkauf()"></div>
+      <div class="form-group"><label>Offene Forderungen (EÜR) (€):</label><input type="number" id="p-ford" class="form-control" value="30000" step="5000" oninput="calcVerkauf()"></div>
+      <div class="form-group"><label>Alter &ge; 55 J. / BU:</label>
+        <select id="p-alter" class="form-control" onchange="calcVerkauf()">
+          <option value="yes">Ja (Freibetrag § 16 Abs. 4)</option>
+          <option value="no">Nein (&lt; 55 Jahre)</option>
+        </select>
+      </div>
+    </div>
+    <div id="res-verkauf" class="result-box"></div>
+  </div>
+</div>
+<script>
+  const fmt = n => n.toLocaleString('de-DE', {minimumFractionDigits:2, maximumFractionDigits:2});
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
+    sendHeight();
+  }
+
+  function calcGewst() {
+    const fU = +document.getElementById('f-ums').value || 0;
+    const fA = +document.getElementById('f-aus').value || 0;
+    const gU = +document.getElementById('g-ums').value || 0;
+    const gA = +document.getElementById('g-aus').value || 0;
+    const hs = (+document.getElementById('hebesatz').value || 400) / 100;
+
+    const totU = fU + gU;
+    const quote = totU > 0 ? (gU / totU) * 100 : 0;
+    const infiziert = gU > 0 && (quote > 3.0 || gU > 24500);
+
+    const gGew = Math.max(0, gU - gA);
+    const totGew = Math.max(0, (fU - fA) + (gU - gA));
+
+    // Status quo
+    const gewErtragSQ = infiziert ? Math.max(0, totGew - 24500) : 0;
+    const messSQ = gewErtragSQ * 0.035;
+    const gewstSQ = messSQ * hs;
+    const anrSQ = Math.min(gewstSQ, messSQ * 4.0);
+    const defSQ = Math.max(0, gewstSQ - anrSQ);
+
+    // Zwei-Gesellschaften-Modell (Schwester-GbR)
+    const gewErtragZG = Math.max(0, gGew - 24500);
+    const messZG = gewErtragZG * 0.035;
+    const gewstZG = messZG * hs;
+    const anrZG = Math.min(gewstZG, messZG * 4.0);
+    const defZG = Math.max(0, gewstZG - anrZG);
+
+    const el = document.getElementById('res-gewst');
+    el.className = 'result-box ' + (infiziert ? 'alert-danger' : 'alert-success');
+    el.innerHTML = `
+      <span class="badge ${infiziert ? 'badge-danger' : 'badge-success'}">${infiziert ? '⚠️ Vollinfektion (§ 15 Abs. 3 Nr. 1 EStG)' : '✅ Keine Abfärbung (Bagatellgrenze gewahrt)'}</span>
+      <div class="calc-row"><span>Gewerblicher Umsatzanteil (Grenze: &le; 3,0 % UND &le; 24.500 €):</span><span><strong>${quote.toFixed(2).replace('.', ',')} %</strong> (${gU.toLocaleString('de-DE')} €)</span></div>
+      <div class="calc-row"><span>Status quo — Gewerbesteuer (${(hs*100).toFixed(0)} % Hebesatz):</span><span>${fmt(gewstSQ)} €</span></div>
+      <div class="calc-row"><span>Status quo — Anrechnung § 35 EStG (max. 4,0 &middot; Messbetrag):</span><span>&minus;${fmt(anrSQ)} €</span></div>
+      <div class="calc-row"><span><strong>Status quo — Echte jährliche Mehrbelastung:</strong></span><span><strong>${fmt(defSQ)} €</strong></span></div>
+      <div class="calc-row"><span>Zwei-Gesellschaften-Modell (Schwester-GbR, Gewinn ${gGew.toLocaleString('de-DE')} €):</span><span>GewSt: ${fmt(gewstZG)} € (Mehrbelastung: ${fmt(defZG)} €)</span></div>
+      <div class="calc-row total"><span>Jährliche Steuerersparnis durch Auslagerung:</span><span>${fmt(Math.max(0, defSQ - defZG))} €</span></div>
+    `;
+    sendHeight();
+  }
+
+  function calcVerkauf() {
+    const p = +document.getElementById('p-preis').value || 0;
+    const k = +document.getElementById('p-kosten').value || 0;
+    const bw = +document.getElementById('p-bw').value || 0;
+    const ford = +document.getElementById('p-ford').value || 0;
+    const over55 = document.getElementById('p-alter').value === 'yes';
+
+    const rawVg = p - k - bw;
+    const el = document.getElementById('res-verkauf');
+    if (rawVg <= 0) {
+      el.className = 'result-box alert-danger';
+      el.innerHTML = `
+        <span class="badge badge-danger">${rawVg < 0 ? 'Veräußerungsverlust (§ 18 Abs. 3 EStG)' : 'Kein Veräußerungsgewinn (0 €)'}</span>
+        <div class="calc-row"><span>1. Laufender Übergangsgewinn (offene Forderungen, R 4.6 EStR):</span><span><strong>${ford.toLocaleString('de-DE')} €</strong> (regulärer Tarif)</span></div>
+        <div class="calc-row total"><span>2. Veräußerungsergebnis (§ 18 Abs. 3 i. V. m. § 16 Abs. 2):</span><span>${rawVg.toLocaleString('de-DE')} €</span></div>
+        <p style="font-size:0.82rem; margin-top:8px; color:#991b1b;">Ein Veräußerungsverlust kann mit anderen positiven Einkünften ausgeglichen bzw. nach § 10d EStG vor-/rückgetragen werden. Freibetrag (§ 16 Abs. 4) und Tarifermäßigung (§ 34 EStG) entfallen.</p>
+      `;
+      sendHeight();
+      return;
+    }
+
+    const vg = rawVg;
+    const kuerz = over55 && vg > 136000 ? vg - 136000 : 0;
+    const fb = over55 ? Math.max(0, 45000 - kuerz) : 0;
+    const stpflVG = Math.max(0, vg - fb);
+
+    el.className = 'result-box alert-success';
+    el.innerHTML = `
+      <span class="badge badge-success">Praxisveräußerung nach § 18 Abs. 3 EStG (0 € GewSt)</span>
+      <div class="calc-row"><span><strong>Topf 1 — Laufender Übergangsgewinn</strong> (offene Forderungen, R 4.6 EStR &rarr; regulärer Tarif):</span><span><strong>${ford.toLocaleString('de-DE')} €</strong></span></div>
+      <div class="calc-row"><span><strong>Topf 2 — Veräußerungsgewinn</strong> (§ 18 Abs. 3 i. V. m. § 16 Abs. 2):</span><span>${vg.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row"><span>./. Freibetrag (§ 16 Abs. 4 EStG — gilt nur für Topf 2!):</span><span>&minus;${fb.toLocaleString('de-DE')} € ${over55 ? (kuerz > 0 ? '(gekürzt um ' + kuerz.toLocaleString('de-DE') + ' €)' : '(voll)') : '(&lt; 55 J.)'}</span></div>
+      <div class="calc-row"><span>= Tarifbegünstigter Veräußerungsgewinn (§ 34 EStG):</span><span><strong>${stpflVG.toLocaleString('de-DE')} €</strong></span></div>
+      <div class="calc-row total"><span>Summe steuerpflichtige Einkünfte (Topf 1 + Topf 2):</span><span>${(ford + stpflVG).toLocaleString('de-DE')} €</span></div>
+    `;
+    sendHeight();
+  }
+
+  function sendHeight() {
+    const height = document.documentElement.scrollHeight;
+    window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+  }
+  window.addEventListener('load', () => { calcGewst(); calcVerkauf(); });
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+</script>
+</body>
+</html>

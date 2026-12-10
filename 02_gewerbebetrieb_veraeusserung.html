@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Einkünfte aus Gewerbebetrieb, Veräußerungstatbestände und Teileinkünfteverfahren – Einkommensteuerrecht (EStG)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./03_gewinnermittlung_buchfuehrung.html" rel="next">
+<link href="./01_steuerpflicht.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0a0bae3333c019e7294b8a0c69903e74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="site_libs/quarto-contrib/quarto-project/moodle/drag.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02_gewerbebetrieb_veraeusserung.html">Gewerbebetrieb &amp; Gewinnermittlung</a></li><li class="breadcrumb-item"><a href="./02_gewerbebetrieb_veraeusserung.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Einkünfte aus Gewerbebetrieb, Veräußerungstatbestände und Teileinkünfteverfahren</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Einkommensteuerrecht (EStG)</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Suchen"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Einkommensteuerrecht — Themenübersicht</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Grundlagen der Einkommensteuer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_steuerpflicht.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Die persönliche Steuerpflicht und das System der Einkommensermittlung</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Gewerbebetrieb &amp; Gewinnermittlung</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_gewerbebetrieb_veraeusserung.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Einkünfte aus Gewerbebetrieb, Veräußerungstatbestände und Teileinkünfteverfahren</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_gewinnermittlung_buchfuehrung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Steuerliche Gewinnermittlung, Buchführungspflicht und Betriebsausgabenabzug</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Selbständige Arbeit &amp; Freie Berufe</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04__selbstaendige_arbeit_18_estg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Einkünfte aus selbständiger Arbeit nach § 18 EStG</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_01_Parnterschaft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Partnerschaftsgesellschaft (PartG / PartG mbB) &amp; Freie Berufe im Einkommensteuerrecht</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Nichtselbständige Arbeit &amp; Lohnsteuer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05__nicht_selbständige_Arbeit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Einkünfte aus nichtselbständiger Arbeit (§ 19 EStG) und Verlustausgleich (§ 2 Abs. 3 EStG)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_02_lohnsteuerabzug_elstam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Lohnsteuerabzugsverfahren, Steuerklassen, ELStAM &amp; Faktorverfahren (§§ 38–39f EStG)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_03_dienstwagenregelung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dienstwagenregelung</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Kapitalvermögen &amp; Abgeltungsteuer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_Einkünfte_aus_Kapitalvermögen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Einkünfte aus Kapitalvermögen (§ 20 EStG), Abgeltungsteuer (§ 32d EStG) und Teileinkünfteverfahren</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+   
+  <ul>
+  <li><a href="#dogmatik-und-abgrenzung-des-gewerbebetriebs-nach-15-estg" id="toc-dogmatik-und-abgrenzung-des-gewerbebetriebs-nach-15-estg" class="nav-link active" data-scroll-target="#dogmatik-und-abgrenzung-des-gewerbebetriebs-nach-15-estg"><span class="header-section-number">2.1</span> Dogmatik und Abgrenzung des Gewerbebetriebs nach § 15 EStG</a>
+  <ul class="collapse">
+  <li><a href="#die-tatbestandsmerkmale-des-originären-gewerbebetriebs-15-abs.-2-estg" id="toc-die-tatbestandsmerkmale-des-originären-gewerbebetriebs-15-abs.-2-estg" class="nav-link" data-scroll-target="#die-tatbestandsmerkmale-des-originären-gewerbebetriebs-15-abs.-2-estg"><span class="header-section-number">2.1.1</span> Die Tatbestandsmerkmale des originären Gewerbebetriebs (§ 15 Abs. 2 EStG)</a></li>
+  <li><a href="#mitunternehmerschaft-sondervergütungen-und-fiktionen-15-abs.-1-nr.-2-abs.-3-estg" id="toc-mitunternehmerschaft-sondervergütungen-und-fiktionen-15-abs.-1-nr.-2-abs.-3-estg" class="nav-link" data-scroll-target="#mitunternehmerschaft-sondervergütungen-und-fiktionen-15-abs.-1-nr.-2-abs.-3-estg"><span class="header-section-number">2.1.2</span> Mitunternehmerschaft, Sondervergütungen und Fiktionen (§ 15 Abs. 1 Nr. 2, Abs. 3 EStG)</a></li>
+  </ul></li>
+  <li><a href="#veräußerung-und-aufgabe-des-betriebs-nach-16-estg" id="toc-veräußerung-und-aufgabe-des-betriebs-nach-16-estg" class="nav-link" data-scroll-target="#veräußerung-und-aufgabe-des-betriebs-nach-16-estg"><span class="header-section-number">2.2</span> Veräußerung und Aufgabe des Betriebs nach § 16 EStG</a>
+  <ul class="collapse">
+  <li><a href="#systematik-und-tatbestandsmerkmale-des-16-abs.-1-und-abs.-3-estg" id="toc-systematik-und-tatbestandsmerkmale-des-16-abs.-1-und-abs.-3-estg" class="nav-link" data-scroll-target="#systematik-und-tatbestandsmerkmale-des-16-abs.-1-und-abs.-3-estg"><span class="header-section-number">2.2.1</span> Systematik und Tatbestandsmerkmale des § 16 Abs. 1 und Abs. 3 EStG</a></li>
+  <li><a href="#die-begünstigungen-nach-16-abs.-4-und-34-estg" id="toc-die-begünstigungen-nach-16-abs.-4-und-34-estg" class="nav-link" data-scroll-target="#die-begünstigungen-nach-16-abs.-4-und-34-estg"><span class="header-section-number">2.2.2</span> Die Begünstigungen nach § 16 Abs. 4 und § 34 EStG</a></li>
+  </ul></li>
+  <li><a href="#veräußerung-von-anteilen-an-kapitalgesellschaften-nach-17-estg" id="toc-veräußerung-von-anteilen-an-kapitalgesellschaften-nach-17-estg" class="nav-link" data-scroll-target="#veräußerung-von-anteilen-an-kapitalgesellschaften-nach-17-estg"><span class="header-section-number">2.3</span> Veräußerung von Anteilen an Kapitalgesellschaften nach § 17 EStG</a>
+  <ul class="collapse">
+  <li><a href="#der-tatbestand-und-die-ersatztatbestände-des-17-estg" id="toc-der-tatbestand-und-die-ersatztatbestände-des-17-estg" class="nav-link" data-scroll-target="#der-tatbestand-und-die-ersatztatbestände-des-17-estg"><span class="header-section-number">2.3.1</span> Der Tatbestand und die Ersatztatbestände des § 17 EStG</a></li>
+  <li><a href="#freibetrag-nach-17-abs.-3-estg-und-verlustverrechnungsverbote" id="toc-freibetrag-nach-17-abs.-3-estg-und-verlustverrechnungsverbote" class="nav-link" data-scroll-target="#freibetrag-nach-17-abs.-3-estg-und-verlustverrechnungsverbote"><span class="header-section-number">2.3.2</span> Freibetrag nach § 17 Abs. 3 EStG und Verlustverrechnungsverbote</a></li>
+  </ul></li>
+  <li><a href="#das-teileinkünfteverfahren-im-ertragsteuerrecht" id="toc-das-teileinkünfteverfahren-im-ertragsteuerrecht" class="nav-link" data-scroll-target="#das-teileinkünfteverfahren-im-ertragsteuerrecht"><span class="header-section-number">2.4</span> Das Teileinkünfteverfahren im Ertragsteuerrecht</a>
+  <ul class="collapse">
+  <li><a href="#die-gesetzliche-konzeption-nach-3-nr.-40-und-3c-abs.-2-estg" id="toc-die-gesetzliche-konzeption-nach-3-nr.-40-und-3c-abs.-2-estg" class="nav-link" data-scroll-target="#die-gesetzliche-konzeption-nach-3-nr.-40-und-3c-abs.-2-estg"><span class="header-section-number">2.4.1</span> Die gesetzliche Konzeption nach § 3 Nr. 40 und § 3c Abs. 2 EStG</a></li>
+  <li><a href="#systemvergleich-und-außerbilanzielle-korrektur-betriebs--versus-privatvermögen" id="toc-systemvergleich-und-außerbilanzielle-korrektur-betriebs--versus-privatvermögen" class="nav-link" data-scroll-target="#systemvergleich-und-außerbilanzielle-korrektur-betriebs--versus-privatvermögen"><span class="header-section-number">2.4.2</span> Systemvergleich und außerbilanzielle Korrektur: Betriebs- versus Privatvermögen</a></li>
+  </ul></li>
+  <li><a href="#methodischer-quick-check" id="toc-methodischer-quick-check" class="nav-link" data-scroll-target="#methodischer-quick-check"><span class="header-section-number">2.5</span> Methodischer Quick-Check</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<header class="custom-sticky-header">
+  <div class="header-container">
+    <div class="header-left">
+      <span class="course-badge">Praxis-Ratgeber</span>
+    </div>
+    <div class="header-center">
+      <span class="header-title">Erbrecht &amp; Nachfolgeplanung</span>
+    </div>
+    <div class="header-right">
+      <span class="header-semester">Stand: 2026</span>
+    </div>
+  </div>
+</header>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./02_gewerbebetrieb_veraeusserung.html">Gewerbebetrieb &amp; Gewinnermittlung</a></li><li class="breadcrumb-item"><a href="./02_gewerbebetrieb_veraeusserung.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Einkünfte aus Gewerbebetrieb, Veräußerungstatbestände und Teileinkünfteverfahren</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-gewerbebetrieb" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Einkünfte aus Gewerbebetrieb, Veräußerungstatbestände und Teileinkünfteverfahren</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Gewerbebegriff, Mitunternehmerschaft, Betriebs- und Anteilsveräußerungen sowie das Teileinkünfteverfahren im System der §§ 15, 15a, 16, 17, 3 Nr. 40 und 3c Abs. 2 EStG</em></p>
+<p>Die Einkünfte aus Gewerbebetrieb nach <span class="law-tooltip" data-text="§ 15 EStG regelt die Einkünfte aus Gewerbebetrieb, einschließlich Einzelunternehmen, Mitunternehmerschaften (Abs. 1 Nr. 2), originärer gewerblicher Tätigkeit (Abs. 2) sowie Abfärbung und gewerblicher Prägung (Abs. 3).">§ 15 EStG</span> bilden das Zentrum der unternehmerischen Ertragsbesteuerung. Diese Vorlesungseinheit behandelt die <strong>Qualifikation gewerblicher Einkünfte</strong> (laufende Tätigkeit, Mitunternehmerschaften, Verlustbeschränkung nach § 15a, Abfärbung und Prägung), die <strong>außerordentlichen Realisationstatbestände</strong> (§§ 16 und 17 EStG) sowie das <strong>Teileinkünfteverfahren</strong> (§§ 3 Nr. 40, 3c Abs. 2 EStG).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Querverweis im Vorlesungsbuch
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Wie der laufende steuerliche Gewinn zahlenmäßig ermittelt wird (Betriebsvermögensvergleich nach § 4 Abs. 1, EÜR nach § 4 Abs. 3, Buchführungspflicht nach §§ 140, 141 AO / § 241a HGB sowie Abzugsverbote nach § 4 Abs. 4a und Abs. 5 EStG), ist als eigenständige, für alle Gewinneinkunftsarten geltende Einheit in <a href="./03_gewinnermittlung_buchfuehrung.html"><strong>Kapitel 3: Steuerliche Gewinnermittlung &amp; Buchführungspflicht</strong></a> dargestellt.</p>
+</div>
+</div>
+<section id="dogmatik-und-abgrenzung-des-gewerbebetriebs-nach-15-estg" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="dogmatik-und-abgrenzung-des-gewerbebetriebs-nach-15-estg"><span class="header-section-number">2.1</span> Dogmatik und Abgrenzung des Gewerbebetriebs nach § 15 EStG</h2>
+<p>Die Einkünfte aus Gewerbebetrieb zählen gemäß <span class="law-tooltip" data-text="§ 2 Abs. 1 Satz 1 Nr. 2 EStG: Der Einkommensteuer unterliegen Einkünfte aus Gewerbebetrieb.">§ 2 Abs. 1 Satz 1 Nr. 2 EStG</span> zu den Gewinneinkunftsarten (<span class="law-tooltip" data-text="§ 2 Abs. 2 Satz 1 Nr. 1 EStG: Einkünfte sind bei Land- und Forstwirtschaft, Gewerbebetrieb und selbständiger Arbeit der Gewinn (§§ 4 bis 7k und 13a).">§ 2 Abs. 2 Satz 1 Nr. 1 EStG</span>) und bilden das zentrale Anknüpfungsglied für das gewerbesteuerliche Objektsteuerregime nach <span class="law-tooltip" data-text="§ 2 Abs. 1 Satz 2 GewStG: Unter Gewerbebetrieb ist ein gewerbliches Unternehmen im Sinne des Einkommensteuergesetzes zu verstehen.">§ 2 Abs. 1 Satz 2 GewStG</span>. Das Einkommensteuergesetz verfolgt dabei den Zweck, die am Markt erwirtschaftete unternehmerische Ertragskraft zu erfassen und gleichzeitig eine präzise Trennlinie zu den übrigen Gewinneinkünften sowie zur privaten Vermögenssphäre zu ziehen.</p>
+<section id="die-tatbestandsmerkmale-des-originären-gewerbebetriebs-15-abs.-2-estg" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="die-tatbestandsmerkmale-des-originären-gewerbebetriebs-15-abs.-2-estg"><span class="header-section-number">2.1.1</span> Die Tatbestandsmerkmale des originären Gewerbebetriebs (§ 15 Abs. 2 EStG)</h3>
+<p>Die Legaldefinition des <span class="law-tooltip" data-text="§ 15 Abs. 2 Satz 1 EStG: Eine selbständige nachhaltige Betätigung, die mit der Absicht, Gewinn zu erzielen, unternommen wird und sich als Beteiligung am allgemeinen wirtschaftlichen Verkehr darstellt, ist Gewerbebetrieb, wenn die Betätigung weder als Ausübung von Land- und Forstwirtschaft noch als Ausübung eines freien Berufs noch als eine andere selbständige Arbeit anzusehen ist.">§ 15 Abs. 2 Satz 1 EStG</span> operationalisiert den Gewerbebetrieb über vier kumulative Positivmerkmale sowie drei Negativmerkmale. Nur wenn sämtliche Merkmale in einer Gesamtschau erfüllt sind, liegt ein originärer Gewerbebetrieb nach <span class="law-tooltip" data-text="§ 15 Abs. 1 Satz 1 Nr. 1 EStG: Einkünfte aus Gewerbebetrieb sind Einkünfte aus gewerblichen Unternehmen.">§ 15 Abs. 1 Satz 1 Nr. 1 EStG</span> vor:</p>
+<ul>
+<li><strong>Selbständigkeit:</strong> Der Steuerpflichtige handelt auf eigene Rechnung (<em>Unternehmerrisiko</em>, insbesondere Vergütungs- und Ausfallrisiko) und auf eigene Verantwortung (<em>Unternehmerinitiative</em>), ist persönlich frei von Weisungen Dritter und nicht in einen fremden geschäftlichen Organismus eingegliedert (Abgrenzung zur nichtselbständigen Arbeit nach <span class="law-tooltip" data-text="§ 19 Abs. 1 Satz 1 Nr. 1 EStG: Zu den Einkünften aus nichtselbständiger Arbeit gehören Gehälter, Löhne, Gratifikationen, Tantiemen und andere Bezüge und Vorteile für eine Beschäftigung im öffentlichen oder privaten Dienst.">§ 19 EStG</span>).</li>
+<li><strong>Nachhaltigkeit:</strong> Die Tätigkeit ist objektiv auf Wiederholung angelegt und wird von dem subjektiven Willen getragen, die Betätigung bei sich bietender Gelegenheit dauerhaft zur Erzielung von Einnahmen fortzuführen. Auch ein einzelner Geschäftsabschluss kann nachhaltig sein, wenn von vornherein Wiederholungsabsicht besteht.</li>
+<li><strong>Gewinnerzielungsabsicht:</strong> Das subjektive Streben nach einer Betriebsvermögensmehrung in Gestalt eines steuerlichen <strong>Totalgewinns</strong> von der Gründung bis zur Einstellung oder Veräußerung des Betriebs (<span class="law-tooltip" data-text="§ 15 Abs. 2 Satz 3 EStG: Ein Gewerbebetrieb liegt, wenn seine Voraussetzungen im Übrigen gegeben sind, auch dann vor, wenn die Gewinnerzielungsabsicht nur ein Nebenzweck ist.">§ 15 Abs. 2 Satz 3 EStG</span>). Fehlt diese Absicht dauerhaft und dient die Tätigkeit primär persönlichen Neigungen, greift das Rechtsinstitut der steuerlich unbeachtlichen <strong>Liebhaberei</strong>.</li>
+<li><strong>Beteiligung am allgemeinen wirtschaftlichen Verkehr:</strong> Die entgeltliche Leistungserbringung wird für Dritte nach außen erkennbar am Markt angeboten, wobei das Angebot an eine – wenn auch kleine – Allgemeinheit gerichtet sein muss (ausreichend ist die Tätigkeit für einen einzigen Auftraggeber, sofern dieser am Markt ausgetauscht werden könnte).</li>
+</ul>
+<p>Dem stehen drei zwingende <strong>Negativmerkmale (Ausschlusskriterien)</strong> gegenüber: Die Betätigung darf weder als Ausübung von Land- und Forstwirtschaft (<span class="law-tooltip" data-text="§ 13 Abs. 1 Nr. 1 EStG: Einkünfte aus Land- und Forstwirtschaft sind Einkünfte aus dem Betrieb von Landwirtschaft, Forstwirtschaft, Weinbau, Gartenbau und aus allen Betrieben, die Pflanzen und Pflanzenteile mit Hilfe der Naturkräfte gewinnen.">§ 13 EStG</span>) noch als freiberufliche bzw. andere selbständige Arbeit (<span class="law-tooltip" data-text="§ 18 Abs. 1 Nr. 1 EStG: Zu den Einkünften aus selbständiger Arbeit gehören Einkünfte aus freiberuflicher Tätigkeit (wissenschaftliche, künstlerische, schriftstellerische, unterrichtende oder erzieherische Tätigkeit sowie die Katalogberufe wie Ärzte, Rechtsanwälte, Steuerberater, Ingenieure, Architekten).">§ 18 EStG</span>) zu qualifizieren sein. Überdies darf die Tätigkeit nicht das Gepräge einer reinen <strong>privaten Vermögensverwaltung</strong> im Sinne des <span class="law-tooltip" data-text="§ 14 Satz 3 AO: Eine Vermögensverwaltung liegt in der Regel vor, wenn Vermögen genutzt, zum Beispiel Kapitalvermögen verzinslich angelegt oder unbewegliches Vermögen vermietet oder verpachtet wird.">§ 14 Satz 3 AO</span> tragen, bei der die bloße Fruchtziehung aus zu erhaltenden Substanzwerten (z. B. Vermietung nach <span class="law-tooltip" data-text="§ 21 Abs. 1 Satz 1 Nr. 1 EStG: Einkünfte aus Vermietung und Verpachtung sind Einkünfte aus Vermietung und Verpachtung von unbeweglichem Vermögen.">§ 21 EStG</span> oder Kapitalanlage nach <span class="law-tooltip" data-text="§ 20 Abs. 1 EStG regelt die laufenden Einkünfte aus Kapitalvermögen (Dividenden, Zinsen).">§ 20 EStG</span>) im Vordergrund steht.</p>
+<div id="fig-gewerbe-pruefung" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gewerbe-pruefung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/kapitel-15/gewerbebetrieb-pruefung.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gewerbe-pruefung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;2.1: Prüfungsschema zur Begriffsbestimmung des Gewerbebetriebs nach § 15 Abs. 2 EStG
+</figcaption>
+</figure>
+</div>
+<!-- Excalidraw-Quellcode: diagrams/kapitel-15/gewerbebetrieb-pruefung.excalidraw -->
+<details><summary>💡 Deep Dive: Praxisbeispiele zu Liebhaberei und gewerblichem Grundstückshandel (3-Objekt-Grenze)</summary>
+<ul>
+<li><strong>Fall 1 — Abgrenzung zur Liebhaberei (Fehlende Totalgewinnabsicht):</strong> Rechtsanwalt Dr.&nbsp;R erwirbt neben seiner hochprofitablen Kanzlei (<span class="law-tooltip" data-text="§ 18 Abs. 1 Nr. 1 EStG: Einkünfte aus freiberuflicher Tätigkeit.">§ 18 EStG</span>) eine hochseetaugliche Segelyacht und bietet diese über eine Agentur zum Verchartern an. Über 10 Jahre hinweg erzielt er jährliche Chartereinnahmen von 15.000 €, denen Abschreibungen, Liegeplatz- und Instandhaltungskosten von jährlich 45.000 € gegenüberstehen (laufender jährlicher Verlust: 30.000 €). Da nach betriebswirtschaftlicher Prognose über die gesamte Nutzungsdauer kein positiver Totalüberschuss erreichbar ist und R das Geschäftsmodell nicht anpasst, stuft das Finanzamt die Betätigung als steuerlich irrelevante <strong>Liebhaberei</strong> ein. Die Verluste dürfen weder mit den Kanzleigewinnen noch mit anderen Einkünften verrechnet werden (<span class="law-tooltip" data-text="§ 15 Abs. 2 Satz 1 EStG setzt das Vorliegen einer Gewinnerzielungsabsicht zwingend voraus.">§ 15 Abs. 2 Satz 1 EStG</span>).</li>
+<li><strong>Fall 2 — Überschreiten der privaten Vermögensverwaltung (Gewerblicher Grundstückshandel):</strong> Privatier P erwirbt im Kalenderjahr 2024 ein Mehrfamilienhaus, teilt es in 5 Eigentumswohnungen nach WEG auf und veräußert 4 dieser Wohnungen bis Ende 2026 mit einem Gesamtgewinn von 420.000 €. Nach der ständigen BFH-Rechtsprechung zur <strong>Drei-Objekt-Grenze</strong> indiziert die Veräußerung von mehr als drei Objekten innerhalb eines engen zeitlichen Zusammenhangs (Regelfrist: fünf Jahre zwischen Erwerb/Errichtung/Modernisierung und Verkauf) eine zumindest bedingte Veräußerungsabsicht von Beginn an. P überschreitet damit die Grenze der privaten Vermögensverwaltung (<span class="law-tooltip" data-text="§ 14 Satz 3 AO: Eine Vermögensverwaltung liegt in der Regel vor, wenn Vermögen genutzt, zum Beispiel Kapitalvermögen verzinslich angelegt oder unbewegliches Vermögen vermietet oder verpachtet wird.">§ 14 Satz 3 AO</span>) und erzielt für alle vier Wohnungen voll einkommensteuer- und gewerbesteuerpflichtige Einkünfte aus Gewerbebetrieb nach <span class="law-tooltip" data-text="§ 15 Abs. 1 Satz 1 Nr. 1 EStG: Einkünfte aus gewerblichen Unternehmen.">§ 15 Abs. 1 Satz 1 Nr. 1 EStG</span>.</li>
+</ul>
+</details>
+</section>
+<section id="mitunternehmerschaft-sondervergütungen-und-fiktionen-15-abs.-1-nr.-2-abs.-3-estg" class="level3" data-number="2.1.2">
+<h3 data-number="2.1.2" class="anchored" data-anchor-id="mitunternehmerschaft-sondervergütungen-und-fiktionen-15-abs.-1-nr.-2-abs.-3-estg"><span class="header-section-number">2.1.2</span> Mitunternehmerschaft, Sondervergütungen und Fiktionen (§ 15 Abs. 1 Nr. 2, Abs. 3 EStG)</h3>
+<p>Bei Personengesellschaften (OHG, KG, GbR) ist nicht die Gesellschaft selbst Einkommensteuersubjekt, sondern die dahinterstehenden Gesellschafter nach dem <strong>Transparenzprinzip</strong>. Gemäß <span class="law-tooltip" data-text="§ 15 Abs. 1 Satz 1 Nr. 2 EStG: Einkünfte aus Gewerbebetrieb sind die Gewinnanteile der Gesellschafter einer OHG, einer KG und einer anderen Gesellschaft, bei der der Gesellschafter als Unternehmer (Mitunternehmer) des Betriebs anzusehen ist, und die Vergütungen, die der Gesellschafter von der Gesellschaft für seine Tätigkeit im Dienst der Gesellschaft oder für die Hingabe von Darlehen oder für die Überlassung von Wirtschaftsgütern bezogen hat.">§ 15 Abs. 1 Satz 1 Nr. 2 EStG</span> setzt die Mitunternehmerstellung voraus, dass der Gesellschafter <strong>Mitunternehmerinitiative</strong> (Stimm-, Kontroll- und Widerspruchsrechte, zumindest wie ein Kommanditist nach HGB) entfalten kann und <strong>Mitunternehmerrisiko</strong> (Beteiligung am laufenden Gewinn und Verlust sowie an den stillen Reserven inkl. Geschäftswert) trägt.</p>
+<section id="mitunternehmerstellung-15-abs.-1-satz-1-nr.-2-estg" class="level4 unnumbered unlisted flip-card">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="mitunternehmerstellung-15-abs.-1-satz-1-nr.-2-estg">Mitunternehmerstellung (§ 15 Abs. 1 Satz 1 Nr. 2 EStG)</h4>
+<p>Als Mitunternehmer gilt, wer wie ein Unternehmer im Betrieb mitwirkt. Dafür müssen zwei Merkmale <strong>stets gemeinsam</strong> vorliegen: <strong>Mitunternehmerinitiative</strong> (mindestens die Stimm- und Kontrollrechte eines Kommanditisten) und <strong>Mitunternehmerrisiko</strong> (Beteiligung an Gewinn, Verlust sowie den stillen Reserven inklusive Firmenwert).</p>
+</section>
+<p>Die Gewinnermittlung einer Mitunternehmerschaft erfolgt zwingend <strong>zweistufig</strong> (additives Verfahren):</p>
+<ol type="1">
+<li><strong>Erste Stufe (Gesamthandsbilanz):</strong> Ermittlung des steuerbilanziellen Gewinnanteils jedes Mitunternehmers aus dem Gesamthandsvermögen der Personengesellschaft.</li>
+<li><strong>Zweite Stufe (Sonderbilanzen &amp; Sondervergütungen):</strong> Hinzurechnung der <strong>Sondervergütungen</strong>, die der Gesellschafter von der Gesellschaft für seine Tätigkeit im Dienst der Gesellschaft (z. B. Geschäftsführergehalt), für die Hingabe von Darlehen (Zinsen) oder für die Überlassung von Wirtschaftsgütern (Miete oder Pacht für Grundstücke/Patente im Sonderbetriebsvermögen) bezogen hat. Obwohl diese Zahlungen in der Handelsbilanz der Gesellschaft als Aufwand verbucht wurden, qualifiziert <span class="law-tooltip" data-text="§ 15 Abs. 1 Satz 1 Nr. 2 Halbsatz 2 EStG erfasst Tätigkeitsvergütungen, Darlehenszinsen und Nutzungsvergütungen eines Mitunternehmers als originäre Einkünfte aus Gewerbebetrieb.">§ 15 Abs. 1 Satz 1 Nr. 2 Halbsatz 2 EStG</span> sie steuerlich in gewerbliche Einkünfte um, um Mitunternehmer einem Einzelunternehmer gleichzustellen.</li>
+</ol>
+<details class="infobox"><summary>📦 Infobox: Was ist Sonderbetriebsvermögen (SBV I und SBV II) eines Gesellschafters?</summary>
+<p>Im Zivil- und Handelsrecht steht ein Wirtschaftsgut entweder im Gesamthandseigentum der Personengesellschaft oder im Alleineigentum des einzelnen Gesellschafters. Das Ertragsteuerrecht fingiert demgegenüber nach dem Grundsatz der steuerlichen Gleichstellung des Mitunternehmers mit dem Einzelunternehmer das Rechtsinstitut des <strong>Sonderbetriebsvermögens (SBV)</strong> für Wirtschaftsgüter, die im zivilrechtlichen Eigentum eines Gesellschafters stehen, aber funktional mit der Personengesellschaft verknüpft sind. In der Praxis und in Klausuren unterscheidet man zwei Kategorien:</p>
+<ol type="1">
+<li><strong>Sonderbetriebsvermögen I (SBV I — Unmittelbare Betriebsförderung):</strong><br>
+Wirtschaftsgüter, die im Allein- oder Miteigentum des Gesellschafters stehen und <strong>unmittelbar dem Geschäftsbetrieb der Personengesellschaft dienen</strong>:
+<ul>
+<li><em>Betriebsgrundstücke und Gebäude:</em> Der Gesellschafter überlässt ein in seinem Privateigentum stehendes Grundstück, ein Bürogebäude oder eine Fabrikhalle entgeltlich (Miete/Pacht) oder unentgeltlich an die Personengesellschaft zur betrieblichen Nutzung.</li>
+<li><em>Immaterielle Wirtschaftsgüter &amp; Schutzrechte:</em> Patente, Lizenzen, Markenrechte, gewerbliche Schutzrechte oder Know-how, die der Gesellschafter entwickelt hat und der Gesellschaft zur Nutzung zur Verfügung stellt.</li>
+<li><em>Darlehensforderungen:</em> Der Gesellschafter gewährt der Personengesellschaft ein Gesellschafterdarlehen (die Darlehensforderung bildet bei ihm SBV I; die Zinszahlungen stellen Sondervergütungen dar).</li>
+<li><em>Bewegliche Anlagegüter:</em> Dem Gesellschafter gehörende Maschinen, Spezialwerkzeuge, Serverinfrastruktur oder Fuhrpark, die im Betriebsablauf der Gesamthand eingesetzt werden.</li>
+</ul></li>
+<li><strong>Sonderbetriebsvermögen II (SBV II — Beteiligungs- und Einflussförderung):</strong><br>
+Wirtschaftsgüter, die nicht unmittelbar im Betrieb der Personengesellschaft eingesetzt werden, sondern dazu bestimmt sind, <strong>die Beteiligung des Gesellschafters an der Personengesellschaft zu begründen, zu stärken oder abzusichern</strong>:
+<ul>
+<li><em>Anteile an der Komplementär-GmbH:</em> Hält ein Kommanditist einer GmbH &amp; Co.&nbsp;KG Anteile an der persönlich haftenden Komplementär-GmbH, dienen diese Geschäftsanteile der Ausübung seines unternehmerischen Einflusses auf die Geschäftsführung der KG <span class="math inline">\(\rightarrow\)</span> zwingendes SBV II des Kommanditisten.</li>
+<li><em>Refinanzierungsschulden (Sonderbetriebsschulden):</em> Ein Bankdarlehen, das der Gesellschafter persönlich aufgenommen hat, um seinen Pflichtkapitalanteil an der Personengesellschaft zu erwerben oder eine Nachschusspflicht zu erfüllen (die Kreditzinsen sind als Sonderbetriebsausgaben abziehbar).</li>
+<li><em>Beteiligungen an Geschäftsverbindungsgesellschaften:</em> Geschäftsanteile an einer eigenständigen Gesellschaft, die der Personengesellschaft z. B. wichtige Rohstoffe liefert oder deren Absatz sichert.</li>
+</ul></li>
+</ol>
+<p><strong>Steuerliche Konsequenzen des Sonderbetriebsvermögens:</strong></p>
+<ul>
+<li><strong>Sonderbilanz:</strong> Jeder Mitunternehmer führt neben der Gesamthandsbilanz eine steuerliche Sonderbilanz für sein Sonderbetriebsvermögen und seine Sonderbetriebsschulden.</li>
+<li><strong>Verstrickung stiller Reserven:</strong> Sämtliche Wertsteigerungen im SBV (z. B. Baulandaufwertung des verpachteten Grundstücks) sind einkommensteuerlich verstrickt; ein Verkauf oder eine Überführung ins Privatvermögen löst die sofortige Besteuerung der stillen Reserven aus.</li>
+<li><strong>Klausurfalle bei Betriebsveräußerung (<span class="law-tooltip" data-text="§ 16 Abs. 1 Satz 1 Nr. 2 EStG: Zu den Einkünften aus Gewerbebetrieb gehören auch Gewinne aus der Veräußerung des gesamten Anteils eines Mitunternehmers.">§ 16 Abs. 1 Satz 1 Nr. 2 EStG</span>):</strong> Veräußert ein Mitunternehmer seinen Gesellschaftsanteil, muss funktional wesentliches Sonderbetriebsvermögen I (z. B. das Betriebsgrundstück) zwingend mitübertragen werden. Behält der Gesellschafter das Grundstück zurück, entfallen die Freibeträge und Tarifbegünstigungen nach <span class="law-tooltip" data-text="§ 16 Abs. 4 EStG: Freibetrag bei Betriebsveräußerung bis 45.000 Euro.">§ 16 Abs. 4 EStG</span> und <span class="law-tooltip" data-text="§ 34 EStG: Tarifermäßigungen für außerordentliche Einkünfte.">§ 34 EStG</span> – es entsteht ein voll gewerbesteuerpflichtiger laufender Gewinn nach <span class="law-tooltip" data-text="§ 15 Abs. 1 EStG: Laufender Gewinn aus Gewerbebetrieb.">§ 15 Abs. 1 EStG</span>!</li>
+</ul>
+</details>
+<details><summary>💡 Deep Dive: Zweistufige Gewinnermittlung bei einer gewerblichen KG</summary>
+<ul>
+<li><p><strong>Ausgangssachverhalt:</strong> An der X-KG ist Komplementär A zu 50 % beteiligt. Der bilanzielle Gewinn der Gesamthand beläuft sich auf 200.000 €. Als Aufwand der Gesellschaft sind in der Gewinn- und Verlustrechnung bereits abgezogen: das vertragliche Geschäftsführergehalt des A von 60.000 € sowie die Pacht für eine von A an die KG vermietete Betriebsimmobilie von 24.000 €. Für das Betriebsgrundstück (Sonderbetriebsvermögen I des A) trägt A persönlich Grundsteuern und Gebäude-AfA von zusammen 9.000 € (Sonderbetriebsausgaben).</p></li>
+<li><p><strong>Steuerrechtliche Ermittlung des gewerblichen Gewinnanteils:</strong></p>
+<ol type="1">
+<li><strong>Erste Stufe (Gesamthandsebene):</strong> Steuerbilanzieller Gewinnanteil des A: <span class="math display">\[\text{Gewinnanteil Gesamthand} = 0{,}50 \cdot 200.000 = 100.000\ \text{€}\]</span></li>
+<li><strong>Zweite Stufe (Sonderbetriebsbereich des A):</strong>
+<ul>
+<li>Hinzurechnung der Sondervergütungen (<span class="law-tooltip" data-text="§ 15 Abs. 1 Satz 1 Nr. 2 Halbsatz 2 EStG: Vergütungen für Tätigkeit, Darlehen oder Nutzungsüberlassung stellen gewerbliche Einkünfte dar.">§ 15 Abs. 1 Satz 1 Nr. 2 Halbsatz 2 EStG</span>): Tätigkeitsvergütung (<span class="math inline">\(60.000\ \text{€}\)</span>) + Pacht (<span class="math inline">\(24.000\ \text{€}\)</span>) <span class="math inline">\(= +84.000\ \text{€}\)</span></li>
+<li>Abzug der Sonderbetriebsausgaben: Gebäude-AfA und Grundsteuer <span class="math inline">\(= -9.000\ \text{€}\)</span> <span class="math display">\[\text{Saldo Sonderbetriebsbereich} = 84.000 - 9.000 = +75.000\ \text{€}\]</span></li>
+</ul></li>
+<li><strong>Steuerlicher Gesamtgewinnanteil des A (<span class="law-tooltip" data-text="§ 15 Abs. 1 Satz 1 Nr. 2 EStG: Einkünfte aus Gewerbebetrieb sind die Gewinnanteile der Mitunternehmer zuzüglich der Sondervergütungen für Tätigkeit, Darlehen oder Nutzungsüberlassung.">§ 15 Abs. 1 Satz 1 Nr. 2 EStG</span>):</strong> <span class="math display">\[\text{Steuerlicher Gesamtgewinn} = 100.000 + 75.000 = \mathbf{175.000\ \text{€}}\]</span></li>
+</ol></li>
+<li><p><strong>Didaktische Klausur-Pointe:</strong> Das Geschäftsführergehalt (<span class="math inline">\(60.000\ \text{€}\)</span>) und die Pacht (<span class="math inline">\(24.000\ \text{€}\)</span>) führen bei A <strong>weder</strong> zu Einkünften aus nichtselbständiger Arbeit (<span class="law-tooltip" data-text="§ 19 EStG: Einkünfte aus nichtselbständiger Arbeit.">§ 19 EStG</span>) <strong>noch</strong> zu Einkünften aus Vermietung und Verpachtung (<span class="law-tooltip" data-text="§ 21 EStG: Einkünfte aus Vermietung und Verpachtung.">§ 21 EStG</span>). Durch das zweistufige additive Verfahren werden diese Vergütungen in vollem Umfang in gewerbliche Gewinneinkünfte umqualifiziert und unterliegen grundsätzlich der Gewerbesteuer.</p></li>
+</ul>
+</details>
+<p>Flankierend weitet <span class="law-tooltip" data-text="§ 15 Abs. 3 EStG fingiert als Gewerbebetrieb in vollem Umfang die mit Einkünfteerzielungsabsicht unternommene Tätigkeit einer Personengesellschaft bei teilweiser gewerblicher Tätigkeit (Nr. 1, Abfärbetheorie) oder bei ausschließlicher Haftung und Geschäftsführung durch Kapitalgesellschaften (Nr. 2, gewerbliche Prägung).">§ 15 Abs. 3 EStG</span> den Gewerbebetrieb über zwei gesetzliche Fiktionstatbestände auf Personengesellschaften aus, die nicht oder nur teilweise originär gewerblich tätig sind:</p>
+<ul>
+<li><strong>Gewerbliche Abfärbung / Infektion (<span class="law-tooltip" data-text="§ 15 Abs. 3 Nr. 1 EStG: Als Gewerbebetrieb gilt in vollem Umfang die mit Einkünfteerzielungsabsicht unternommene Tätigkeit einer OHG, einer KG oder einer anderen Personengesellschaft, wenn die Gesellschaft auch eine Tätigkeit im Sinne des Absatzes 1 Satz 1 Nr. 1 ausübt oder gewerbliche Einkünfte im Sinne des Absatzes 1 Satz 1 Nr. 2 bezieht.">§ 15 Abs. 3 Nr. 1 EStG</span>):</strong> Übt eine vermögensverwaltende oder freiberufliche Personengesellschaft auch nur in geringem Umfang eine originär gewerbliche Tätigkeit aus (Seitwärtsinfektion) oder bezieht sie aus einer Beteiligung an einer anderen Personengesellschaft gewerbliche Einkünfte (Aufwärtsinfektion), infiziert dies die <strong>gesamten Einkünfte</strong> der Gesellschaft. Nach ständiger BFH-Rechtsprechung unterbleibt eine Abfärbung bei der Seitwärtsinfektion aus Gründen der Verhältnismäßigkeit nur dann, wenn die originär gewerblichen Nettoumsätze eine <strong>doppelte Bagatellgrenze von 3 % der Gesamtnettoumsätze UND absolut 24.500 € im Veranlagungszeitraum</strong> nicht übersteigen.</li>
+<li><strong>Gewerbliche Prägung (<span class="law-tooltip" data-text="§ 15 Abs. 3 Nr. 2 EStG: Als Gewerbebetrieb gilt in vollem Umfang die mit Einkünfteerzielungsabsicht unternommene Tätigkeit einer Personengesellschaft, die keine Tätigkeit im Sinne des Absatzes 1 Satz 1 Nr. 1 ausübt und bei der ausschließlich eine oder mehrere Kapitalgesellschaften persönlich haftende Gesellschafter sind und nur diese oder Personen, die nicht Gesellschafter sind, zur Geschäftsführung befugt sind.">§ 15 Abs. 3 Nr. 2 EStG</span>):</strong> Eine rein vermögensverwaltende Personengesellschaft gilt kraft Rechtsformstruktur als Gewerbebetrieb, wenn ausschließlich eine oder mehrere Kapitalgesellschaften persönlich haftende Gesellschafter sind und nur diese oder Nicht-Gesellschafter zur Geschäftsführung befugt sind (Leitbild: <strong>vermögensverwaltende GmbH &amp; Co.&nbsp;KG</strong>).</li>
+<li><strong>Verlustverrechnungsbeschränkungen (<span class="law-tooltip" data-text="§ 15a Abs. 1 Satz 1 EStG: Der einem Kommanditisten zuzurechnende Anteil am Verlust der KG darf weder mit anderen Einkünften aus Gewerbebetrieb noch mit Einkünften aus anderen Einkunftsarten ausgeglichen noch nach § 10d abgezogen werden, soweit ein negatives Kapitalkonto des Kommanditisten entsteht oder sich erhöht.">§§ 15a, 15b EStG</span>):</strong> Bei Kommanditisten sperrt <span class="law-tooltip" data-text="§ 15a Abs. 1 EStG begrenzt den Verlustausgleich des Kommanditisten auf seine geleistete Einlage bzw. eine darüber hinausgehende Außenhaftung nach § 171 Abs. 1 HGB.">§ 15a Abs. 1 EStG</span> den vertikalen und horizontalen Verlustausgleich, soweit durch den Verlustanteil ein negatives Kapitalkonto entsteht oder sich erhöht; der übersteigende Verlust wird nach <span class="law-tooltip" data-text="§ 15a Abs. 2 EStG: Soweit der Verlust nach Absatz 1 nicht ausgeglichen oder abgezogen werden darf, mindert er die Gewinne, die dem Kommanditisten in späteren Wirtschaftsjahren aus seiner Beteiligung an der Kommanditgesellschaft zuzurechnen sind.">§ 15a Abs. 2 EStG</span> als lediglich <strong>verrechenbarer Verlust</strong> für künftige Gewinne aus derselben KG gesondert festgestellt. Zudem untersagt <span class="law-tooltip" data-text="§ 15b Abs. 1 Satz 1 EStG: Verluste im Zusammenhang mit einem Steuerstundungsmodell dürfen weder mit Einkünften aus Gewerbebetrieb noch mit Einkünften aus anderen Einkunftsarten ausgeglichen werden.">§ 15b EStG</span> die Verlustverrechnung bei modellhaften Steuerstundungsmodellen (insbesondere Fondsmodellen mit prognostizierten Anfangsverlusten von mehr als 10 % des gezeichneten Kapitals).</li>
+</ul>
+<details><summary>💡 Deep Dive: Verlustverrechnung und verrechenbare Verluste bei Kommanditisten (§ 15a EStG)</summary>
+<ul>
+<li><p><strong>Ausgangssachverhalt:</strong><br>
+Kommanditist K beteiligt sich an der gewerblichen Logistik-KG mit einer im Handelsregister eingetragenen Pflichteinlage (Hafteinlage) von 50.000 €, die er zu Beginn des Jahres 01 in voller Höhe auf das Bankkonto der Gesellschaft einzahlt (steuerliches Kapitalkonto I am 01.01.01: <strong>50.000 €</strong>). K erzielt daneben als angestellter Ingenieur laufende Einkünfte aus nichtselbständiger Arbeit (<span class="law-tooltip" data-text="§ 19 EStG: Einkünfte aus nichtselbständiger Arbeit.">§ 19 EStG</span>) von 80.000 € jährlich. Private Einlagen oder Entnahmen finden in den Folgejahren nicht statt.</p></li>
+<li><p><strong>Dreijähriger Prüfungs- und Berechnungsverlauf:</strong></p>
+<ol type="1">
+<li><strong>Wirtschaftsjahr 01 (Laufender Verlustanteil: 30.000 €):</strong>
+<ul>
+<li>Entwicklung des Kapitalkontos: <span class="math display">\[\text{Kapitalkonto zum 31.12.01} = 50.000\ \text{€} - 30.000\ \text{€} = \mathbf{+20.000\ \text{€}}\]</span></li>
+<li><em>Steuerrechtliche Würdigung:</em> Da das steuerliche Kapitalkonto von K trotz des Verlustanteils positiv bleibt (<span class="math inline">\(+20.000\ \text{€} &gt; 0\)</span>), greift die Sperrwirkung des <span class="law-tooltip" data-text="§ 15a Abs. 1 Satz 1 EStG: Der Verlustanteil darf nicht ausgeglichen werden, soweit ein negatives Kapitalkonto entsteht oder sich erhöht.">§ 15a Abs. 1 Satz 1 EStG</span> nicht ein.</li>
+<li><em>Rechtsfolge:</em> Der volle Verlust von <strong>30.000 € ist ausgleichsfähig</strong>. Er mindert unmittelbar Ks zu versteuerndes Einkommen im Wege des vertikalen Verlustausgleichs mit seinen Einkünften aus § 19 EStG (<span class="math inline">\(80.000 - 30.000 = 50.000\ \text{€}\)</span>). Verrechenbarer Verlust zum 31.12.01: <strong>0 €</strong>.</li>
+</ul></li>
+<li><strong>Wirtschaftsjahr 02 (Laufender Verlustanteil: 35.000 €):</strong>
+<ul>
+<li>Rechnerischer Saldo des Kapitalkontos: <span class="math display">\[\text{Rechnerisches Kapitalkonto} = 20.000\ \text{€} - 35.000\ \text{€} = \mathbf{-15.000\ \text{€}}\]</span></li>
+<li><em>Steuerrechtliche Würdigung:</em> Durch den Verlust entsteht bei K ein negatives Kapitalkonto in Höhe von <span class="math inline">\(15.000\ \text{€}\)</span>.</li>
+<li><em>Aufspaltung des Verlustanteils nach § 15a EStG:</em>
+<ul>
+<li><strong>Ausgleichsfähiger Verlust (<span class="law-tooltip" data-text="§ 15a Abs. 1 EStG: Verlustausgleich bis zur Höhe des positiven Kapitalkontos bzw. der geleisteten Einlage.">§ 15a Abs. 1 EStG</span>):</strong> Nur in Höhe des bis zum Stichtag noch vorhandenen positiven Kapitalkontos = <strong>20.000 €</strong> (voll abzugsfähig von anderen Einkünften).</li>
+<li><strong>Nicht ausgleichsfähiger Verlust:</strong> Der darüber hinausgehende Betrag von <strong>15.000 €</strong> darf weder mit anderen Einkünften ausgeglichen noch nach <span class="law-tooltip" data-text="§ 10d EStG: Verlustabzug, Verlustrücktrag und Verlustvortrag.">§ 10d EStG</span> abgezogen werden.</li>
+</ul></li>
+<li><em>Rechtsfolge:</em> Das Finanzamt stellt diesen Betrag von <span class="math inline">\(15.000\ \text{€}\)</span> gemäß <span class="law-tooltip" data-text="§ 15a Abs. 4 EStG: Der nach Absatz 1 nicht ausgleichs- oder abzugsfähige Verlust eines Kommanditisten ist jährlich gesondert festzustellen.">§ 15a Abs. 2 und Abs. 4 EStG</span> durch gesonderten Feststellungsbescheid als <strong>verrechenbaren Verlust</strong> fest. Das steuerliche Kapitalkonto wird mit <strong>0 €</strong> (bzw. nach § 15a Abs. 1 Satz 1 mit <span class="math inline">\(-15.000\ \text{€}\)</span> für künftige Auffüllungen) fortgeführt.</li>
+</ul></li>
+<li><strong>Wirtschaftsjahr 03 (Laufender Gewinnanteil: 25.000 €):</strong>
+<ul>
+<li><em>Steuerrechtliche Würdigung nach <span class="law-tooltip" data-text="§ 15a Abs. 2 EStG: Soweit der Verlust nach Absatz 1 nicht ausgeglichen oder abgezogen werden darf, mindert er die Gewinne, die dem Kommanditisten in späteren Wirtschaftsjahren aus seiner Beteiligung an derselben KG zuzurechnen sind.">§ 15a Abs. 2 EStG</span>:</em> Der laufende Gewinnanteil von <span class="math inline">\(25.000\ \text{€}\)</span> wird vorrangig mit dem festgestellten verrechenbaren Verlust aus dem Vorjahr (<span class="math inline">\(15.000\ \text{€}\)</span>) verrechnet: <span class="math display">\[\begin{aligned}
+&amp; \text{Laufender Gewinnanteil Jahr 03} &amp;&amp; 25.000\ \text{€} \\
+-\ &amp; \text{Verrechnung mit verrechenbarem Verlust gem. § 15a Abs. 2 EStG} &amp;&amp; -15.000\ \text{€} \\
+\hline
+=\ &amp; \mathbf{\text{Steuerpflichtige gewerbliche Einkünfte (§ 15 Abs. 1 Nr. 2 EStG)}} &amp;&amp; \mathbf{10.000\ \text{€}}
+\end{aligned}\]</span></li>
+<li><em>Status zum 31.12.03:</em> Der verrechenbare Verlust ist vollständig aufgebraucht (<strong>Restbestand: 0 €</strong>). Das steuerliche Kapitalkonto von K steht wieder positiv bei <span class="math inline">\(+10.000\ \text{€}\)</span>.</li>
+</ul></li>
+</ol></li>
+<li><p><strong>Didaktische Klausur-Pointe:</strong><br>
+§ 15a EStG schützt das Leistungsfähigkeitsprinzip vor den zivilrechtlichen Haftungsprivilegien des HGB: Da ein Kommanditist gemäß <span class="law-tooltip" data-text="§ 171 Abs. 1 HGB: Der Kommanditist haftet den Gläubigern der Gesellschaft bis zur Höhe seiner Einlage unmittelbar; die Haftung ist ausgeschlossen, soweit die Einlage geleistet ist.">§ 171 Abs. 1 HGB</span> den Gesellschaftsgläubigern nach Erbringung seiner Pflichteinlage persönlich für keine weiteren Schulden haftet, erleidet er bei einem negativen Kapitalkonto wirtschaftlich <strong>keine reale Vermögenseinbuße</strong>. Es wäre ein Verstoß gegen das objektive Nettoprinzip, wenn er Verluste steuermindernd gegen andere Einkünfte geltend machen könnte, die im Ernstfall die Gläubiger oder der voll haftende Komplementär tragen müssen.</p></li>
+</ul>
+</details>
+<details><summary>💡 Deep Dive: Praxisbeispiel zur Abfärbetheorie und Bagatellgrenze (§ 15 Abs. 3 Nr. 1 EStG)</summary>
+<p>Die Zahnärzte A und B betreiben eine überörtliche Berufsausübungsgemeinschaft in der Rechtsform einer GbR (<span class="law-tooltip" data-text="§ 18 Abs. 1 Nr. 1 EStG: Zu den Einkünften aus selbständiger Arbeit gehören Einkünfte aus freiberuflicher Tätigkeit wie die der Ärzte, Zahnärzte und anderer Heilberufe.">§ 18 Abs. 1 Nr. 1 EStG</span>). Im VZ 2026 erzielt die GbR Nettoumsätze aus zahnärztlichen Behandlungen von 960.000 € sowie aus dem Verkauf von Mundhygieneartikeln und elektrischen Zahnbürsten (originär gewerblicher Handel) von 40.000 € (Gesamtumsatz: 1.000.000 €).</p>
+<ul>
+<li><p><strong>Prüfung der Bagatellgrenze:</strong> Der relative Anteil der gewerblichen Umsätze beträgt: <span class="math display">\[\text{Gewerblicher Anteil} = \frac{40.000}{1.000.000} = 4{,}0\,\%\]</span> Damit wird die relative Bagatellgrenze von <span class="math inline">\(3\,\%\)</span> überschritten. Zudem ist auch die absolute Grenze von 24.500 € im Veranlagungszeitraum überschritten.</p></li>
+<li><p><strong>Rechtsfolge:</strong> Nach <span class="law-tooltip" data-text="§ 15 Abs. 3 Nr. 1 EStG: Als Gewerbebetrieb gilt in vollem Umfang die mit Einkünfteerzielungsabsicht unternommene Tätigkeit einer Personengesellschaft, wenn sie auch eine originär gewerbliche Tätigkeit ausübt.">§ 15 Abs. 3 Nr. 1 EStG</span> gelten die <strong>gesamten 1.000.000 € Umsatz</strong> (inklusive der 960.000 € aus freiberuflicher Heilbehandlung) als Einkünfte aus Gewerbebetrieb; die GbR unterliegt in vollem Umfang der Gewerbesteuerpflicht (<span class="law-tooltip" data-text="§ 2 Abs. 1 GewStG: Der Gewerbesteuer unterliegt jeder stehende Gewerbebetrieb, soweit er im Inland betrieben wird.">§ 2 Abs. 1 GewStG</span>).</p></li>
+<li><p><strong>Gestaltungsmodell in der Praxis („Zwei-Gesellschaften-Modell“):</strong><br>
+Um die verheerende Abfärbung zu verhindern, gründen die Zahnärzte A und B neben der bestehenden Praxis-GbR eine personenidentische <strong>zweite Gesellschaft („Prophylaxe-Shop GbR“)</strong>. Damit das Finanzamt diese Trennung steuerlich anerkennt und nicht als rechtsmissbräuchliche Scheingestaltung (<span class="law-tooltip" data-text="§ 42 AO regelt den Missbrauch von rechtlichen Gestaltungsmöglichkeiten zur Steuervermeidung.">§ 42 AO</span>) verwirft, fordert der BFH (Urteil vom 19.02.1998, IV R 75/96) die strikte Einhaltung folgender <strong>vier Trennungskriterien</strong>:</p>
+<ol type="1">
+<li><em>Eigene Gesellschaftsverträge &amp; Steuernummern:</em> Für beide Gesellschaften existieren gesonderte schriftliche Gesellschaftsverträge mit klar abgegrenztem Gesellschaftszweck; das Finanzamt vergibt zwei eigenständige Steuernummern.</li>
+<li><em>Getrennte Bankkonten &amp; Buchführung:</em> Sämtliche Wareneinkäufe und Verkaufserlöse laufen über ein separates Bankkonto der Shop-GbR mit eigener Gewinnermittlung (EÜR).</li>
+<li><em>Getrennte Rechnungsstellung:</em> Die zahnärztliche Behandlung wird im Namen der Praxis-GbR abgerechnet; der Verkauf der Zahnbürsten erfolgt über eine eigene Kasse/Rechnung im Namen der Shop-GbR. Kein Zwangserwerb für Patienten.</li>
+<li><em>Fremdübliche Kostenverrechnung:</em> Nutzt die Shop-GbR Praxisräume oder Personal der Praxis-GbR, wird hierfür eine angemessene, schriftlich fixierte Nutzungs- bzw. Personalentschädigung wie unter fremden Dritten bezahlt.</li>
+</ol></li>
+<li><p><strong>Konkreter Vorher-Nachher-Vergleich (Steuerliche Auswirkung):</strong></p>
+<ul>
+<li><strong>Fall A (Ohne Gestaltung — Einheits-GbR):</strong> Der Praxisgewinn (z. B. 400.000 €) und der Shopgewinn (10.000 €) verschmelzen. Nach <span class="law-tooltip" data-text="§ 15 Abs. 3 Nr. 1 EStG: Abfärbetheorie.">§ 15 Abs. 3 Nr. 1 EStG</span> werden die <strong>gesamten 410.000 €</strong> gewerbesteuerpflichtig. Bei einem typischen Gewerbesteuer-Hebesatz von 400 % entsteht trotz Freibetrag (<span class="law-tooltip" data-text="§ 11 Abs. 1 Satz 3 Nr. 1 GewStG: Freibetrag von 24.500 Euro für natürliche Personen und Personengesellschaften.">§ 11 Abs. 1 Nr. 1 GewStG</span>) eine massive Gewerbesteuerschuld, die über <span class="law-tooltip" data-text="§ 35 EStG: Steuerermäßigung bei Einkünften aus Gewerbebetrieb.">§ 35 EStG</span> oft nicht vollständig einkommensteuerlich neutralisiert werden kann.</li>
+<li><strong>Fall B (Mit Gestaltung — Zwei-GbR-Modell):</strong>
+<ul>
+<li><em>Praxis-GbR:</em> Erzielt 400.000 € rein freiberufliche Einkünfte nach <span class="law-tooltip" data-text="§ 18 EStG: Einkünfte aus selbständiger Arbeit.">§ 18 EStG</span> <span class="math inline">\(\rightarrow\)</span> <strong>0 € Gewerbesteuer</strong>.</li>
+<li><em>Shop-GbR:</em> Erzielt 10.000 € gewerbliche Einkünfte nach <span class="law-tooltip" data-text="§ 15 EStG: Einkünfte aus Gewerbebetrieb.">§ 15 EStG</span>. Da dieser Gewinn den gesetzlichen Gewerbesteuerfreibetrag von 24.500 € nach <span class="law-tooltip" data-text="§ 11 Abs. 1 Satz 3 Nr. 1 GewStG gewährt Personengesellschaften einen Gewerbesteuerfreibetrag von 24.500 Euro.">§ 11 Abs. 1 Nr. 1 GewStG</span> unterschreitet, fällt auch hier <strong>0 € Gewerbesteuer</strong> an!</li>
+<li><em>Steuerlicher Nettoeffekt:</em> Durch die organisatorische Aufspaltung spart die Sozietät die Gewerbesteuer auf die 400.000 € Praxiserträge vollständig und rechtssicher ein.</li>
+</ul></li>
+</ul></li>
+</ul>
+</details>
+<div class="drag-exercise">
+<p>Übt eine freiberufliche Personengesellschaft neben ihren beratenden oder heilberuflichen Tätigkeiten auch einen geringfügigen Verkauf von Waren aus, droht kraft Gesetzes die <em>gewerbliche Infektion</em> nach § 15 Abs. 3 Nr. 1 EStG. Zur Vermeidung unverhältnismäßiger Steuerfolgen unterbleibt die Abfärbung nach ständiger BFH-Rechtsprechung jedoch, solange die originär gewerblichen Nettoumsatzerlöse die relative Bagatellgrenze von <em>3 Prozent</em> der Gesamtnettoumsätze sowie den absoluten Höchstbetrag von <em>24.500 Euro</em> im Veranlagungszeitraum nicht übersteigen. Wird auch nur einer dieser beiden Grenzwerte überschritten, gelten kraft gesetzlicher Fiktion die <em>gesamten Einkünfte</em> der Gesellschaft als <em>Gewerbebetrieb</em>. Eine rechtssichere Vermeidung dieser Steuerfalle gelingt in der Praxis durch die gesellschaftsrechtliche Auslagerung des Warenverkaufs auf eine wirtschaftlich und buchhalterisch strikt getrennte <em>Zweit-GbR</em>. <!-- Distraktoren: 10 Prozent, 50.000 Euro, private Vermögensverwaltung --></p>
+</div>
+<p>Mit dem folgenden interaktiven Simulator können Sie die Tatbestandsmerkmale des Gewerbebetriebs überprüfen, die gewerbliche Abfärbung nach § 15 Abs. 3 Nr. 1 EStG mit variablen Umsatzwerten analysieren und die zweistufige Gewinnermittlung einer Mitunternehmerschaft nachvollziehen:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-02/widget-gewerbebetrieb-abfaerbung-rechner.html" width="100%" height="720px" frameborder="0" style="border:none;" title="Interaktiver Gewerbebetrieb- und Abfärbe-Simulator">
+</iframe>
+</div>
+</section>
+</section>
+<section id="veräußerung-und-aufgabe-des-betriebs-nach-16-estg" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="veräußerung-und-aufgabe-des-betriebs-nach-16-estg"><span class="header-section-number">2.2</span> Veräußerung und Aufgabe des Betriebs nach § 16 EStG</h2>
+<p>Die Veräußerung oder Aufgabe eines Betriebs berührt nicht die laufende Gewinnerzielung, sondern stellt die finale steuerliche Erfassung der während des unternehmerischen Engagements gewachsenen stillen Reserven dar. Das Gesetz gewährt hierfür spezifische Tarif- und Freibetragsvergünstigungen, um Progressionsspitzen abzumildern.</p>
+<section id="systematik-und-tatbestandsmerkmale-des-16-abs.-1-und-abs.-3-estg" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="systematik-und-tatbestandsmerkmale-des-16-abs.-1-und-abs.-3-estg"><span class="header-section-number">2.2.1</span> Systematik und Tatbestandsmerkmale des § 16 Abs. 1 und Abs. 3 EStG</h3>
+<p>Zu den Einkünften aus Gewerbebetrieb gehören gemäß <span class="law-tooltip" data-text="§ 16 Abs. 1 Satz 1 EStG: Zu den Einkünften aus Gewerbebetrieb gehören auch Gewinne, die erzielt werden bei der Veräußerung: 1. des ganzen Gewerbebetriebs oder eines Teilbetriebs, 2. des gesamten Anteils eines Gesellschafters, der als Unternehmer (Mitunternehmer) des Betriebs anzusehen ist, 3. des gesamten Anteils eines persönlich haftenden Gesellschafters einer KGaA.">§ 16 Abs. 1 Satz 1 EStG</span> Veräußerungsgewinne bei Betriebsübergängen:</p>
+<ul>
+<li><strong>Übertragung aller wesentlichen Betriebsgrundlagen:</strong> Der Tatbestand erfordert zwingend, dass alle funktional wesentlichen Betriebsgrundlagen in einem einheitlichen Vorgang auf den Erwerber übergehen. Wird auch nur eine wesentliche Betriebsgrundlage zurückbehalten oder separat veräußert, entsteht ein laufender Gewinn nach <span class="law-tooltip" data-text="§ 15 Abs. 1 EStG: Laufender Gewinn aus Gewerbebetrieb.">§ 15 Abs. 1 EStG</span> mit voller Gewerbesteuerpflicht (<span class="law-tooltip" data-text="§ 7 Satz 1 GewStG: Gewerbeertrag ist der nach den Vorschriften des Einkommensteuergesetzes oder des Körperschaftsteuergesetzes zu ermittelnde Gewinn aus dem Gewerbebetrieb.">§ 7 Satz 1 GewStG</span>) und ohne Tarifermäßigung.</li>
+<li><strong>Fiktion der Betriebsaufgabe (<span class="law-tooltip" data-text="§ 16 Abs. 3 Satz 1 EStG: Als Veräußerung gilt auch die Aufgabe des Gewerbebetriebs sowie eines Teilbetriebs und des Anteils an einer Personengesellschaft.">§ 16 Abs. 3 Satz 1 EStG</span>):</strong> Werden die wesentlichen Betriebsgrundlagen in einem einheitlichen Vorgang veräußert oder in das Privatvermögen überführt, steht dies der Veräußerung gleich. Wirtschaftsgüter, die ins Privatvermögen übergehen, werden mit dem gemeinen Wert (<span class="law-tooltip" data-text="§ 16 Abs. 3 Satz 7 EStG: Werden die einzelnen Wirtschaftsgüter im Rahmen der Aufgabe des Betriebs in das Privatvermögen überführt, so sind sie mit dem gemeinen Wert anzusetzen.">§ 16 Abs. 3 Satz 7 EStG</span>) angesetzt.</li>
+</ul>
+<p>Der Veräußerungsgewinn ermittelt sich nach <span class="law-tooltip" data-text="§ 16 Abs. 2 Satz 1 EStG: Veräußerungsgewinn ist der Betrag, um den der Veräußerungspreis nach Abzug der Veräußerungskosten den Wert des Betriebsvermögens übersteigt.">§ 16 Abs. 2 Satz 1 EStG</span>:</p>
+<p><span class="math display">\[\text{Veräußerungsgewinn} = \text{Veräußerungspreis} - \text{Veräußerungskosten} - \text{Buchwert des Betriebsvermögens}\]</span></p>
+</section>
+<section id="die-begünstigungen-nach-16-abs.-4-und-34-estg" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="die-begünstigungen-nach-16-abs.-4-und-34-estg"><span class="header-section-number">2.2.2</span> Die Begünstigungen nach § 16 Abs. 4 und § 34 EStG</h3>
+<p>Um die geballte Realisation stiller Reserven abzufedern, sieht das Steuerrecht zwei flankierende Erleichterungen vor:</p>
+<ul>
+<li><strong>Freibetrag nach <span class="law-tooltip" data-text="§ 16 Abs. 4 EStG: Hat der Steuerpflichtige das 55. Lebensjahr vollendet oder ist er im sozialversicherungsrechtlichen Sinne dauernd berufsunfähig, so wird der Veräußerungsgewinn auf Antrag zur Einkommensteuer nur herangezogen, soweit er 45.000 Euro übersteigt. Der Freibetrag ermäßigt sich um den Betrag, um den der Veräußerungsgewinn 136.000 Euro übersteigt.">§ 16 Abs. 4 EStG</span>:</strong> Hat der Steuerpflichtige das 55. Lebensjahr vollendet oder ist er dauernd berufsunfähig, wird ihm auf Antrag ein Freibetrag von bis zu <strong>45.000 €</strong> gewährt. Dieser Freibetrag ermäßigt sich um den Betrag, um den der Veräußerungsgewinn <strong>136.000 €</strong> übersteigt, sodass ab einem Veräußerungsgewinn von <strong>181.000 €</strong> kein Freibetrag mehr verbleibt. Der Freibetrag steht dem Steuerpflichtigen nur <strong>einmalig im Leben</strong> zu. <em>(Klausurhinweis: Für beschränkt Steuerpflichtige nach § 1 Abs. 4 EStG ist der Freibetrag gemäß <span class="law-tooltip" data-text="§ 50 Abs. 1 Satz 4 EStG: Freibeträge nach § 16 Abs. 4 und § 17 Abs. 3 werden bei beschränkt Steuerpflichtigen nicht gewährt.">§ 50 Abs. 1 Satz 4 EStG</span> strikt ausgeschlossen – siehe Kapitel 1).</em></li>
+<li><strong>Tarifermäßigung nach <span class="law-tooltip" data-text="§ 34 EStG gewährt Tarifermäßigungen für außerordentliche Einkünfte: Fünftelregelung nach Abs. 1 oder ermäßigter Steuersatz (56 % des durchschnittlichen Steuersatzes) nach Abs. 3 ab dem 55. Lebensjahr.">§ 34 EStG</span>:</strong> Außerordentliche Einkünfte aus einer Betriebsveräußerung können nach der <strong>Fünftelregelung</strong> (<span class="law-tooltip" data-text="§ 34 Abs. 1 EStG: Die außerordentlichen Einkünfte werden rechnerisch auf fünf Jahre verteilt, um Progressionseffekte abzumildern.">§ 34 Abs. 1 EStG</span>) oder auf Antrag ab dem 55. Lebensjahr bzw. bei Berufsunfähigkeit mit dem <strong>ermäßigten Steuersatz von 56 %</strong> des durchschnittlichen Steuersatzes (<span class="law-tooltip" data-text="§ 34 Abs. 3 EStG: Für Veräußerungsgewinne bis 5 Mio. Euro kann auf Antrag einmal im Leben ein ermäßigter Steuersatz von 56 % des regulären Durchschnittssteuersatzes angewendet werden (Mindeststeuersatz 14 %).">§ 34 Abs. 3 EStG</span>; maximal bis zu einem Gewinn von 5 Mio. €) besteuert werden.</li>
+<li><strong>Freistellung von der Gewerbesteuer (<span class="law-tooltip" data-text="§ 7 Satz 1 GewStG: Gewerbeertrag ist der nach den Vorschriften des Einkommensteuergesetzes oder des Körperschaftsteuergesetzes zu ermittelnde Gewinn aus dem Gewerbebetrieb.">§ 7 Satz 1 GewStG</span>):</strong> Ein Veräußerungs- oder Aufgabegewinn eines Einzelunternehmers oder einer natürlichen Person als Mitunternehmer unterliegt <strong>nicht der Gewerbesteuer</strong>, da die Gewerbesteuer als Objektsteuer nur die laufende Ertragskraft des stehenden Gewerbebetriebs erfassen soll.</li>
+</ul>
+<div id="fig-betriebsveraeusserung" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-betriebsveraeusserung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/kapitel-15/betriebsveraeusserung-pruefschema.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-betriebsveraeusserung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;2.2: Prüfungsfolge für Veräußerungsgewinne nach § 16 EStG
+</figcaption>
+</figure>
+</div>
+<!-- Excalidraw-Quellcode: diagrams/kapitel-15/betriebsveraeusserung-pruefschema.excalidraw -->
+<details><summary>💡 Deep Dive: Rechenbeispiel zur Freibetragsabschmelzung nach § 16 Abs. 4 EStG</summary>
+<p>Unternehmer U (58 Jahre alt) veräußert seinen Handwerksbetrieb für 350.000 €. Die Veräußerungskosten betragen 10.000 €, das steuerliche Eigenkapital (Buchwert des Betriebsvermögens) beläuft sich auf 190.000 €. U hat bisher noch nie einen Freibetrag nach § 16 Abs. 4 EStG in Anspruch genommen.</p>
+<ol type="1">
+<li><p><strong>Ermittlung des Veräußerungsgewinns (<span class="law-tooltip" data-text="§ 16 Abs. 2 EStG: Veräußerungsgewinn ist der Betrag, um den der Veräußerungspreis nach Abzug der Veräußerungskosten den Buchwert des Betriebsvermögens übersteigt.">§ 16 Abs. 2 EStG</span>):</strong> <span class="math display">\[\text{Veräußerungsgewinn} = 350.000 - 10.000 - 190.000 = \mathbf{150.000\ \text{€}}\]</span></p></li>
+<li><p><strong>Prüfung des Freibetrags (<span class="law-tooltip" data-text="§ 16 Abs. 4 EStG: Freibetrag bis 45.000 Euro, der sich um den Betrag mindert, um den der Veräußerungsgewinn 136.000 Euro übersteigt.">§ 16 Abs. 4 EStG</span>):</strong></p>
+<ul>
+<li>Grundfreibetrag: <span class="math inline">\(45.000\ \text{€}\)</span></li>
+<li>Überschreiten der Aufzehrgrenze von 136.000 €: <span class="math display">\[\text{Übersteigender Betrag} = 150.000 - 136.000 = 14.000\ \text{€}\]</span></li>
+<li>Gekürzter Freibetrag: <span class="math display">\[\text{Freibetrag} = 45.000 - 14.000 = \mathbf{31.000\ \text{€}}\]</span></li>
+</ul></li>
+<li><p><strong>Steuerpflichtiger Veräußerungsgewinn:</strong> <span class="math display">\[\text{Steuerpflichtiger Gewinn} = 150.000 - 31.000 = \mathbf{119.000\ \text{€}}\]</span></p></li>
+<li><p><strong>Konkrete Steuerberechnung nach der 56-%-Regelung (<span class="law-tooltip" data-text="§ 34 Abs. 3 EStG: Für Veräußerungsgewinne bis 5 Mio. Euro kann auf Antrag ab dem 55. Lebensjahr einmal im Leben ein ermäßigter Steuersatz von 56 % des regulären Durchschnittssteuersatzes angewendet werden (Mindeststeuersatz 14 %).">§ 34 Abs. 3 EStG</span>; Beispiel: individueller Durchschnittssteuersatz 42 %):</strong></p>
+<ul>
+<li><strong>Ermäßigter Steuersatz (56 % von 42 %):</strong> <span class="math display">\[\text{Ermäßigter Steuersatz} = 42\,\% \cdot 0{,}56 = \mathbf{23{,}52\,\%} \quad (&gt; 14\,\% \text{ Mindeststeuersatz})\]</span></li>
+<li><strong>Einkommensteuer auf den Veräußerungsgewinn mit § 34 Abs. 3 EStG:</strong> <span class="math display">\[\text{ESt}_{\text{ermäßigt}} = 119.000\ \text{€} \cdot 23{,}52\,\% = \mathbf{27.988{,}80\ \text{€}}\]</span></li>
+<li><strong>Vergleich ohne Tarifermäßigung (regulär 42 %):</strong> <span class="math display">\[\text{ESt}_{\text{regulär}} = 119.000\ \text{€} \cdot 42\,\% = \mathbf{49.980{,}00\ \text{€}}\]</span></li>
+<li><strong>Steuerersparnis allein durch § 34 Abs. 3 EStG:</strong> <span class="math display">\[49.980{,}00\ \text{€} - 27.988{,}80\ \text{€} = \mathbf{21.991{,}20\ \text{€}}\]</span></li>
+</ul>
+<p><em>Rechtsfolgen:</em> Dieser Veräußerungsgewinn von 119.000 € ist zudem <strong>nicht gewerbesteuerpflichtig</strong> (<span class="law-tooltip" data-text="§ 7 Satz 1 GewStG: Gewerbeertrag.">§ 7 Satz 1 GewStG</span>). Der Antrag nach § 34 Abs. 3 EStG kann wie der Freibetrag nach § 16 Abs. 4 EStG nur <strong>einmal im Leben</strong> gestellt werden.</p></li>
+</ol>
+</details>
+<section id="wesentliche-betriebsgrundlagen-16-estg" class="level4 unnumbered unlisted flip-card">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="wesentliche-betriebsgrundlagen-16-estg">Wesentliche Betriebsgrundlagen (§ 16 EStG)</h4>
+<p>Funktional wesentlich sind alle Wirtschaftsgüter, die für den Betriebsablauf ein besonderes Gewicht besitzen und zur Erreichung des Betriebszwecks erforderlich sind (z. B. Betriebsimmobilien, Fabrikationsmaschinen, Kundenkarteien). Werden sie bei einer Veräußerung zurückbehalten, entfallen die Freibeträge und Tarifermäßigungen nach §§ 16, 34 EStG und es entsteht voll gewerbesteuerpflichtiger laufender Gewinn.</p>
+</section>
+</section>
+</section>
+<section id="veräußerung-von-anteilen-an-kapitalgesellschaften-nach-17-estg" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="veräußerung-von-anteilen-an-kapitalgesellschaften-nach-17-estg"><span class="header-section-number">2.3</span> Veräußerung von Anteilen an Kapitalgesellschaften nach § 17 EStG</h2>
+<p>Hält eine natürliche Person Anteile an einer Kapitalgesellschaft (GmbH, AG) im Privatvermögen, stellt sich die Frage der Besteuerung bei Veräußerung. Während Streubesitzbeteiligungen unter 1 % der Abgeltungsteuer nach <span class="law-tooltip" data-text="§ 20 Abs. 2 Satz 1 Nr. 1 EStG: Zu den Einkünften aus Kapitalvermögen gehört der Gewinn aus der Veräußerung von Anteilen an einer Körperschaft (25 % Abgeltungsteuer).">§ 20 Abs. 2 Satz 1 Nr. 1 EStG</span> unterliegen, fingiert <span class="law-tooltip" data-text="§ 17 Abs. 1 Satz 1 EStG: Zu den Einkünften aus Gewerbebetrieb gehört auch der Gewinn aus der Veräußerung von Anteilen an einer Kapitalgesellschaft, wenn der Veräußerer innerhalb der letzten fünf Jahre am Kapital der Gesellschaft unmittelbar oder mittelbar zu mindestens 1 Prozent beteiligt war.">§ 17 EStG</span> bei Erreichen dieser Schwelle gewerbliche Einkünfte.</p>
+<section id="der-tatbestand-und-die-ersatztatbestände-des-17-estg" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="der-tatbestand-und-die-ersatztatbestände-des-17-estg"><span class="header-section-number">2.3.1</span> Der Tatbestand und die Ersatztatbestände des § 17 EStG</h3>
+<p>Die Subsumtion unter <span class="law-tooltip" data-text="§ 17 Abs. 1 EStG regelt die Besteuerung wesentlicher Beteiligungen an Kapitalgesellschaften ab 1 %.">§ 17 Abs. 1 EStG</span> erfordert drei zentrale Kriterien:</p>
+<ul>
+<li><strong>Beteiligungsquote (Wesentliche Beteiligung):</strong> Der Veräußerer war innerhalb der letzten fünf Jahre vor der Veräußerung unmittelbar oder mittelbar zu mindestens <strong>1 %</strong> am Nennkapital der Gesellschaft beteiligt. Ein nur tageweises Überschreiten der 1-%-Schwelle innerhalb der 5-Jahres-Frist genügt.</li>
+<li><strong>Privatvermögen:</strong> Die Anteile dürfen sich im Veräußerungszeitpunkt nicht in einem Betriebsvermögen befinden, da diesfalls <span class="law-tooltip" data-text="§ 15 Abs. 1 Satz 1 Nr. 1 EStG: Originärer Gewerbebetrieb geht vor.">§ 15 EStG</span> als vorrangige Vorschrift greift.</li>
+<li><strong>Ersatztatbestände (<span class="law-tooltip" data-text="§ 17 Abs. 4 EStG: Als Veräußerung gilt auch die Auflösung einer Kapitalgesellschaft, die Kapitalherabsetzung und die Auskehrung aus dem steuerlichen Einlagekonto.">§ 17 Abs. 1 Satz 2, Abs. 4 EStG</span>):</strong> Der Veräußerung stehen die verdeckte Einlage in eine Kapitalgesellschaft sowie die Liquidation der Gesellschaft, die Kapitalherabsetzung mit Rückzahlung und die Auskehrung aus dem steuerlichen Einlagekonto (<span class="law-tooltip" data-text="§ 27 KStG: Steuerliches Einlagekonto.">§ 27 KStG</span>) gleich.</li>
+</ul>
+<p>Trotz der gesetzlichen Zuweisung zu den Einkünften aus Gewerbebetrieb fällt für Veräußerungsgewinne nach <span class="law-tooltip" data-text="§ 17 EStG ist eine reine steuerliche Zuweisungsnorm ohne stehenden Gewerbebetrieb nach § 2 GewStG.">§ 17 EStG</span> <strong>keine Gewerbesteuer</strong> an, da kein Gewerbebetrieb im Sinne des <span class="law-tooltip" data-text="§ 2 Abs. 1 GewStG: Gewerbesteuerpflicht erfordert einen stehenden Gewerbebetrieb.">§ 2 Abs. 1 GewStG</span> betrieben wird.</p>
+</section>
+<section id="freibetrag-nach-17-abs.-3-estg-und-verlustverrechnungsverbote" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="freibetrag-nach-17-abs.-3-estg-und-verlustverrechnungsverbote"><span class="header-section-number">2.3.2</span> Freibetrag nach § 17 Abs. 3 EStG und Verlustverrechnungsverbote</h3>
+<p>Der Veräußerungsgewinn unterliegt dem Teileinkünfteverfahren (<span class="law-tooltip" data-text="§ 3 Nr. 40 Buchst. c EStG: 40 % des Veräußerungsgewinns nach § 17 EStG sind steuerfrei.">§ 3 Nr. 40 Buchst. c EStG</span>; 60 % steuerpflichtig, 40 % steuerfrei). Flankierend gewährt <span class="law-tooltip" data-text="§ 17 Abs. 3 EStG: Der Veräußerungsgewinn wird zur Einkommensteuer nur herangezogen, soweit er den Teil von 9.060 Euro übersteigt, der dem veräußerten Anteil entspricht. Der Freibetrag ermäßigt sich um den Betrag, um den der Veräußerungsgewinn den Teil von 36.100 Euro übersteigt.">§ 17 Abs. 3 EStG</span> einen Freibetrag:</p>
+<ul>
+<li><strong>Freibetrag (<span class="law-tooltip" data-text="§ 17 Abs. 3 EStG: Der Veräußerungsgewinn wird zur Einkommensteuer nur herangezogen, soweit er den Teil von 9.060 Euro übersteigt, der dem veräußerten Anteil entspricht. Der Freibetrag ermäßigt sich um den Betrag, um den der Veräußerungsgewinn den Teil von 36.100 Euro übersteigt.">§ 17 Abs. 3 EStG</span>):</strong> Maximal <strong>9.060 €</strong> bei einer 100-%-Beteiligung (bei Teilquoten anteilig). Er ermäßigt sich um den Betrag, um den der Veräußerungsgewinn <strong>36.100 €</strong> (anteilig) übersteigt. <em>(Klausurhinweis: Auch dieser Freibetrag ist für Steuerausländer gemäß <span class="law-tooltip" data-text="§ 50 Abs. 1 Satz 4 EStG: Freibeträge nach § 16 Abs. 4 und § 17 Abs. 3 werden bei beschränkt Steuerpflichtigen nicht gewährt.">§ 50 Abs. 1 Satz 4 EStG</span> ausgeschlossen).</em></li>
+<li><strong>Verlustverrechnungsbeschränkung (<span class="law-tooltip" data-text="§ 17 Abs. 2 Satz 6 EStG: Ein Veräußerungsverlust ist nicht zu berücksichtigen, wenn die Anteile unentgeltlich erworben wurden und beim Rechtsvorgänger ein Verlust nicht zu berücksichtigen gewesen wäre.">§ 17 Abs. 2 Satz 6 EStG</span>):</strong> Zur Vermeidung missbräuchlicher Verlustgenerierungen schränkt das Gesetz den Verlustabzug ein, insbesondere bei unentgeltlichem Vorerwerb. Zudem dürfen Verluste nach <span class="law-tooltip" data-text="§ 20 Abs. 6 EStG regelt das Verlustverrechnungsverbot für Einkünfte aus Kapitalvermögen.">§ 20 Abs. 6 EStG</span> nicht mit Gewinnen aus § 17 EStG verrechnet werden.</li>
+</ul>
+<details><summary>💡 Deep Dive: Rechenbeispiel zu § 17 EStG mit Freibetrag und Teileinkünfteverfahren (R 17 Abs. 9 EStR)</summary>
+<p>Gesellschafterin G hält 5 % der Anteile an der Beta-GmbH im Privatvermögen (Anschaffungskosten: 12.000 €). Im VZ 2026 veräußert sie ihren gesamten 5-%-Anteil für 40.000 €. Veräußerungskosten betragen 1.000 €.</p>
+<ol type="1">
+<li><p><strong>Ermittlung des Brutto-Veräußerungsgewinns (100 %-Ebene nach § 17 Abs. 2 Satz 1 EStG):</strong> <span class="math display">\[\text{Veräußerungsgewinn (100 \%)} = 40.000 - 1.000 - 12.000 = \mathbf{27.000\ \text{€}}\]</span></p></li>
+<li><p><strong>Zwingende Anwendung des Teileinkünfteverfahrens (<span class="law-tooltip" data-text="§ 17 Abs. 2 Satz 1 letzter Satz EStG: Soweit auf die Veräußerung nach § 3 Nr. 40 Buchstabe c dieses Gesetz Anwendung findet, ist der Veräußerungsgewinn nach Satz 1 mit 60 Prozent anzusetzen.">§ 17 Abs. 2 Satz 1 letzter Satz</span> i. V. m. <span class="law-tooltip" data-text="§ 3 Nr. 40 Buchst. c EStG: 40 % des Veräußerungsgewinns nach § 17 EStG sind steuerfrei.">§ 3 Nr. 40 Buchst. c</span> und <span class="law-tooltip" data-text="§ 3c Abs. 2 EStG: Aufwendungen und Veräußerungskosten sind spiegelbildlich nur zu 60 % abziehbar.">§ 3c Abs. 2 EStG</span>):</strong><br>
+Gemäß R 17 Abs. 9 EStR und ständiger BFH-Rechtsprechung wird das Teileinkünfteverfahren <strong>zwingend zuerst</strong> angewendet. 40 % des Gewinns (<span class="math inline">\(10.800\ \text{€}\)</span>) sind steuerfrei und scheiden aus der weiteren Besteuerung aus: <span class="math display">\[\text{Steuerpflichtiger Veräußerungsgewinn vor Freibetrag (60 \%)} = 27.000 \cdot 0{,}60 = \mathbf{16.200\ \text{€}}\]</span></p></li>
+<li><p><strong>Prüfung und Abzug des Freibetrags nach <span class="law-tooltip" data-text="§ 17 Abs. 3 EStG: Der Veräußerungsgewinn wird zur Einkommensteuer nur herangezogen, soweit er den Teil von 9.060 Euro übersteigt, der dem veräußerten Anteil entspricht. Der Freibetrag ermäßigt sich um den Betrag, um den der Veräußerungsgewinn den Teil von 36.100 Euro übersteigt.">§ 17 Abs. 3 EStG</span> (auf den 60-%-Gewinn angewendet!):</strong></p>
+<ul>
+<li>Anteiliger Grundfreibetrag: <span class="math display">\[\text{Grundfreibetrag} = 9.060 \cdot 0{,}05 = \mathbf{453\ \text{€}}\]</span></li>
+<li>Anteilige Aufzehrgrenze: <span class="math display">\[\text{Aufzehrgrenze} = 36.100 \cdot 0{,}05 = \mathbf{1.805\ \text{€}}\]</span></li>
+<li>Maßgeblicher Gewinn für die Abschmelzung: <strong>16.200 €</strong> (nach TEV)</li>
+<li>Ermittlung des Kürzungsbetrags (§ 17 Abs. 3 Satz 2 EStG): Für jeden Euro, den der Gewinn die Aufzehrgrenze von 1.805 € übersteigt, schmilzt der Freibetrag um 1 € ab: <span class="math display">\[\text{Kürzungsbetrag} = 16.200\ \text{€} - 1.805\ \text{€} = \mathbf{14.395\ \text{€}}\]</span></li>
+<li>Verbleibender Freibetrag: <span class="math display">\[\text{Freibetrag} = 453\ \text{€} - 14.395\ \text{€} \le 0\ \text{€} \longrightarrow \mathbf{0\ \text{€}}\]</span> <em>(Hinweis: Bereits ab einem Gewinn von <span class="math inline">\(1.805\ \text{€} + 453\ \text{€} = 2.258\ \text{€}\)</span> ist der Freibetrag vollständig aufgezehrt).</em></li>
+</ul></li>
+<li><p><strong>Steuerpflichtiger Veräußerungsgewinn (Endbetrag):</strong> <span class="math display">\[\text{Endgültiger steuerpflichtiger Gewinn} = 16.200\ \text{€} - 0\ \text{€} = \mathbf{16.200\ \text{€}}\]</span> Dieser Betrag unterliegt dem individuellen progressiven Einkommensteuertarif (<span class="law-tooltip" data-text="§ 32a EStG: Einkommensteuertarif.">§ 32a EStG</span>), jedoch <strong>keiner Gewerbesteuer</strong> (§ 17 EStG ist eine reine Zurechnungsfiktion).</p></li>
+</ol>
+</details>
+<section id="wesentliche-beteiligung-17-estg" class="level4 unnumbered unlisted flip-card">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="wesentliche-beteiligung-17-estg">Wesentliche Beteiligung (§ 17 EStG)</h4>
+<p>Eine wesentliche Beteiligung liegt vor, wenn der Steuerpflichtige innerhalb der letzten fünf Jahre zu mindestens 1 % unmittelbar oder mittelbar am Kapital einer Kapitalgesellschaft beteiligt war und die Anteile im Privatvermögen hält. Der Veräußerungsgewinn unterliegt dem Teileinkünfteverfahren (60 % steuerpflichtig nach § 3 Nr. 40 Buchst. c EStG), begründet jedoch keine Gewerbesteuerpflicht.</p>
+</section>
+<p>Simulieren Sie die Freibetragsabschmelzung bei Betriebsveräußerung nach § 16 Abs. 4 EStG, die Veräußerung wesentlicher Beteiligungen nach § 17 EStG sowie den steuerlichen Systemvergleich zwischen Abgeltungsteuer und Teileinkünfteverfahren mit folgendem Rechner:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-02/widget-veraeusserung-tev-rechner.html" width="100%" height="720px" frameborder="0" style="border:none;" title="Veräußerungs- und Teileinkünfteverfahren-Simulator">
+</iframe>
+</div>
+</section>
+</section>
+<section id="das-teileinkünfteverfahren-im-ertragsteuerrecht" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="das-teileinkünfteverfahren-im-ertragsteuerrecht"><span class="header-section-number">2.4</span> Das Teileinkünfteverfahren im Ertragsteuerrecht</h2>
+<p>Das Teileinkünfteverfahren (TEV) dient der Vermeidung einer wirtschaftlichen Doppelbelastung im klassischen Körperschaftsteuersystem. Da Gewinne auf Ebene der Kapitalgesellschaft bereits mit Körperschaftsteuer (<span class="law-tooltip" data-text="§ 23 Abs. 1 KStG: Die Körperschaftsteuer beträgt 15 Prozent des zu versteuernden Einkommens.">§ 23 Abs. 1 KStG</span>) und Gewerbesteuer (<span class="law-tooltip" data-text="§ 11 Abs. 2 GewStG regelt Steuermesszahl und Hebesatz für die Gewerbesteuer.">§ 11 Abs. 2 GewStG</span>) vorbelastet wurden, werden Ausschüttungen und Veräußerungsgewinne auf Ebene der beteiligten natürlichen Person nicht nochmals in voller Höhe der Einkommensteuer unterworfen.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Wichtig</span>Zentrale dogmatische Weichenstellung: Betriebsvermögen vs.&nbsp;Privatvermögen
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Das Teileinkünfteverfahren gilt <strong>nicht pauschal für jede Privatperson</strong>, sondern erfordert entweder die Zuordnung zu einem <strong>Betriebsvermögen (Gewerbebetrieb)</strong> oder eine gesetzliche <strong>gewerbliche Zurechnungsfiktion (<span class="law-tooltip" data-text="§ 17 Abs. 1 Satz 1 EStG: Zu den Einkünften aus Gewerbebetrieb gehört auch der Gewinn aus der Veräußerung von Anteilen an einer Kapitalgesellschaft...">§ 17 EStG</span>)</strong>:</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-top: 1.2rem;">
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #6366f1; border-radius: 8px; padding: 1.25rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.6rem; margin-bottom: 0.9rem;">
+<p><strong style="color: #1e293b; font-size: 1.05rem;">🏢 Gewerbebetrieb (Betriebsvermögen)</strong> <span style="background: #eef2ff; color: #4f46e5; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 9999px; letter-spacing: 0.03em;">ZWINGEND TEV</span></p>
+</div>
+<p style="margin-bottom: 0.5rem; font-size: 0.92rem; font-weight: 700; color: #334155;">
+💰 Laufende Dividenden / Ausschüttungen:
+</p>
+<div style="font-size: 0.88rem; color: #475569; line-height: 1.5; margin-bottom: 1rem;">
+Der Subsidiaritätsgrundsatz (<span class="law-tooltip" data-text="§ 20 Abs. 8 EStG: Subsidiaritätsklausel. Einkünfte nach Abs. 1 und 2 gehören zu den Gewinneinkünften, wenn sie zu einem Betrieb gehören.">§ 20 Abs. 8 EStG</span>) verdrängt die Abgeltungsteuer vollständig → Erfassung als Betriebseinnahme bei den Einkünften aus Gewerbebetrieb (<span class="law-tooltip" data-text="§ 15 EStG: Einkünfte aus Gewerbebetrieb.">§ 15 EStG</span>):
+<ul style="margin: 0.4rem 0 0 1.2rem; padding: 0;">
+<li>
+<strong>60 % steuerpflichtig</strong> (<span class="law-tooltip" data-text="§ 3 Nr. 40 EStG: 40 % der Einnahmen sind steuerfrei.">§ 3 Nr. 40 Buchst. a, d EStG</span>)
+</li>
+<li>
+<strong>60 % Betriebsausgabenabzug</strong> (<span class="law-tooltip" data-text="§ 3c Abs. 2 EStG: Teilabzugsverbot für 40 % der Aufwendungen.">§ 3c Abs. 2 EStG</span>)
+</li>
+</ul>
+<p><em style="display: block; margin-top: 0.3rem; color: #64748b; font-size: 0.82rem;">(Keine Abgeltungsteuer!)</em></p>
+</div>
+<p style="margin-bottom: 0.5rem; font-size: 0.92rem; font-weight: 700; color: #334155;">
+📈 Veräußerung von Anteilen:
+</p>
+<div style="font-size: 0.88rem; color: #475569; line-height: 1.5;">
+Gewinn aus Veräußerung nach <span class="law-tooltip" data-text="§ 15 EStG: Gewerblicher Gewinn.">§ 15</span> bzw. <span class="law-tooltip" data-text="§ 16 EStG: Veräußerung des Betriebs oder eines Teilbetriebs.">§ 16 EStG</span>:
+<ul style="margin: 0.4rem 0 0 1.2rem; padding: 0;">
+<li>
+<strong>60 % steuerpflichtig</strong> (<span class="law-tooltip" data-text="§ 3 Nr. 40: 40 % des Veräußerungsgewinns sind steuerfrei.">§ 3 Nr. 40 Buchst. a, b EStG</span>)
+</li>
+<li>
+<strong>60 % Aufwandsabzug</strong> (<span class="law-tooltip" data-text="§ 3c Abs. 2 EStG: Teilabzugsverbot.">§ 3c Abs. 2 EStG</span>)
+</li>
+</ul>
+</div>
+</div>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #0284c7; border-radius: 8px; padding: 1.25rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.6rem; margin-bottom: 0.9rem;">
+<p><strong style="color: #1e293b; font-size: 1.05rem;">👤 Privatperson (Privatvermögen)</strong> <span style="background: #f0f9ff; color: #0284c7; font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 9999px; letter-spacing: 0.03em;">ABGELTUNGSTEUER / § 17</span></p>
+</div>
+<p style="margin-bottom: 0.5rem; font-size: 0.92rem; font-weight: 700; color: #334155;">
+💰 Laufende Dividenden / Ausschüttungen:
+</p>
+<div style="font-size: 0.88rem; color: #475569; line-height: 1.5; margin-bottom: 1rem;">
+Einkünfte aus Kapitalvermögen (<span class="law-tooltip" data-text="§ 20 Abs. 1 Nr. 1 EStG: Dividenden sind Einkünfte aus Kapitalvermögen.">§ 20 Abs. 1 Nr. 1 EStG</span>):
+<ul style="margin: 0.4rem 0 0 1.2rem; padding: 0;">
+<li>
+<strong>25 % Abgeltungsteuer</strong> (<span class="law-tooltip" data-text="§ 32d Abs. 1 EStG: Pauschaler Steuertarif von 25 %.">§ 32d Abs. 1 EStG</span>)
+</li>
+<li>
+<strong>KEIN Teileinkünfteverfahren!</strong>
+</li>
+<li>
+Werbungskostenabzug ausgeschlossen (<span class="law-tooltip" data-text="§ 20 Abs. 9 EStG: Abzugsverbot für tatsächliche Werbungskosten.">§ 20 Abs. 9 EStG</span>; nur 1.000 € Sparer-Pauschbetrag)
+</li>
+</ul>
+<p><em style="display: block; margin-top: 0.3rem; color: #64748b; font-size: 0.82rem;">(Antrag nach § 32d Abs. 2 Nr. 3 EStG nur in seltenen Ausnahmefällen)</em></p>
+</div>
+<p style="margin-bottom: 0.5rem; font-size: 0.92rem; font-weight: 700; color: #334155;">
+📈 Veräußerung von Anteilen:
+</p>
+<div style="font-size: 0.88rem; color: #475569; line-height: 1.5;">
+Zweigeteilte Rechtslage nach Beteiligungsquote:
+<ul style="margin: 0.4rem 0 0 1.2rem; padding: 0;">
+<li>
+<strong>Beteiligung &lt; 1 %:</strong> <span class="law-tooltip" data-text="§ 20 Abs. 2 EStG: Veräußerung von Streubesitzanteilen.">§ 20 Abs. 2 Satz 1 Nr. 1 EStG</span> → <strong>25 % Abgeltungsteuer</strong>, <strong>KEIN</strong> TEV!
+</li>
+<li>
+<strong>Beteiligung ≥ 1 %:</strong> <strong><span class="law-tooltip" data-text="§ 17 Abs. 1 EStG: Veräußerung wesentlicher Anteile fingiert gewerbliche Einkünfte.">§ 17 Abs. 1 EStG</span></strong> fingiert <strong>originär gewerbliche Einkünfte</strong>! Erst dadurch greift das <strong>Teileinkünfteverfahren</strong> (<span class="law-tooltip" data-text="§ 3 Nr. 40 Buchst. c EStG: 40 % steuerfrei für Gewinne nach § 17 EStG.">§ 3 Nr. 40 Buchst. c EStG</span>) + Freibetrag (<span class="law-tooltip" data-text="§ 17 Abs. 3 EStG: Freibetrag bis 9.060 €.">§ 17 Abs. 3 EStG</span>)!
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div>
+<section id="die-gesetzliche-konzeption-nach-3-nr.-40-und-3c-abs.-2-estg" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="die-gesetzliche-konzeption-nach-3-nr.-40-und-3c-abs.-2-estg"><span class="header-section-number">2.4.1</span> Die gesetzliche Konzeption nach § 3 Nr. 40 und § 3c Abs. 2 EStG</h3>
+<p>Die Freistellung von 40 % erstreckt sich auf Gewinnausschüttungen und Veräußerungsgewinne im Betriebsvermögen (<span class="law-tooltip" data-text="§ 3 Nr. 40 Buchst. a, b EStG: 40 Prozent der Betriebs- und Beteiligungseinnahmen sind steuerfrei.">§ 3 Nr. 40 Buchst. a, b EStG</span>) sowie bei wesentlichen Beteiligungen im Privatvermögen (<span class="law-tooltip" data-text="§ 3 Nr. 40 Buchst. c EStG: 40 Prozent der Veräußerungsgewinne nach § 17 EStG sind steuerfrei.">§ 3 Nr. 40 Buchst. c EStG</span>):</p>
+<ul>
+<li><strong>Steuerbefreiung (<span class="law-tooltip" data-text="§ 3 Nr. 40 EStG: Steuerfrei sind 40 Prozent der Einnahmen aus der Veräußerung von Anteilen an Körperschaften sowie aus Gewinnausschüttungen.">§ 3 Nr. 40 EStG</span>):</strong> Exakt 40 % der Einnahmen bzw. des Bruttoveräußerungserlöses bleiben steuerfrei; lediglich <strong>60 %</strong> fließen in die steuerliche Bemessungsgrundlage ein und unterliegen dem individuellen Progressionstarif (<span class="law-tooltip" data-text="§ 32a EStG: Einkommensteuertarif.">§ 32a EStG</span>).</li>
+<li><strong>Teilabzugsverbot (<span class="law-tooltip" data-text="§ 3c Abs. 2 Satz 1 EStG: Betriebsvermögensminderungen, Betriebsausgaben, Veräußerungskosten oder Werbungskosten, die mit den mit 40 Prozent steuerfreien Einnahmen in wirtschaftlichem Zusammenhang stehen, dürfen bei der Ermittlung der Einkünfte nur zu 60 Prozent abgezogen werden.">§ 3c Abs. 2 EStG</span>):</strong> Korrespondierend hierzu bestimmt das objektive Nettoprinzip, dass Betriebsausgaben, Anschaffungskosten, Refinanzierungszinsen oder Veräußerungskosten, die in einem unmittelbaren wirtschaftlichen Zusammenhang mit diesen Einnahmen stehen, ebenfalls nur zu <strong>60 %</strong> steuerlich abgezogen werden dürfen. Die restlichen 40 % sind steuerlich irrelevant.</li>
+</ul>
+<details><summary>💡 Didaktisches Rechenbeispiel: Zusammenspiel von § 3 Nr. 40 und § 3c Abs. 2 EStG</summary>
+<p><strong>Sachverhalt:</strong><br>
+Einzelunternehmer E hält eine Beteiligung an einer GmbH in seinem gewerblichen Betriebsvermögen. Im Wirtschaftsjahr 2026 erhält er eine Brutto-Gewinnausschüttung (Dividende) von <strong>20.000 €</strong>. Zur Refinanzierung der Anschaffung dieser Anteile zahlt er im selben Wirtschaftsjahr Darlehenszinsen in Höhe von <strong>4.000 €</strong> (Betriebsausgaben).</p>
+<p><strong>1. Handelsrechtliches / wirtschaftliches Ergebnis:</strong><br>
+In der Gewinn- und Verlustrechnung ergibt sich ein wirtschaftlicher Überschuss von: <span class="math display">\[\text{Handelsrechtlicher Saldo} = 20.000\ \text{€} - 4.000\ \text{€} = \mathbf{16.000\ \text{€}}\]</span></p>
+<p><strong>2. Steuerliche Modifikation nach § 3 Nr. 40 und § 3c Abs. 2 EStG:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Position</th>
+<th style="text-align: left;">Bruttobetrag</th>
+<th style="text-align: left;">Steuerliche Rechtsfolge</th>
+<th style="text-align: left;">Steuerwirksamer Ansatz (60 %)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Dividende</strong></td>
+<td style="text-align: left;"><span class="math inline">\(+20.000\ \text{€}\)</span></td>
+<td style="text-align: left;"><strong>40 % steuerfrei</strong> gem. <span class="law-tooltip" data-text="§ 3 Nr. 40 Buchst. a EStG: 40 % der Einnahmen sind steuerfrei.">§ 3 Nr. 40 Buchst. a EStG</span> (<span class="math inline">\(-8.000\ \text{€}\)</span>)</td>
+<td style="text-align: left;"><strong><span class="math inline">\(+12.000\ \text{€}\)</span></strong> (steuerpflichtig)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Refinanzierungszinsen</strong></td>
+<td style="text-align: left;"><span class="math inline">\(-4.000\ \text{€}\)</span></td>
+<td style="text-align: left;"><strong>40 % Teilabzugsverbot</strong> gem. <span class="law-tooltip" data-text="§ 3c Abs. 2 EStG: 40 % der Betriebsausgaben dürfen nicht abgezogen werden.">§ 3c Abs. 2 EStG</span> (<span class="math inline">\(+1.600\ \text{€}\)</span>)</td>
+<td style="text-align: left;"><strong><span class="math inline">\(-2.400\ \text{€}\)</span></strong> (abzugsfähig)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Steuerlicher Gewinnbeitrag</strong></td>
+<td style="text-align: left;"><strong><span class="math inline">\(16.000\ \text{€}\)</span></strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><strong><span class="math inline">\(+9.600\ \text{€}\)</span></strong></td>
+</tr>
+</tbody>
+</table>
+<p><span class="math display">\[\text{Steuerlicher Saldo} = 12.000\ \text{€} - 2.400\ \text{€} = \mathbf{9.600\ \text{€}}\]</span></p>
+<p><em>Kontrollrechnung über das Nettoprinzip:</em> Exakt 60 % des wirtschaftlichen Nettogewinns unterliegen der Einkommensteuer (<span class="math inline">\(16.000\ \text{€} \cdot 60 \% = \mathbf{9.600\ \text{€}}\)</span>).</p>
+<p><strong>Klausurhinweis (Teilabzugsverbot ohne Einnahmen):</strong><br>
+Schüttet die GmbH im Folgejahr mangels Jahresüberschusses <strong>0 €</strong> aus, fallen die Zinsen von 4.000 € aber weiterhin an, greift <span class="law-tooltip" data-text="§ 3c Abs. 2 Satz 2 EStG: Das Teilabzugsverbot gilt auch, wenn Betriebsvermögensminderungen oder Betriebsausgaben anfallen, denen keine oder geringere Einnahmen gegenüberstehen.">§ 3c Abs. 2 Satz 2 EStG</span> gleichermaßen: Das Teilabzugsverbot greift auch ohne aktuelle Einnahmen. E darf folglich auch dann nur <strong>2.400 €</strong> (60 %) als gewinnmindernde Betriebsausgabe geltend machen (Verlustanteil 40 % bzw. 1.600 € ist steuerlich unbeachtlich).</p>
+</details>
+<div class="drag-exercise">
+<p>Hält ein Gesellschafter eine Beteiligung an einer Kapitalgesellschaft von mindestens 1 Prozent im Privatvermögen, fingiert § 17 Abs. 1 EStG originäre <em>gewerbliche Einkünfte</em>, schließt jedoch mangels stehenden Gewerbebetriebs die Festsetzung von <em>Gewerbesteuer</em> aus. Zur Vermeidung einer wirtschaftlichen Doppelbelastung durch die vorgelagerte Körperschaftsteuer unterliegt der Veräußerungsgewinn dem <em>Teileinkünfteverfahren</em>, sodass exakt <em>40 Prozent</em> des Erlöses steuerfrei bleiben. Spiegelbildlich bestimmt das steuerliche Teilabzugsverbot nach § 3c Abs. 2 EStG, dass unmittelbar veranlasste Anschaffungs- und Veräußerungskosten lediglich zu <em>60 Prozent</em> steuerwirksam abgezogen werden dürfen. <!-- Distraktoren: Abgeltungsteuer, 25 Prozent, voll abziehbar --></p>
+</div>
+</section>
+<section id="systemvergleich-und-außerbilanzielle-korrektur-betriebs--versus-privatvermögen" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="systemvergleich-und-außerbilanzielle-korrektur-betriebs--versus-privatvermögen"><span class="header-section-number">2.4.2</span> Systemvergleich und außerbilanzielle Korrektur: Betriebs- versus Privatvermögen</h3>
+<p>Hält eine <strong>natürliche Person (also ein Einzelunternehmer</strong> oder ein Mitunternehmer einer Personengesellschaft) Anteile an einer Kapitalgesellschaft in ihrem gewerblichen Betriebsvermögen, greift für buchführungspflichtige Betriebe das Maßgeblichkeitsprinzip nach <span class="law-tooltip" data-text="§ 5 Abs. 1 EStG: Bei Gewerbetreibenden ist für den Schluss des Wirtschaftsjahres das Betriebsvermögen anzusetzen, das nach den handelsrechtlichen GoB auszuweisen ist.">§ 5 Abs. 1 EStG</span>:</p>
+<ol type="1">
+<li><strong>In der Handels- und Steuerbilanz des Einzelunternehmers (100 %-Ebene):</strong><br>
+In der Bilanz und Gewinn- und Verlustrechnung (GuV) des Einzelunternehmers selbst dürfen <strong>keine</strong> Kürzungs- oder TEV-Buchungen vorgenommen werden! Das HGB kennt kein Teileinkünfteverfahren. Sowohl der volle Bruttoertrag (Dividende bzw. Veräußerungserlös) als auch der volle Buchwertabgang und die Betriebsausgaben fließen zu <strong>100 %</strong> in das handels- und steuerbilanzielle Jahresergebnis des Betriebs ein.</li>
+<li><strong>Außerbilanzielle Gewinnkorrektur (persönliche Ebene der natürlichen Person):</strong><br>
+Da das Teileinkünfteverfahren eine <strong>persönliche ertragsteuerliche Vergünstigung der natürlichen Person</strong> darstellt, wird der steuerliche Gewinn erst im Rahmen der steuerlichen Gewinnermittlung (außerhalb der Bilanz) modifiziert:
+<ul>
+<li><strong>Gewinnminderung:</strong> Außerbilanziell werden 40 % der Bruttoeinnahmen nach <span class="law-tooltip" data-text="§ 3 Nr. 40 EStG: Steuerbefreiung von 40 Prozent.">§ 3 Nr. 40 EStG</span> steuerfrei gestellt (außerbilanzieller Abzug).</li>
+<li><strong>Gewinnerhöhung:</strong> Außerbilanziell werden 40 % der Anschaffungskosten (Buchwertabgang) sowie 40 % der Betriebsausgaben/Veräußerungskosten nach <span class="law-tooltip" data-text="§ 3c Abs. 2 EStG: Teilabzugsverbot für 40 Prozent des Aufwands.">§ 3c Abs. 2 EStG</span> wieder hinzugerechnet (außerbilanzielle Hinzurechnung).</li>
+</ul></li>
+</ol>
+<details><summary>💡 Deep Dive: Gestaltungsüberlegungen — Privatvermögen versus Betriebsvermögen bei Fremdfinanzierung</summary>
+<p>Steuerpflichtige stehen häufig vor der Frage, ob eine Beteiligung an einer Kapitalgesellschaft im Privatvermögen oder im Betriebsvermögen gehalten werden sollte:</p>
+<ul>
+<li><strong>Streubesitz im Privatvermögen (<span class="math inline">\(&lt; 1\,\%\)</span>):</strong> Erträge und Veräußerungsgewinne unterliegen der Abgeltungsteuer von 25 % (<span class="law-tooltip" data-text="§ 20 Abs. 2 EStG: Veräußerung von Anteilen an Körperschaften im Privatvermögen.">§ 20 Abs. 2 EStG</span>). Der gravierende Nachteil: Gemäß <span class="law-tooltip" data-text="§ 20 Abs. 9 Satz 1 Halbsatz 2 EStG: Der Abzug der tatsächlichen Werbungskosten ist ausgeschlossen.">§ 20 Abs. 9 Satz 1 Halbsatz 2 EStG</span> ist der Abzug tatsächlicher Werbungskosten (insbesondere fremdfinanzierter Schuldzinsen für den Anteilserwerb) <strong>vollständig ausgeschlossen</strong> (nur Sparer-Pauschbetrag von 1.000 €).</li>
+<li><strong>Wesentliche Beteiligung im Privatvermögen (<span class="math inline">\(\ge 1\,\%\)</span> nach § 17 EStG oder Antrag nach § 32d Abs. 2 Nr. 3 EStG):</strong> Es gilt das Teileinkünfteverfahren (60 % steuerpflichtig mit Tarif). Fremdfinanzierungszinsen sind nach <span class="law-tooltip" data-text="§ 3c Abs. 2 EStG: Teilabzugsverbot zu 60 %.">§ 3c Abs. 2 EStG</span> <strong>zu 60 % als Werbungskosten abzugsfähig</strong>. Bei hoher Fremdfinanzierung ist dies oft deutlich vorteilhafter als die Abgeltungsteuer.</li>
+<li><strong>Beteiligung im Betriebsvermögen (§ 15 EStG):</strong> Zinsen sind nach § 3c Abs. 2 EStG zu 60 % als Betriebsausgaben abziehbar (unter Beachtung der Zinsschranke nach <span class="law-tooltip" data-text="§ 4h EStG regelt die Beschränkung der Abziehbarkeit von Zinsaufwendungen (Zinsschranke).">§ 4h EStG</span>). Der steuerpflichtige Gewinn (60 %) unterliegt jedoch neben der Einkommensteuer grundsätzlich auch der Gewerbesteuer (<span class="law-tooltip" data-text="§ 7 Satz 1 GewStG: Gewerbeertrag.">§ 7 Satz 1 GewStG</span>).</li>
+</ul>
+</details>
+<section id="case-beteiligungsveräußerung-im-gewerblichen-betriebsvermögen" class="level4 unnumbered unlisted case-study">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="case-beteiligungsveräußerung-im-gewerblichen-betriebsvermögen">Case: Beteiligungsveräußerung im gewerblichen Betriebsvermögen</h4>
+<p>Die Unternehmerin Carmen betreibt einen gewerblichen Kraftfahrzeughandel als bilanzierende Einzelunternehmerin. In ihrem Betriebsvermögen hält sie eine 10-%-Beteiligung an der Autozulieferer-GmbH. Die steuerlichen Anschaffungskosten dieser Beteiligung betragen 100.000 €. Im Wirtschaftsjahr 2026 veräußert Carmen die Anteile für 500.000 € an einen strategischen Investor. Für Notar-, Rechts- und Bewertungskosten fallen unmittelbare Veräußerungskosten von 10.000 € an, die sofort per Banküberweisung beglichen werden.</p>
+<div class="proof solution">
+<p><span class="proof-title"><em>Lösung</em>. </span><strong>Lösung:</strong></p>
+<ol type="1">
+<li><p><strong>Handelsbilanzielle Buchungen und Jahresüberschuss:</strong> Handelsrechtlich führt die Veräußerung zu einem Ertrag in Höhe des Veräußerungserlöses abzüglich des Buchwerts sowie zu sofortigem Betriebsaufwand für die Veräußerungskosten:</p>
+<ul>
+<li>Veräußerungserlös und Buchwertausbuchung: <span class="math display">\[\text{Bank (500.000 €) an Beteiligung (100.000 €) und Ertrag aus Anteilsverkauf (400.000 €)}\]</span></li>
+<li>Veräußerungskosten: <span class="math display">\[\text{Veräußerungsaufwand (10.000 €) an Bank (10.000 €)}\]</span></li>
+<li>Handelsbilanzieller Jahresüberschuss aus der Transaktion: <span class="math display">\[\text{Jahresüberschuss} = 400.000 - 10.000 = 390.000\ \text{€}\]</span></li>
+</ul></li>
+<li><p><strong>Steuerbilanzielle Maßgeblichkeit und außerbilanzielle Korrektur:</strong> Ausgangspunkt der steuerlichen Gewinnermittlung ist der handelsbilanzielle Gewinn von 390.000 € (<span class="law-tooltip" data-text="§ 5 Abs. 1 Satz 1 EStG: Maßgeblichkeit der Handelsbilanz für die Steuerbilanz.">§ 5 Abs. 1 Satz 1 EStG</span>). Die Anwendung des Teileinkünfteverfahrens vollzieht sich zwingend <strong>außerbilanziell</strong>:</p>
+<p><span class="math display">\[\begin{aligned}
+&amp; \text{Handelsbilanzieller Gewinn aus Beteiligungsverkauf} &amp;&amp; 390.000\ \text{€} \\
+-\ &amp; \text{Außerbilanzielle Steuerbefreiung 40\,\% der Erlöse (§ 3 Nr. 40 Buchst. a EStG: } 0{,}40 \cdot 500.000) &amp;&amp; -200.000\ \text{€} \\
++\ &amp; \text{Außerbilanzielles Abzugsverbot 40\,\% der Anschaffungskosten (§ 3c Abs. 2 EStG: } 0{,}40 \cdot 100.000) &amp;&amp; +40.000\ \text{€} \\
++\ &amp; \text{Außerbilanzielles Abzugsverbot 40\,\% der Veräußerungskosten (§ 3c Abs. 2 EStG: } 0{,}40 \cdot 10.000) &amp;&amp; +4.000\ \text{€} \\
+\hline
+=\ &amp; \mathbf{\text{Steuerlicher Gewinn aus Gewerbebetrieb (§ 15 Abs. 1 Satz 1 Nr. 1 EStG)}} &amp;&amp; \mathbf{234.000\ \text{€}}
+\end{aligned}\]</span></p></li>
+<li><p><strong>Gegenprobe über die 60-%-Nettoermittlung:</strong> <span class="math display">\[\begin{aligned}
+&amp; \text{Steuerpflichtiger Veräußerungserlös (60\,\% von 500.000 €)} &amp;&amp; 300.000\ \text{€} \\
+-\ &amp; \text{Abzugsfähige Anschaffungskosten (60\,\% von 100.000 €)} &amp;&amp; -60.000\ \text{€} \\
+-\ &amp; \text{Abzugsfähige Veräußerungskosten (60\,\% von 10.000 €)} &amp;&amp; -6.000\ \text{€} \\
+\hline
+=\ &amp; \mathbf{\text{Steuerlicher Veräußerungsgewinn}} &amp;&amp; \mathbf{234.000\ \text{€}}
+\end{aligned}\]</span></p>
+<p><em>Ergebnis:</em> Der Betrag von 234.000 € unterliegt als laufender Gewinn aus Gewerbebetrieb (<span class="law-tooltip" data-text="§ 15 Abs. 1 Satz 1 Nr. 1 EStG: Einkünfte aus gewerblichen Unternehmen.">§ 15 Abs. 1 Satz 1 Nr. 1 EStG</span>) Carmens individueller Einkommensteuer sowie der Gewerbesteuer (<span class="law-tooltip" data-text="§ 7 Satz 1 GewStG: Gewerbeertrag.">§ 7 Satz 1 GewStG</span>; unter Anrechnung nach <span class="law-tooltip" data-text="§ 35 EStG gewährt eine Steuerermäßigung bei Einkünften aus Gewerbebetrieb durch pauschalierte Anrechnung der Gewerbesteuer auf die Einkommensteuer.">§ 35 EStG</span>).</p></li>
+</ol>
+</div>
+</section>
+<p>Versetzen Sie sich in die Rolle des steuerlichen Beraters: Bearbeiten Sie die folgende mehrstufige Mandantenakte zur DigitalTech GbR und subsumieren Sie Gesellschaftsqualifikation, Buchführungspflicht, Betriebsausgabenabzug und Anteilsveräußerung schrittweise:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-02/widget-case-mandantenakte-gewerbebetrieb.html" width="100%" height="750px" frameborder="0" style="border:none;" title="Interaktive Mandantenakte: DigitalTech Beratung &amp; Solutions">
+</iframe>
+</div>
+</section>
+</section>
+<section id="methodischer-quick-check" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="methodischer-quick-check"><span class="header-section-number">2.5</span> Methodischer Quick-Check</h2>
+<p>Überprüfen Sie Ihr Verständnis der Tatbestandsmerkmale des Gewerbebetriebs, der Mitunternehmerschaft, der Veräußerungstatbestände (§§ 16, 17 EStG) und des Teileinkünfteverfahrens anhand der folgenden fünf Klausurfragen:</p>
+<div class="quick-check">
+<p><strong>Frage 1 (Grundtatbestand des Gewerbebetriebs):</strong> Welche der folgenden unternehmerischen Betätigungen erfüllt sämtliche Positiv- und Negativmerkmale eines originären Gewerbebetriebs nach <span class="law-tooltip" data-text="§ 15 Abs. 2 Satz 1 EStG: Eine selbständige nachhaltige Betätigung, die mit der Absicht, Gewinn zu erzielen, unternommen wird und sich als Beteiligung am allgemeinen wirtschaftlichen Verkehr darstellt, ist Gewerbebetrieb, wenn die Betätigung weder als Ausübung von Land- und Forstwirtschaft noch als Ausübung eines freien Berufs noch als eine andere selbständige Arbeit anzusehen ist.">§ 15 Abs. 2 EStG</span>?</p>
+<ul>
+<li>Ein festangestellter Softwareentwickler programmiert in seiner Freizeit im Auftrag seines Arbeitgebers Apps und erhält hierfür eine arbeitsvertragliche Sonderprämie.</li>
+<li>Eine freiberufliche Wirtschaftsprüferin berät Konzerne selbständig und erzielt hieraus einen Jahresüberschuss von 850.000 €.</li>
+<li><strong>Ein selbständiger Online-Händler betreibt nachhaltig mit Totalgewinnabsicht einen Webshop für Uhrenzubehör und bietet seine Waren jedermann am Markt an.</strong></li>
+<li>Ein vermögender Privatanleger vermietet zwei Mehrfamilienhäuser langfristig zu Wohnzwecken und erzielt daraus jährliche Mieteinnahmen von 120.000 €.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Richtig ist die dritte Option! Der Online-Händler erfüllt kumulativ alle vier Positivmerkmale (Selbständigkeit, Nachhaltigkeit, Gewinnerzielungsabsicht, Beteiligung am allgemeinen wirtschaftlichen Verkehr) und keines der gesetzlichen Negativmerkmale (<span class="law-tooltip" data-text="§ 15 Abs. 2 EStG grenzt den Gewerbebetrieb negativ gegen Land- und Forstwirtschaft, freie Berufe und private Vermögensverwaltung ab.">§ 15 Abs. 2 Satz 1 EStG</span>). Der angestellte Entwickler ist unselbständig (<span class="law-tooltip" data-text="§ 19 Abs. 1 EStG: Einkünfte aus nichtselbständiger Arbeit.">§ 19 Abs. 1 EStG</span>), die Wirtschaftsprüferin übt einen Katalogberuf der freien Berufe aus (<span class="law-tooltip" data-text="§ 18 Abs. 1 Nr. 1 EStG: Zu den freien Berufen gehören u. a. Ärzte, Rechtsanwälte, Steuerberater und Wirtschaftsprüfer.">§ 18 Abs. 1 Nr. 1 EStG</span>), und die reine Vermietung von zwei Objekten stellt steuerlich unbeachtliche private Vermögensverwaltung dar (<span class="law-tooltip" data-text="§ 14 Satz 3 AO: Eine Vermögensverwaltung liegt in der Regel vor, wenn Vermögen genutzt, z. B. unbewegliches Vermögen vermietet oder verpachtet wird.">§ 14 Satz 3 AO</span> i. V. m. <span class="law-tooltip" data-text="§ 21 Abs. 1 EStG: Einkünfte aus Vermietung und Verpachtung.">§ 21 EStG</span>).</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p><strong>Frage 2 (Ausnahmetatbestand &amp; Abfärbetheorie):</strong> Eine Gemeinschaftspraxis von drei Fachärzten (GbR, <span class="law-tooltip" data-text="§ 18 EStG: Einkünfte aus selbständiger Arbeit.">§ 18 EStG</span>) erzielt im Veranlagungszeitraum einen freiberuflichen Gesamtumsatz von 500.000 €. Zur Steigerung der Praxisattraktivität vertreibt die GbR zusätzlich apothekenfreie Nahrungsergänzungsmittel (originär gewerblicher Handel). Ab welchen Schwellenwerten führt dieser Zusatzverkauf zur gewerblichen Infektion der gesamten Praxiseinkünfte nach <span class="law-tooltip" data-text="§ 15 Abs. 3 Nr. 1 EStG: Als Gewerbebetrieb gilt in vollem Umfang die mit Einkünfteerzielungsabsicht unternommene Tätigkeit einer Personengesellschaft, wenn die Gesellschaft auch eine originär gewerbliche Tätigkeit ausübt.">§ 15 Abs. 3 Nr. 1 EStG</span>?</p>
+<ul>
+<li>Sobald auch nur 1 Cent gewerblicher Umsatz erzielt wird, da die Abfärbetheorie nach dem Wortlaut ausnahmslos jede gewerbliche Beimischung erfasst.</li>
+<li>Erst wenn der gewerbliche Handelsumsatz mehr als 50 % des Gesamtumsatzes der Praxis-GbR ausmacht.</li>
+<li><strong>Sobald die gewerblichen Nettoumsatzerlöse die relative Grenze von 3 % des Gesamtnettoumsatzes (hier 15.000 €) ODER den absoluten Betrag von 24.500 € im Kalenderjahr übersteigen.</strong></li>
+<li>Eine Abfärbung tritt niemals ein, solange der Freiberufler-Status der Gesellschafter im Gesellschaftsvertrag verankert ist.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Richtig! Nach der gefestigten Rechtsprechung des Großen Senats des BFH zur Abfärbetheorie (<span class="law-tooltip" data-text="§ 15 Abs. 3 Nr. 1 EStG ordnet die gewerbliche Infektion bei gemischter Tätigkeit von Personengesellschaften an.">§ 15 Abs. 3 Nr. 1 EStG</span>) bleibt eine originär gewerbliche Nebentätigkeit aus Verhältnismäßigkeitsgründen nur dann infektionsfrei, wenn sie die <strong>kumulative Bagatellgrenze</strong> nicht überschreitet: maximal 3 % des Gesamtnettoumsatzes <strong>UND</strong> maximal 24.500 € im Veranlagungszeitraum. Wird auch nur eine dieser beiden Grenzen überschritten, färbt die gewerbliche Betätigung voll auf die freiberuflichen Einkünfte ab, sodass die gesamten 500.000 € der Gewerbesteuer unterliegen.</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p><strong>Frage 3 (Mitunternehmerschaft &amp; Verlustbeschränkung nach § 15a EStG):</strong> Kommanditist K leistet eine Kommanditeinlage von 50.000 € in die Alpha-KG. Im ersten Jahr beträgt sein Anteil am Gesamthandsverlust 75.000 €. Zudem erhält K für seine Geschäftsführungstätigkeit eine Tätigkeitsvergütung von 20.000 € von der KG. Wie ist dieser Sachverhalt steuerlich einzuordnen?</p>
+<ul>
+<li>Die Tätigkeitsvergütung ist Arbeitslohn nach <span class="law-tooltip" data-text="§ 19 EStG: Einkünfte aus nichtselbständiger Arbeit.">§ 19 EStG</span>; die gesamten 75.000 € Verlust sind sofort ausgleichsfähig.</li>
+<li><strong>Die Tätigkeitsvergütung ist Sondervergütung nach § 15 Abs. 1 Satz 1 Nr. 2 EStG (gewerbliche Einkünfte); vom Gesamthandsverlust sind 50.000 € sofort ausgleichsfähig und 25.000 € nach § 15a EStG lediglich verrechenbar.</strong></li>
+<li>Der gesamte Verlust von 75.000 € geht steuerlich endgültig verloren, weil das Kapitalkonto negativ wird.</li>
+<li>Die Tätigkeitsvergütung mindert den Gesamthandsgewinn der KG steuerlich endgültig als Betriebsausgabe ohne Hinzurechnung bei K.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Exakt subsumiert! Nach <span class="law-tooltip" data-text="§ 15 Abs. 1 Satz 1 Nr. 2 Halbsatz 2 EStG: Vergütungen, die der Gesellschafter von der Gesellschaft für seine Tätigkeit im Dienst der Gesellschaft bezieht, gehören zu den Einkünften aus Gewerbebetrieb.">§ 15 Abs. 1 Satz 1 Nr. 2 Halbsatz 2 EStG</span> stellen Tätigkeitsvergütungen an Mitunternehmer steuerliche <strong>Sondervergütungen</strong> dar (2. Stufe der Gewinnermittlung) und niemals Einkünfte aus § 19 EStG. Für den Anteil am Gesamthandsverlust greift <span class="law-tooltip" data-text="§ 15a Abs. 1 Satz 1 EStG: Der einem Kommanditisten zuzurechnende Anteil am Verlust der KG darf weder mit anderen Einkünften ausgeglichen noch nach § 10d abgezogen werden, soweit ein negatives Kapitalkonto entsteht oder sich erhöht.">§ 15a Abs. 1 Satz 1 EStG</span>: Bis zur Höhe der Einlage (50.000 €) ist der Verlust sofort ausgleichsfähig; der übersteigende Betrag (25.000 €) wird als <strong>verrechenbarer Verlust</strong> gesondert festgestellt (§ 15a Abs. 4 EStG) und mindert künftige Gewinne aus derselben KG.</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p><strong>Frage 4 (Konkreter Rechenfall zur Betriebsveräußerung nach § 16 Abs. 4 EStG):</strong> Der 60-jährige Handwerker M veräußert seinen Betrieb im Ganzen mit einem steuerlichen Veräußerungsgewinn von 160.000 €. M hat bisher in seinem Leben noch nie einen Freibetrag nach <span class="law-tooltip" data-text="§ 16 Abs. 4 EStG: Hat der Steuerpflichtige das 55. Lebensjahr vollendet oder ist er dauernd berufsunfähig, so wird der Veräußerungsgewinn auf Antrag nur herangezogen, soweit er 45.000 Euro übersteigt. Der Freibetrag ermäßigt sich um den Betrag, um den der Veräußerungsgewinn 136.000 Euro übersteigt.">§ 16 Abs. 4 EStG</span> beansprucht. In welcher Höhe verbleibt ihm ein steuerlicher Freibetrag?</p>
+<ul>
+<li>45.000 € (der Grundfreibetrag steht jedem Veräußerer ab 55 Jahren ungekürzt zu).</li>
+<li><strong>21.000 € (der Höchstfreibetrag von 45.000 € schmilzt um den 136.000 € übersteigenden Betrag von 24.000 € auf 21.000 € ab).</strong></li>
+<li>0 € (da der Veräußerungsgewinn die Aufzehrgrenze von 136.000 € überschreitet, entfällt der Freibetrag vollständig).</li>
+<li>9.060 € (entsprechend dem typisierten Freibetrag bei Anteilsveräußerungen).</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Exakt berechnet! Der Freibetrag nach <span class="law-tooltip" data-text="§ 16 Abs. 4 Satz 1 EStG gewährt bis zu 45.000 Euro Freibetrag ab dem 55. Lebensjahr.">§ 16 Abs. 4 Satz 1 EStG</span> beläuft sich auf maximal 45.000 €. Nach Satz 3 ermäßigt sich dieser Betrag jedoch um den Betrag, um den der Veräußerungsgewinn 136.000 € übersteigt: <span class="math inline">\(160.000 - 136.000 = 24.000\ \text{€}\)</span>. Der verbleibende Freibetrag beträgt somit <span class="math inline">\(45.000 - 24.000 = \mathbf{21.000\ \text{€}}\)</span>. Steuerpflichtig bleiben <span class="math inline">\(160.000 - 21.000 = 139.000\ \text{€}\)</span>, die auf Antrag der Tarifermäßigung nach <span class="law-tooltip" data-text="§ 34 Abs. 3 EStG: Ermäßigter Steuersatz von 56 % des durchschnittlichen Steuersatzes.">§ 34 Abs. 3 EStG</span> unterliegen.</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p><strong>Frage 5 (Verfahrens- und Sonderfrage zum Teileinkünfteverfahren):</strong> Gesellschafter B hält seit vier Jahren eine Beteiligung von 2 % an der börsennotierten Industrie-AG im Privatvermögen. Er veräußert die Aktien mit einem Bruttogewinn von 50.000 €. Welche ertragsteuerlichen Rechtsfolgen treten ein?</p>
+<ul>
+<li>Der Gewinn unterliegt zwingend der 25-%-Abgeltungsteuer nach <span class="law-tooltip" data-text="§ 20 Abs. 2 Satz 1 Nr. 1 EStG: Veräußerung von Anteilen an Körperschaften.">§ 20 Abs. 2 Satz 1 Nr. 1 EStG</span>.</li>
+<li>Der Gewinn ist nach Ablauf der einjährigen Spekulationsfrist als privates Veräußerungsgeschäft nach <span class="law-tooltip" data-text="§ 23 Abs. 1 Satz 1 Nr. 2 EStG: Private Veräußerungsgeschäfte bei anderen Wirtschaftsgütern innerhalb eines Jahres.">§ 23 Abs. 1 Satz 1 Nr. 2 EStG</span> steuerfrei.</li>
+<li><strong>Der Gewinn stellt gewerbliche Einkünfte nach § 17 Abs. 1 EStG dar; 60 % (30.000 €) unterliegen dem progressiven Einkommensteuertarif, 40 % sind steuerfrei; Gewerbesteuer fällt nicht an.</strong></li>
+<li>Der Veräußerungsgewinn unterliegt in voller Höhe sowohl der tariflichen Einkommensteuer als auch der Gewerbesteuer.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong> Exzellent! Da B innerhalb der letzten fünf Jahre zu mindestens 1 % beteiligt war, liegt eine wesentliche Beteiligung nach <span class="law-tooltip" data-text="§ 17 Abs. 1 Satz 1 EStG: Zu den Einkünften aus Gewerbebetrieb gehört der Gewinn aus der Veräußerung von Anteilen an einer Kapitalgesellschaft, wenn der Veräußerer innerhalb der letzten fünf Jahre zu mindestens 1 % beteiligt war.">§ 17 Abs. 1 Satz 1 EStG</span> vor. Dies verdrängt das Abgeltungsteuerregime kraft der Vorrangklausel des <span class="law-tooltip" data-text="§ 20 Abs. 8 EStG: Vorrang der Einkünfte aus Gewerbebetrieb vor den Einkünften aus Kapitalvermögen.">§ 20 Abs. 8 EStG</span>. Nach dem Teileinkünfteverfahren (<span class="law-tooltip" data-text="§ 3 Nr. 40 Buchst. c EStG: 40 % Steuerbefreiung für Gewinne nach § 17 EStG.">§ 3 Nr. 40 Buchst. c</span> i. V. m. <span class="law-tooltip" data-text="§ 3c Abs. 2 EStG: Teilabzugsverbot für verbundene Aufwendungen zu 60 %.">§ 3c Abs. 2 EStG</span>) sind 60 % (<span class="math inline">\(30.000\ \text{€}\)</span>) steuerpflichtig und 40 % steuerfrei. Mangels Betriebs im Sinne des <span class="law-tooltip" data-text="§ 2 Abs. 1 GewStG: Stehender Gewerbebetrieb als Steuergegenstand der Gewerbesteuer.">§ 2 Abs. 1 GewStG</span> fällt hierauf keine Gewerbesteuer an.</p>
+</blockquote>
+</div>
+<p>Vertiefen Sie Ihr Klausurwissen anhand eines durchgehenden Abschluss-Klausurfalls (<strong>Dr.&nbsp;Clara Stein, VZ 2026</strong>), den Sie Schritt für Schritt über alle sechs Teilaufgaben hinweg subsumieren und berechnen:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-02/widget-klausurfall-gewerbebetrieb-veraeusserung.html" width="100%" height="820px" frameborder="0" style="border:none;" title="Abschluss-Klausurfall: Dr. Clara Stein (§§ 15, 15a, 16, 17 &amp; TEV)">
+</iframe>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // --- 00. DYNAMISCHER TITEL IM HEADER ---
+    try {
+      const titleEl = document.querySelector('h1.title');
+      const headerTitleEl = document.querySelector('.header-title');
+      if (titleEl && headerTitleEl) {
+        headerTitleEl.textContent = titleEl.textContent.trim();
+      }
+    } catch (e) {
+      console.error("Error setting header title:", e);
+    }
+
+    // --- 0. KONFIGURATION (Automatische Spracherkennung) ---
+  // Wir lesen das "lang"-Attribut aus dem HTML-Tag (das Quarto setzt)
+  const currentLang = document.documentElement.lang || 'en';
+  const isGerman = currentLang.startsWith('de'); // Erkennt 'de', 'de-DE', 'de-AT'
+
+  const t = isGerman ? {
+    // DEUTSCH
+    placeholder: "Ihre Überlegungen hier notieren...",
+  reveal: "Lösung anzeigen",
+  hide: "Lösung verbergen"
+  } : {
+    // ENGLISCH (Fallback)
+    placeholder: "Write your thoughts here...",
+  reveal: "Show Solution",
+  hide: "Hide Solution"
+  };
+
+  // --- MODUL 1: Click-to-Select (Gap Text) ---
+  try {
+    const dragExercises = document.querySelectorAll(".drag-exercise");
+    dragExercises.forEach((ex) => {
+      let distractorWords = [];
+
+      // 1. Extrahiere Distraktoren aus data-distractors Attribut
+      if (ex.dataset.distractors) {
+        distractorWords = distractorWords.concat(
+          ex.dataset.distractors.split(",").map(s => s.trim()).filter(Boolean)
+        );
+      }
+
+      // 2. Extrahiere Distraktoren aus HTML-Kommentaren (<!-- Distraktoren: Wort 1, Wort 2 -->)
+      const rawHTML = ex.innerHTML;
+      const commentMatch = rawHTML.match(/<!--\s*(?:distraktoren?|distractors?|extra|optionen?):\s*([\s\S]*?)\s*-->/i);
+      if (commentMatch) {
+        const extraFromComment = commentMatch[1].split(",").map(s => s.trim()).filter(Boolean);
+        distractorWords = distractorWords.concat(extraFromComment);
+      }
+
+      // 3. Bereinige HTML vom Distraktoren-Kommentar vor dem Gaps-Splitten
+      const cleanHTML = rawHTML.replace(/<!--\s*(?:distraktoren?|distractors?|extra|optionen?):[\s\S]*?-->/gi, "");
+      const parts = cleanHTML.split(/(<em>.*?<\/em>)/g);
+
+      let newHtml = '<div class="click-text">';
+      let words = [];
+      let wordIdCounter = 0;
+      
+      parts.forEach(part => {
+        if (part.startsWith("<em>") && part.endsWith("</em>")) {
+          const wordText = part.replace("<em>", "").replace("</em>", "");
+          words.push({text: wordText, id: wordIdCounter++ });
+          newHtml += `<span class="click-gap" data-answer="${wordText}"></span>`;
+        } else {
+          newHtml += part;
+        }
+      });
+
+      // Distraktor-Wörter (Nieten / min. +20 % Optionen) zum Wort-Pool hinzufügen
+      distractorWords.forEach(dW => {
+        words.push({ text: dW, id: wordIdCounter++ });
+      });
+
+      newHtml += '</div><div class="click-pool"></div><button class="check-btn">Check</button>';
+      ex.innerHTML = newHtml;
+
+    let selectedWordBtn = null;
+    const pool = ex.querySelector(".click-pool");
+      
+      words.sort(() => Math.random() - 0.5);
+
+      words.forEach(w => {
+        const btn = document.createElement("button");
+    btn.textContent = w.text;
+    btn.classList.add("pool-word");
+    btn.dataset.id = w.id;
+        
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("used")) return;
+    if (selectedWordBtn) selectedWordBtn.classList.remove("selected");
+    selectedWordBtn = btn;
+    btn.classList.add("selected");
+        });
+    pool.appendChild(btn);
+      });
+
+    const gaps = ex.querySelectorAll(".click-gap");
+      gaps.forEach(gap => {
+      gap.addEventListener("click", () => {
+        if (gap.classList.contains("filled")) {
+          const currentId = gap.dataset.currentId;
+          const originalBtn = pool.querySelector(`.pool-word[data-id="${currentId}"]`);
+          if (originalBtn) originalBtn.classList.remove("used");
+
+          gap.textContent = "";
+          gap.classList.remove("filled", "correct", "wrong");
+          delete gap.dataset.currentId;
+          return;
+        }
+        if (selectedWordBtn) {
+          gap.textContent = selectedWordBtn.textContent;
+          gap.classList.add("filled");
+          gap.dataset.currentId = selectedWordBtn.dataset.id;
+
+          selectedWordBtn.classList.remove("selected");
+          selectedWordBtn.classList.add("used");
+          selectedWordBtn = null;
+        }
+      });
+      });
+
+      ex.querySelector(".check-btn").addEventListener("click", () => {
+      gaps.forEach(gap => {
+        if (!gap.classList.contains("filled")) return;
+        if (gap.textContent.trim() === gap.dataset.answer.trim()) {
+          gap.classList.add("correct");
+          gap.classList.remove("wrong");
+        } else {
+          gap.classList.add("wrong");
+          gap.classList.remove("correct");
+        }
+      });
+      });
+    });
+  } catch (e) {console.error("Error in Drag Module:", e); }
+
+
+    // --- MODUL 2: Flip-Cards ---
+    try {
+    const cards = document.querySelectorAll(".flip-card");
+    cards.forEach(card => {
+      const title = card.querySelector("h4");
+    if(!title) return;
+
+    const content = card.innerHTML.replace(title.outerHTML, "");
+
+    card.innerHTML = `
+    <div class="flip-inner">
+      <div class="flip-front">
+        <div class="flip-content">
+          <span class="flip-icon">↻</span>
+          <h4>${title.innerHTML}</h4>
+        </div>
+      </div>
+      <div class="flip-back">
+        <div class="flip-content">${content}</div>
+      </div>
+    </div>
+    `;
+      
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".law-tooltip") || e.target.closest("a")) {
+          return;
+        }
+        card.classList.toggle("flipped");
+      });
+    });
+  } catch (e) {console.error("Error in Flip-Card Module:", e); }
+
+
+    // --- MODUL 3: Quick-Check (Quiz) ---
+    try {
+      document.querySelectorAll(".quick-check").forEach(qc => {
+        const listItems = qc.querySelectorAll("li");
+        const explanationBlock = qc.querySelector("blockquote");
+        const explanation = explanationBlock ? explanationBlock.innerHTML : "";
+
+        let questionText = "Test your knowledge:";
+        const p = qc.querySelector("p");
+        if (p && p !== explanationBlock) questionText = p.innerHTML;
+        else if (qc.firstChild.nodeType === 3) questionText = qc.firstChild.textContent;
+
+        let html = `<div class="qc-question">${questionText}</div><div class="qc-options">`;
+
+        listItems.forEach(li => {
+          const isCorrect = li.querySelector("strong") !== null;
+          const text = li.textContent;
+          html += `<button class="qc-btn" data-correct="${isCorrect}">${text}</button>`;
+        });
+
+        html += `</div><div class="qc-feedback" style="display:none;">${explanation}</div>`;
+        qc.innerHTML = html;
+
+        const btns = qc.querySelectorAll(".qc-btn");
+        const feedback = qc.querySelector(".qc-feedback");
+
+        btns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            btns.forEach(b => b.disabled = true);
+
+            if (btn.dataset.correct === "true") {
+              btn.classList.add("correct");
+              feedback.classList.add("show-correct");
+              feedback.innerHTML = "<strong>Correct!</strong> " + feedback.innerHTML;
+            } else {
+              btn.classList.add("wrong");
+              btns.forEach(b => { if (b.dataset.correct === "true") b.classList.add("correct-dimmed"); });
+              feedback.classList.add("show-wrong");
+              feedback.innerHTML = "<strong>Not quite.</strong> " + feedback.innerHTML;
+            }
+            feedback.style.display = "block";
+          });
+        });
+      });
+  } catch (e) {console.error("Error in Quiz Module:", e); }
+
+
+    // --- MODUL 4: Reflection Pattern (Case Study) ---
+    try {
+    const cases = document.querySelectorAll('.case-study');
+
+    cases.forEach((caseBox) => {
+      const solution = caseBox.querySelector('.solution');
+
+    if (solution) {
+        // 1. Textfeld
+        const inputArea = document.createElement('textarea');
+    inputArea.className = 'student-input';
+    inputArea.placeholder = t.placeholder;
+
+    // 2. Button
+    const button = document.createElement('button');
+    button.className = 'reveal-btn';
+    button.innerText = t.reveal;
+
+    // 3. Einfügen
+    caseBox.insertBefore(inputArea, solution);
+    caseBox.insertBefore(button, solution);
+
+    // 4. Klick-Logik
+    button.addEventListener('click', function() {
+          if (solution.style.display === 'block') {
+      solution.style.display = 'none';
+    button.innerText = t.reveal;
+          } else {
+      solution.style.display = 'block';
+    button.innerText = t.hide;
+          }
+        });
+      }
+    });
+  } catch (e) {console.error("Error in Reflection Module:", e); }
+
+    // WICHTIG: Erst hier endet der Event-Listener für alle Module!
+
+    // --- MODUL 5: Sidebar Logo ---
+
+    try {
+
+const logoData = document.getElementById('logo-data');
+
+    if (logoData) {
+
+const logoSrc = logoData.dataset.logoSrc;
+
+    if (logoSrc) {
+
+const sidebar = document.getElementById('quarto-margin-sidebar');
+
+    const toc = document.getElementById('TOC');
+
+
+
+    if (sidebar && toc) {
+
+// Logo-Container erstellen
+
+const logoContainer = document.createElement('div');
+
+    logoContainer.className = 'sidebar-logo';
+
+    logoContainer.innerHTML = `<img src="${logoSrc}" alt="Logo">`;
+
+
+
+      // Vor dem TOC einfügen
+
+      sidebar.insertBefore(logoContainer, toc);
+
+}
+
+}
+
+      // Verstecktes Element entfernen (Aufräumen)
+
+      logoData.remove();
+
+}
+
+} catch (e) {console.error("Error in Sidebar Logo Module:", e); }
+});
+
+// --- MODUL 6: Widget iFrame Auto-Resize ---
+window.addEventListener('message', function(event) {
+  if (!event.data || typeof event.data.iframeHeight !== 'number') return;
+  const targetH = Math.ceil(event.data.iframeHeight) + 'px';
+  const msgSrc = typeof event.data.src === 'string' ? event.data.src.split('/').pop() : '';
+  document.querySelectorAll('iframe').forEach(function(iframe) {
+    try {
+      if (iframe.contentWindow === event.source) {
+        iframe.style.height = targetH;
+        return;
+      }
+      if (msgSrc && iframe.getAttribute('src') && iframe.getAttribute('src').split('/').pop() === msgSrc) {
+        iframe.style.height = targetH;
+      }
+    } catch(e) {}
+  });
+});
+// --- MODUL 7: Viewport-Clamped .law-tooltip Floating Portal ---
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    const portal = document.createElement('div');
+    portal.id = 'law-tooltip-portal';
+    portal.setAttribute('role', 'tooltip');
+    document.body.appendChild(portal);
+    document.body.classList.add('law-tooltip-portal-ready');
+
+    let activeEl = null;
+
+    function positionPortal(el) {
+      const text = el.getAttribute('data-text');
+      if (!text) return;
+      portal.textContent = text;
+      portal.classList.add('visible');
+
+      const rect = el.getBoundingClientRect();
+      const tipRect = portal.getBoundingClientRect();
+      const margin = 12;
+
+      // Horizontal zentriert, aber strikt innerhalb [margin, innerWidth - tipWidth - margin] geklemmt
+      let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+      left = Math.max(margin, Math.min(left, window.innerWidth - tipRect.width - margin));
+
+      // Bevorzugt oberhalb; falls oben zu wenig Platz, automatisch unterhalb anzeigen
+      let top = rect.top - tipRect.height - 10;
+      if (top < margin) {
+        top = rect.bottom + 10;
+      }
+
+      portal.style.left = left + 'px';
+      portal.style.top = top + 'px';
+    }
+
+    function hidePortal() {
+      activeEl = null;
+      portal.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', function(e) {
+      const target = e.target.closest('.law-tooltip');
+      if (target) {
+        activeEl = target;
+        positionPortal(target);
+      }
+    });
+
+    document.addEventListener('mouseout', function(e) {
+      if (activeEl && !e.relatedTarget?.closest?.('.law-tooltip')) {
+        hidePortal();
+      }
+    });
+
+    window.addEventListener('scroll', hidePortal, { passive: true });
+    window.addEventListener('resize', hidePortal, { passive: true });
+  } catch (e) {
+    console.error('Error in Law-Tooltip Portal Module:', e);
+  }
+});
+    </script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./01_steuerpflicht.html" class="pagination-link" aria-label="Die persönliche Steuerpflicht und das System der Einkommensermittlung">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Die persönliche Steuerpflicht und das System der Einkommensermittlung</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./03_gewinnermittlung_buchfuehrung.html" class="pagination-link" aria-label="Steuerliche Gewinnermittlung, Buchführungspflicht und Betriebsausgabenabzug">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Steuerliche Gewinnermittlung, Buchführungspflicht und Betriebsausgabenabzug</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

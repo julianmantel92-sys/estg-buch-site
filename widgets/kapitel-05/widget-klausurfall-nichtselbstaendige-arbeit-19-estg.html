@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abschluss-Klausurfall: Lukas Bergmann (§ 19 EStG &amp; Verlustausgleich)</title>
+<style>
+  :root { --primary: #4f46e5; --primary-soft: #eef2ff; --accent: #ff6a00; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; --ok: #059669; --ok-bg: #ecfdf5; --err: #dc2626; --err-bg: #fef2f2; --warn-bg: #fffbeb; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 18px; line-height: 1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px; box-shadow: 0 3px 12px rgba(15,23,42,0.05); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--primary); padding-bottom: 12px; margin-bottom: 16px; }
+  .top h2 { font-size: 1.15rem; font-weight: 700; color: var(--text); }
+  .score-pill { background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 0.84rem; padding: 5px 12px; border-radius: 999px; }
+  details.case-box { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 15px; margin-bottom: 16px; }
+  details.case-box summary { font-weight: 700; font-size: 0.92rem; cursor: pointer; color: #1e293b; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.case-box summary::after { content: "▼"; font-size: 0.72rem; color: var(--muted); transition: transform .2s; }
+  details.case-box[open] summary::after { transform: rotate(180deg); }
+  .case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 10px; font-size: 0.84rem; color: #334155; }
+  .case-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .case-card strong { display: block; color: #0f172a; margin-bottom: 4px; font-size: 0.85rem; }
+  .case-card ul { margin-left: 16px; }
+  .prog-wrap { background: #e2e8f0; height: 7px; border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+  .prog-bar { height: 100%; background: var(--primary); transition: width .25s ease; }
+  .q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+  .q-step { font-size: 0.78rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; }
+  .law-badge { position: relative; display: inline-block; background: var(--ok-bg); color: var(--ok); border: 1px solid #a7f3d0; font-size: 0.75rem; font-weight: 700; padding: 2px 9px; border-radius: 999px; cursor: help; }
+  .law-badge .tip { display: none; position: absolute; right: 0; top: 125%; width: 300px; background: #0f172a; color: #f8fafc; font-weight: 400; font-size: 0.76rem; padding: 9px 11px; border-radius: 8px; z-index: 20; box-shadow: 0 6px 18px rgba(0,0,0,0.2); text-align: left; }
+  .law-badge:hover .tip { display: block; }
+  .q-title { font-size: 1rem; font-weight: 700; margin-bottom: 12px; color: #0f172a; }
+  .opts { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+  .opt { text-align: left; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 9px; background: #fff; font-size: 0.9rem; color: #1e293b; cursor: pointer; transition: all .15s; font-family: inherit; }
+  .opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+  .opt.correct { border-color: var(--ok); background: var(--ok-bg); color: #065f46; font-weight: 600; }
+  .opt.wrong { border-color: var(--err); background: var(--err-bg); color: #991b1b; }
+  .fb { display: none; border-radius: 9px; padding: 12px 14px; font-size: 0.87rem; margin-bottom: 14px; border: 1px solid var(--border); }
+  .fb.show { display: block; }
+  .fb.ok { background: var(--ok-bg); border-color: #6ee7b7; color: #064e3b; }
+  .fb.err { background: var(--err-bg); border-color: #fca5a5; color: #7f1d1d; }
+  .nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 8px; }
+  .btn { padding: 9px 16px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 600; font-size: 0.86rem; cursor: pointer; color: #1e293b; }
+  .btn.prim { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  table.dossier { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.86rem; }
+  table.dossier th, table.dossier td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  table.dossier th { background: #f1f5f9; font-weight: 700; }
+  table.dossier tr.total td { background: var(--ok-bg); font-weight: 700; color: #065f46; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h2>🎓 Abschluss-Klausurfall: Lukas Bergmann (§ 19 EStG &amp; § 2 Abs. 3 EStG)</h2>
+    <span class="score-pill" id="scorePill">Punkte: 0 / 6</span>
+  </div>
+
+  <details class="case-box" open>
+    <summary>📋 Klausursachverhalt: Lukas Bergmann (Wirtschaftsingenieur, 38 J., ledig)</summary>
+    <div class="case-grid">
+      <div class="case-card">
+        <strong>1. Dienstverhältnis &amp; Sachbezüge (§ 19, § 8 EStG)</strong>
+        <ul>
+          <li>Bruttojahresgehalt (MainTech AG): <strong>64.000 &euro;</strong></li>
+          <li>Jan&ndash;Nov: je <strong>48 &euro;</strong> Tankgutschein (zusätzlich zum Lohn)</li>
+          <li>Dezember: <strong>48 &euro;</strong> Tankgutschein + <strong>15 &euro;</strong> Kinogutschein (= 63 &euro;)</li>
+          <li>September: Betriebsausflug (alle MA, 1. Event): <strong>145 &euro;</strong></li>
+        </ul>
+      </div>
+      <div class="case-card">
+        <strong>2. Werbungskosten (§§ 9, 9a EStG)</strong>
+        <ul>
+          <li><strong>190 Arbeitstage</strong> vor Ort, einfacher Weg <strong>22 km</strong> (eigener Pkw)</li>
+          <li><strong>30 reine Homeoffice-Tage</strong> (ohne Arbeitszimmer)</li>
+          <li>Gewerkschaftsbeitrag: <strong>280 &euro;</strong> (§ 9a Satz 3 EStG)</li>
+        </ul>
+      </div>
+      <div class="case-card">
+        <strong>3. Weitere Einkünfte &amp; Verluste (§§ 21, 20 EStG)</strong>
+        <ul>
+          <li>Vermietung Wohnung I (§ 21): <strong>+4.200 &euro;</strong></li>
+          <li>Vermietung Wohnung II (§ 21): <strong>&minus;11.500 &euro;</strong></li>
+          <li>Aktienverkaufsverlust (§ 20 Abs. 2): <strong>&minus;3.400 &euro;</strong></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+
+  <div class="prog-wrap"><div class="prog-bar" id="progBar" style="width:16.6%"></div></div>
+  <div id="stageArea"></div>
+</div>
+<script>
+const steps = [
+  {
+    step: "Teilaufgabe 1 von 6 — Sachbezüge & Freigrenze",
+    law: "§ 8 Abs. 2 S. 11 & Abs. 4 EStG",
+    tip: "§ 8 Abs. 2 Satz 11 EStG: Sachbezüge bleiben außer Ansatz, wenn sie insgesamt 50 € im Kalendermonat nicht übersteigen (bei Gutscheinen nur bei Zusätzlichkeit nach § 8 Abs. 4 EStG).",
+    q: "Wie viel Euro der von Lukas Bergmann erhaltenen Tank- und Kinogutscheine (Januar bis Dezember) sind steuerpflichtiger Arbeitslohn?",
+    opts: [
+      "0,00 € (alle Gutscheine bleiben steuerfrei)",
+      "13,00 € (nur der 50 € übersteigende Betrag im Dezember: 63 € − 50 €)",
+      "63,00 € (Jan–Nov steuerfrei; im Dezember kippt die 50-€-Freigrenze, daher sind alle 63 € steuerpflichtig)",
+      "591,00 € (alle 11 × 48 € + 63 € sind voll steuerpflichtig)"
+    ],
+    correct: 2,
+    fb: "<strong>Subsumtion (§ 8 Abs. 2 S. 11 EStG):</strong> Von Januar bis November bleiben die zusätzlich gewährten 48-€-Tankgutscheine unter der 50-€-Monatsgrenze (0 €). Im Dezember beträgt die Summe aller Sachbezüge 48 € + 15 € = 63 € &gt; 50 €. Da es sich um eine <strong>Freigrenze</strong> handelt, ist der <strong>gesamte Dezemberwert von 63,00 €</strong> steuerpflichtiger Arbeitslohn. <em>Zwischenergebnis: +63,00 €.</em>"
+  },
+  {
+    step: "Teilaufgabe 2 von 6 — Betriebsveranstaltung",
+    law: "§ 19 Abs. 1 S. 1 Nr. 1a EStG",
+    tip: "§ 19 Abs. 1 Satz 1 Nr. 1a EStG: Zuwendungen bei bis zu zwei Betriebsveranstaltungen jährlich bleiben bis zu einem Freibetrag von 110 € je Veranstaltung steuerfrei, sofern die Teilnahme allen Betriebsangehörigen offensteht.",
+    q: "Wie hoch ist der steuerpflichtige Arbeitslohn aus dem Betriebsausflug im September (145 € Kosten pro Mitarbeiter) und wie hoch sind damit die gesamten Einnahmen nach § 19 EStG?",
+    opts: [
+      "35,00 € steuerpflichtig (145 € − 110 € Freibetrag) → Gesamteinnahmen § 19 = 64.098,00 €",
+      "145,00 € steuerpflichtig (Freigrenze überschritten) → Gesamteinnahmen § 19 = 64.208,00 €",
+      "0,00 € steuerpflichtig (Betriebsausflüge sind immer im eigenbetrieblichen Interesse) → Gesamteinnahmen § 19 = 64.063,00 €",
+      "85,00 € steuerpflichtig (145 € − 60 € Aufmerksamkeit) → Gesamteinnahmen § 19 = 64.148,00 €"
+    ],
+    correct: 0,
+    fb: "<strong>Subsumtion (§ 19 Abs. 1 S. 1 Nr. 1a EStG):</strong> Bei der 110-€-Grenze handelt es sich um einen echten <strong>Freibetrag</strong> (bis zu 2 Veranstaltungen/Jahr, allen offenstehend). Steuerpflichtig ist daher nur der übersteigende Betrag: 145,00 € &minus; 110,00 € = <strong>35,00 €</strong>. <em>Zwischenergebnis Gesamteinnahmen § 19 EStG: 64.000 + 63 + 35 = <strong>64.098,00 €</strong>.</em>"
+  },
+  {
+    step: "Teilaufgabe 3 von 6 — Werbungskosten & Gewerkschaftsbeitrag",
+    law: "§§ 9 Abs. 1 Nr. 4, 9 Abs. 5, 9a EStG",
+    tip: "§ 9 Abs. 1 Nr. 4 S. 2 EStG: 0,38 €/km ab dem 1. km; § 4 Abs. 5 Nr. 6c: 6 €/Homeoffice-Tag; § 9a S. 3: Gewerkschaftsbeiträge werden zusätzlich neben Pauschbeträgen berücksichtigt.",
+    q: "Wie hoch sind die insgesamt abziehbaren Werbungskosten von Lukas Bergmann bei § 19 EStG (190 Tage × 22 km, 30 Homeoffice-Tage, 280 € Gewerkschaftsbeitrag)?",
+    opts: [
+      "1.510,00 € (1.230 € Arbeitnehmer-Pauschbetrag + 280 € Gewerkschaftsbeitrag)",
+      "1.768,40 € (Entfernungspauschale 1.588,40 € + Homeoffice 180,00 €; Gewerkschaftsbeitrag nicht zusätzlich abziehbar)",
+      "2.048,40 € (Entfernungspauschale 1.588,40 € + Homeoffice 180,00 € + Gewerkschaftsbeitrag 280,00 €)",
+      "1.742,00 € (20 km à 0,30 € + 2 km à 0,38 € + Homeoffice 180 € + Gewerkschaft 280 €)"
+    ],
+    correct: 2,
+    fb: "<strong>Berechnung (§§ 9, 9a EStG):</strong> Entfernungspauschale (0,38 €/km ab 1. km): 190 &middot; 22 &middot; 0,38 € = <strong>1.588,40 €</strong>. Homeoffice-Pauschale: 30 &middot; 6,00 € = <strong>180,00 €</strong>. Übrige WK = 1.768,40 € (&gt; 1.230 € Pauschbetrag). Zuzüglich Gewerkschaftsbeitrag von <strong>280,00 €</strong> (§ 9 Abs. 1 Nr. 3 / § 9a S. 3 EStG) ergeben sich insgesamt <strong>2.048,40 €</strong>."
+  },
+  {
+    step: "Teilaufgabe 4 von 6 — Einkünfte aus § 19 EStG",
+    law: "§ 2 Abs. 2 S. 1 Nr. 2 EStG",
+    tip: "§ 2 Abs. 2 Satz 1 Nr. 2 EStG: Bei den Überschusseinkunftsarten (§§ 19–22) sind Einkünfte der Überschuss der Einnahmen (§ 8) über die Werbungskosten (§§ 9, 9a).",
+    q: "Wie hoch sind Lukas Bergmanns steuerpflichtige Einkünfte aus nichtselbständiger Arbeit (§ 19 EStG)?",
+    opts: [
+      "61.951,60 €",
+      "62.049,60 €",
+      "62.588,00 €",
+      "62.329,60 €"
+    ],
+    correct: 1,
+    fb: "<strong>Überschussermittlung (§ 2 Abs. 2 S. 1 Nr. 2 EStG):</strong> Einnahmen (§ 19 EStG) 64.098,00 € &minus; abziehbare Werbungskosten 2.048,40 € = <strong>62.049,60 €</strong>. <em>Dieses Ergebnis geht nun in die Summe der Einkünfte nach § 2 Abs. 3 EStG ein.</em>"
+  },
+  {
+    step: "Teilaufgabe 5 von 6 — Verlustausgleich & Verlustsperre",
+    law: "§ 2 Abs. 2, 3 & § 20 Abs. 6 EStG",
+    tip: "§ 20 Abs. 6 EStG: Verluste aus Kapitalvermögen dürfen nicht mit Einkünften aus anderen Einkunftsarten ausgeglichen werden (Aktienverluste nur mit Aktiengewinnen).",
+    q: "Welcher Verlustbetrag darf im Wege des vertikalen Verlustausgleichs mit den positiven § 19-Einkünften (62.049,60 €) verrechnet werden?",
+    opts: [
+      "−10.700,00 € (Vermietungsverlust −7.300 € plus Aktienverlust −3.400 €)",
+      "−11.500,00 € (voller Verlust aus Wohnung II; Wohnung I bleibt separat)",
+      "−7.300,00 € (horizontaler Saldo aus § 21 EStG: +4.200 € − 11.500 €; der Aktienverlust von −3.400 € ist nach § 20 Abs. 6 EStG gesperrt)",
+      "0,00 € (Verluste aus § 21 EStG dürfen nicht mit Arbeitnehmereinkünften ausgeglichen werden)"
+    ],
+    correct: 2,
+    fb: "<strong>Subsumtion (§ 2 Abs. 2, 3 &amp; § 20 Abs. 6 EStG):</strong> Zuerst erfolgt der <strong>horizontale Verlustausgleich</strong> bei § 21 EStG: +4.200,00 € &minus; 11.500,00 € = <strong>&minus;7.300,00 €</strong>. Dieser Verlust ist vertikal voll mit § 19 EStG verrechenbar. Der Aktienverlust von &minus;3.400,00 € unterliegt dagegen der strikten <strong>Verrechnungssperre des § 20 Abs. 6 EStG</strong> und wird in den Aktienverlusttopf vorgetragen."
+  },
+  {
+    step: "Teilaufgabe 6 von 6 — Gesamtbetrag der Einkünfte",
+    law: "§ 2 Abs. 3 EStG",
+    tip: "§ 2 Abs. 3 EStG: Die Summe der Einkünfte (nach horizontalem und vertikalem Verlustausgleich), vermindert um §§ 24a, 24b und § 13 Abs. 3 EStG, ist der Gesamtbetrag der Einkünfte.",
+    q: "Wie hoch ist der Gesamtbetrag der Einkünfte (§ 2 Abs. 3 EStG) von Lukas Bergmann (38 Jahre, ledig, keine Kinder)?",
+    opts: [
+      "51.349,60 €",
+      "54.749,60 €",
+      "58.649,60 €",
+      "62.049,60 €"
+    ],
+    correct: 1,
+    fb: "<strong>Endergebnis (§ 2 Abs. 3 EStG):</strong> Einkünfte § 19 EStG (62.049,60 €) + Einkünfte § 21 EStG (&minus;7.300,00 €) = Summe der Einkünfte <strong>54.749,60 €</strong>. Da weder § 24a (erst ab 64 J.), § 24b (keine Kinder) noch § 13 Abs. 3 einschlägig sind, beträgt der <strong>Gesamtbetrag der Einkünfte exakt 54.749,60 €</strong>. Ein Verlustabzug nach § 10d EStG greift mangels negativem GdE nicht."
+  }
+];
+
+let cur = 0;
+const answers = new Array(steps.length).fill(null);
+
+function render() {
+  const area = document.getElementById('stageArea');
+  const score = answers.filter((a, i) => a === steps[i].correct).length;
+  document.getElementById('scorePill').textContent = 'Punkte: ' + score + ' / ' + steps.length;
+
+  if (cur === steps.length) {
+    document.getElementById('progBar').style.width = '100%';
+    area.innerHTML =
+      '<div style="padding:14px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:10px;margin-bottom:14px;">' +
+      '<strong style="font-size:1.05rem;color:#065f46;">🏆 Klausurfall abgeschlossen — Ergebnis: ' + score + ' von ' + steps.length + ' Punkten</strong>' +
+      '<p style="font-size:0.86rem;color:#064e3b;margin-top:4px;">Vollständige Musterlösung für Lukas Bergmann (§ 19, § 8, §§ 9/9a &amp; § 2 Abs. 3 EStG):</p></div>' +
+      '<table class="dossier"><thead><tr><th>Prüfungsschritt</th><th>Norm</th><th>Betrag</th></tr></thead><tbody>' +
+      '<tr><td>Bruttojahresgehalt (MainTech AG)</td><td>§ 19 Abs. 1 Nr. 1</td><td>64.000,00 &euro;</td></tr>' +
+      '<tr><td>Sachbezüge (Jan&ndash;Nov 0 &euro;; Dez Kippeffekt &gt; 50 &euro;)</td><td>§ 8 Abs. 2 S. 11</td><td>+63,00 &euro;</td></tr>' +
+      '<tr><td>Betriebsausflug (145 &euro; &minus; 110 &euro; Freibetrag)</td><td>§ 19 Abs. 1 Nr. 1a</td><td>+35,00 &euro;</td></tr>' +
+      '<tr><td><strong>Summe Einnahmen § 19 EStG</strong></td><td>§ 8 Abs. 1</td><td><strong>64.098,00 &euro;</strong></td></tr>' +
+      '<tr><td>Werbungskosten (1.588,40 &euro; EP + 180 &euro; HO + 280 &euro; Gew.)</td><td>§§ 9, 9a EStG</td><td>&minus;2.048,40 &euro;</td></tr>' +
+      '<tr><td><strong>Einkünfte aus nichtselbständiger Arbeit</strong></td><td>§ 19 EStG</td><td><strong>62.049,60 &euro;</strong></td></tr>' +
+      '<tr><td>Vermietung &amp; Verpachtung (+4.200 &minus; 11.500 &euro;)</td><td>§ 21, § 2 Abs. 2/3</td><td>&minus;7.300,00 &euro;</td></tr>' +
+      '<tr><td>Aktienverlust (&minus;3.400 &euro;) &rarr; gesperrt (Verlusttopf)</td><td>§ 20 Abs. 6 EStG</td><td>0,00 &euro;</td></tr>' +
+      '<tr class="total"><td>Summe / Gesamtbetrag der Einkünfte</td><td>§ 2 Abs. 3 EStG</td><td>54.749,60 &euro;</td></tr>' +
+      '</tbody></table>' +
+      '<div class="nav" style="margin-top:14px;"><button class="btn" onclick="cur=0;render();">&larr; Fragen erneut ansehen</button>' +
+      '<button class="btn prim" onclick="answers.fill(null);cur=0;render();">🔄 Neu starten</button></div>';
+    sendHeight();
+    return;
+  }
+
+  const s = steps[cur];
+  const chosen = answers[cur];
+  document.getElementById('progBar').style.width = (((cur + 1) / steps.length) * 100) + '%';
+
+  let optsHtml = s.opts.map((o, i) => {
+    let cls = 'opt';
+    if (chosen !== null) {
+      if (i === s.correct) cls += ' correct';
+      else if (i === chosen) cls += ' wrong';
+    }
+    return '<button class="' + cls + '" ' + (chosen !== null ? 'disabled' : '') + ' onclick="pick(' + i + ')">' + o + '</button>';
+  }).join('');
+
+  const fbCls = chosen === null ? 'fb' : ('fb show ' + (chosen === s.correct ? 'ok' : 'err'));
+  const fbText = chosen === null ? '' : ((chosen === s.correct ? '✅ <strong>Richtig!</strong> ' : '❌ <strong>Nicht ganz.</strong> ') + s.fb);
+
+  area.innerHTML =
+    '<div class="q-meta"><span class="q-step">' + s.step + '</span>' +
+    '<span class="law-badge">📖 ' + s.law + '<span class="tip">' + s.tip + '</span></span></div>' +
+    '<div class="q-title">' + s.q + '</div>' +
+    '<div class="opts">' + optsHtml + '</div>' +
+    '<div class="' + fbCls + '">' + fbText + '</div>' +
+    '<div class="nav"><button class="btn" ' + (cur === 0 ? 'disabled' : '') + ' onclick="cur--;render();">&larr; Zurück</button>' +
+    '<button class="btn prim" ' + (chosen === null ? 'disabled' : '') + ' onclick="cur++;render();">' +
+    (cur === steps.length - 1 ? 'Gesamtlösung anzeigen &rarr;' : 'Nächste Teilaufgabe &rarr;') + '</button></div>';
+  sendHeight();
+}
+
+function pick(idx) { answers[cur] = idx; render(); }
+render();
+
+function sendHeight() {
+  const height = document.documentElement.scrollHeight;
+  window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+if (window.ResizeObserver) { new ResizeObserver(sendHeight).observe(document.body); }
+</script>
+</body>
+</html>

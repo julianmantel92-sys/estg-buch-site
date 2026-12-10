@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interaktiver Gewerbebetrieb- und Abfärbe-Simulator (§ 15 EStG)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff6a00;
+      --primary-hover: #e05d00;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --info: #0284c7;
+      --info-bg: #f0f9ff;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .widget-container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    .widget-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: white;
+      padding: 20px 24px;
+    }
+    .widget-header h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; }
+    .widget-header p { font-size: 0.85rem; color: #94a3b8; }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: #f1f5f9;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 12px 16px;
+      background: none;
+      border: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      background: var(--card-bg);
+      border-bottom: 2px solid var(--primary);
+    }
+    .tab-content { padding: 20px 24px; display: none; }
+    .tab-content.active { display: block; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fafafa;
+      cursor: pointer;
+    }
+    .check-card input { margin-top: 3px; }
+    .check-card span.title { font-weight: 600; font-size: 0.88rem; display: block; }
+    .check-card span.desc { font-size: 0.78rem; color: var(--text-muted); display: block; }
+    .result-box {
+      margin-top: 20px;
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+      background: #f8fafc;
+    }
+    .result-box.alert-success { background: var(--success-bg); border-color: var(--success); }
+    .result-box.alert-danger { background: var(--danger-bg); border-color: var(--danger); }
+    .result-box.alert-warning { background: var(--warning-bg); border-color: var(--warning); }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .badge-success { background: #d1fae5; color: #065f46; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+    .badge-warning { background: #fef3c7; color: #92400e; }
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    .calc-row.total {
+      font-weight: 700;
+      font-size: 1.05rem;
+      border-bottom: none;
+      border-top: 2px solid var(--border);
+      padding-top: 12px;
+      margin-top: 6px;
+    }
+    .formula-tag {
+      font-family: monospace;
+      font-size: 0.78rem;
+      background: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="widget-container">
+  <div class="widget-header">
+    <h2>Interaktiver Gewerbebetrieb-Simulator (§ 15 EStG)</h2>
+    <p>Tatbestandsprüfung (§ 15 Abs. 2), Abfärbe-Rechner (§ 15 Abs. 3 Nr. 1) & zweistufige Mitunternehmer-Gewinnermittlung</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('tab-tatbestand')">1. Tatbestands-Check (§ 15 Abs. 2)</button>
+    <button class="tab-btn" onclick="switchTab('tab-abfaerbung')">2. Abfärbe-Rechner (§ 15 Abs. 3 Nr. 1)</button>
+    <button class="tab-btn" onclick="switchTab('tab-mitunternehmer')">3. Mitunternehmer (§ 15 Abs. 1 Nr. 2)</button>
+  </div>
+
+  <!-- TAB 1: Tatbestandsprüfung -->
+  <div id="tab-tatbestand" class="tab-content active">
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+      Wählen Sie die zutreffenden Kriterien aus, um zu prüfen, ob ein originärer Gewerbebetrieb vorliegt:
+    </p>
+    <label style="font-weight:700; font-size:0.85rem; display:block; margin-bottom:8px;">Vier kumulative Positivmerkmale:</label>
+    <div class="checkbox-grid">
+      <label class="check-card">
+        <input type="checkbox" id="check-selbst" checked onchange="evalTatbestand()">
+        <div>
+          <span class="title">Selbständigkeit</span>
+          <span class="desc">Unternehmerrisiko &amp; Unternehmerinitiative</span>
+        </div>
+      </label>
+      <label class="check-card">
+        <input type="checkbox" id="check-nachhaltig" checked onchange="evalTatbestand()">
+        <div>
+          <span class="title">Nachhaltigkeit</span>
+          <span class="desc">Wiederholungsabsicht</span>
+        </div>
+      </label>
+      <label class="check-card">
+        <input type="checkbox" id="check-gewinn" checked onchange="evalTatbestand()">
+        <div>
+          <span class="title">Gewinnerzielungsabsicht</span>
+          <span class="desc">Streben nach Totalgewinn</span>
+        </div>
+      </label>
+      <label class="check-card">
+        <input type="checkbox" id="check-markt" checked onchange="evalTatbestand()">
+        <div>
+          <span class="title">Beteiligung am Markt</span>
+          <span class="desc">Auftreten für Dritte am Markt</span>
+        </div>
+      </label>
+    </div>
+
+    <label style="font-weight:700; font-size:0.85rem; display:block; margin-bottom:8px; margin-top:14px;">Drei gesetzliche Negativmerkmale (Ausschlussgründe):</label>
+    <div class="checkbox-grid">
+      <label class="check-card">
+        <input type="checkbox" id="check-luf" onchange="evalTatbestand()">
+        <div>
+          <span class="title">Land- und Forstwirtschaft (§ 13)</span>
+          <span class="desc">Urproduktion durch Naturkräfte</span>
+        </div>
+      </label>
+      <label class="check-card">
+        <input type="checkbox" id="check-freiberuf" onchange="evalTatbestand()">
+        <div>
+          <span class="title">Freier Beruf (§ 18)</span>
+          <span class="desc">Katalogberufe / selbständige Arbeit</span>
+        </div>
+      </label>
+      <label class="check-card">
+        <input type="checkbox" id="check-vermoegen" onchange="evalTatbestand()">
+        <div>
+          <span class="title">Private Vermögensverwaltung</span>
+          <span class="desc">Reine Fruchtziehung (§ 14 Satz 3 AO)</span>
+        </div>
+      </label>
+    </div>
+
+    <div id="tatbestand-result" class="result-box alert-success"></div>
+  </div>
+
+  <!-- TAB 2: Abfärbe-Rechner -->
+  <div id="tab-abfaerbung" class="tab-content">
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+      Prüft die BFH-Bagatellgrenzen der Abfärbetheorie (relativ: max. 3,0 % des Nettoumsatzes; absolut: max. 24.500 € im VZ).
+    </p>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px;">
+      <div class="form-group">
+        <label for="freiberuf-umsatz">Freiberuflicher Nettoumsatz (€):</label>
+        <input type="number" id="freiberuf-umsatz" class="form-control" value="600000" step="5000" oninput="calcAbfaerbung()">
+      </div>
+      <div class="form-group">
+        <label for="gewerbe-umsatz">Gewerblicher Nettoumsatz (€):</label>
+        <input type="number" id="gewerbe-umsatz" class="form-control" value="15000" step="1000" oninput="calcAbfaerbung()">
+      </div>
+    </div>
+    <div id="abfaerbung-result" class="result-box alert-success"></div>
+  </div>
+
+  <!-- TAB 3: Zweistufige Mitunternehmer-Gewinnermittlung -->
+  <div id="tab-mitunternehmer" class="tab-content">
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+      Additive Ermittlung des steuerlichen Mitunternehmeranteils (§ 15 Abs. 1 Satz 1 Nr. 2 EStG).
+    </p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px;">
+      <div class="form-group">
+        <label>Gesamthandsanteil (€):</label>
+        <input type="number" id="mu-gesamthand" class="form-control" value="120000" step="5000" oninput="calcMitunternehmer()">
+      </div>
+      <div class="form-group">
+        <label>Geschäftsführergehalt (€):</label>
+        <input type="number" id="mu-gehalt" class="form-control" value="60000" step="5000" oninput="calcMitunternehmer()">
+      </div>
+      <div class="form-group">
+        <label>Miete / Pacht (Sonder-BV I) (€):</label>
+        <input type="number" id="mu-miete" class="form-control" value="24000" step="1000" oninput="calcMitunternehmer()">
+      </div>
+      <div class="form-group">
+        <label>Darlehenszinsen (€):</label>
+        <input type="number" id="mu-zinsen" class="form-control" value="6000" step="500" oninput="calcMitunternehmer()">
+      </div>
+      <div class="form-group">
+        <label>Sonderbetriebsausgaben (€):</label>
+        <input type="number" id="mu-sonderba" class="form-control" value="8000" step="500" oninput="calcMitunternehmer()">
+      </div>
+    </div>
+    <div id="mitunternehmer-result" class="result-box alert-success"></div>
+  </div>
+</div>
+<script>
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+    sendHeight();
+  }
+
+  function evalTatbestand() {
+    const selbst = document.getElementById('check-selbst').checked;
+    const nachh = document.getElementById('check-nachhaltig').checked;
+    const gewinn = document.getElementById('check-gewinn').checked;
+    const markt = document.getElementById('check-markt').checked;
+    const luf = document.getElementById('check-luf').checked;
+    const freiberuf = document.getElementById('check-freiberuf').checked;
+    const vermoegen = document.getElementById('check-vermoegen').checked;
+
+    const res = document.getElementById('tatbestand-result');
+
+    if (!selbst || !nachh || !gewinn || !markt) {
+      res.className = 'result-box alert-danger';
+      let missing = [];
+      if (!selbst) missing.push('Selbständigkeit (Abgrenzung § 19 EStG)');
+      if (!nachh) missing.push('Nachhaltigkeit');
+      if (!gewinn) missing.push('Gewinnerzielungsabsicht (Liebhaberei)');
+      if (!markt) missing.push('Beteiligung am wirtschaftlichen Verkehr');
+      res.innerHTML = `
+        <span class="badge badge-danger">Kein Gewerbebetrieb</span>
+        <h4 style="color:#991b1b; margin-bottom:4px;">Positivmerkmale nicht kumulativ erfüllt</h4>
+        <p style="font-size:0.88rem; color:#7f1d1d;">Es fehlt an: <strong>${missing.join(', ')}</strong>. Steuerfolge: Nicht steuerbar, Liebhaberei oder Einkünfte aus nichtselbständiger Arbeit (§ 19 EStG).</p>
+      `;
+    } else if (freiberuf) {
+      res.className = 'result-box alert-warning';
+      res.innerHTML = `
+        <span class="badge badge-warning">Freier Beruf (§ 18 EStG)</span>
+        <h4 style="color:#92400e; margin-bottom:4px;">Vorrang der freiberuflichen Tätigkeit</h4>
+        <p style="font-size:0.88rem; color:#78350f;">Die Betätigung ist als Freier Beruf (Katalogberuf gem. § 18 EStG) zu qualifizieren. Steuerfolge: Gewinneinkünfte nach § 18 EStG, <strong>keine Gewerbesteuerpflicht</strong> und dauerhaftes Recht zur EÜR nach § 4 Abs. 3 EStG!</p>
+      `;
+    } else if (luf) {
+      res.className = 'result-box alert-warning';
+      res.innerHTML = `
+        <span class="badge badge-warning">Land- und Forstwirtschaft (§ 13 EStG)</span>
+        <h4 style="color:#92400e; margin-bottom:4px;">Vorrang der Urproduktion</h4>
+        <p style="font-size:0.88rem; color:#78350f;">Die Betätigung nutzt Naturkräfte zur Gewinnung pflanzlicher oder tierischer Erzeugnisse (§ 13 EStG). Keine Gewerbesteuerpflicht.</p>
+      `;
+    } else if (vermoegen) {
+      res.className = 'result-box alert-warning';
+      res.innerHTML = `
+        <span class="badge badge-warning">Private Vermögensverwaltung</span>
+        <h4 style="color:#92400e; margin-bottom:4px;">Reine Fruchtziehung (§ 14 Satz 3 AO)</h4>
+        <p style="font-size:0.88rem; color:#78350f;">Die Ausnutzung bestehender Substanzwerte steht im Vordergrund (z. B. Vermietung § 21 EStG, Zinsen/Dividenden § 20 EStG). Keine Gewerbesteuer.</p>
+      `;
+    } else {
+      res.className = 'result-box alert-success';
+      res.innerHTML = `
+        <span class="badge badge-success">Originärer Gewerbebetrieb (§ 15 Abs. 1 Nr. 1 i. V. m. Abs. 2 EStG)</span>
+        <h4 style="color:#065f46; margin-bottom:4px;">Alle 4 Positiv- und 0 Negativmerkmale erfüllt!</h4>
+        <p style="font-size:0.88rem; color:#047857;">Rechtsfolge: Unterliegt der Einkommensteuer und der <strong>Gewerbesteuer (§ 2 GewStG)</strong>. Prüfung der Buchführungspflicht nach §§ 140, 141 AO erforderlich. Subsidiaritätsprinzip verdrängt private Überschusseinkünfte (§§ 20, 21 EStG).</p>
+      `;
+    }
+    sendHeight();
+  }
+
+  function calcAbfaerbung() {
+    const frei = parseFloat(document.getElementById('freiberuf-umsatz').value) || 0;
+    const gew = parseFloat(document.getElementById('gewerbe-umsatz').value) || 0;
+    const gesamt = frei + gew;
+    const quote = gesamt > 0 ? (gew / gesamt) * 100 : 0;
+    const res = document.getElementById('abfaerbung-result');
+
+    const quoteExceeded = quote > 3.0;
+    const absExceeded = gew > 24500;
+    const infected = (quoteExceeded || absExceeded) && gew > 0;
+
+    let html = `
+      <div style="margin-bottom:12px;">
+        <div class="calc-row"><span>Gesamtumsatz (netto):</span><span><strong>${gesamt.toLocaleString('de-DE')} €</strong></span></div>
+        <div class="calc-row"><span>Gewerblicher Anteil:</span><span><strong>${quote.toFixed(2)} %</strong> (Grenze: max. 3,0 %)</span></div>
+        <div class="calc-row"><span>Gewerblicher Betrag:</span><span><strong>${gew.toLocaleString('de-DE')} €</strong> (Grenze: max. 24.500 €)</span></div>
+      </div>
+    `;
+
+    if (infected) {
+      res.className = 'result-box alert-danger';
+      html += `
+        <span class="badge badge-danger">Gewerbliche Infektion (§ 15 Abs. 3 Nr. 1 EStG)!</span>
+        <h4 style="color:#991b1b; margin-bottom:4px;">Abfärbung auf gesamte Gesellschaft!</h4>
+        <p style="font-size:0.88rem; color:#7f1d1d;">Die Bagatellgrenze ist überschritten (${quoteExceeded ? 'relative Quote > 3,0 %' : ''}${quoteExceeded && absExceeded ? ' und ' : ''}${absExceeded ? 'absoluter Betrag > 24.500 €' : ''}). 
+        <strong>Rechtsfolge:</strong> Sämtliche Einkünfte (volle ${gesamt.toLocaleString('de-DE')} €) färben ab und gelten als <strong>Gewerbebetrieb</strong> mit voller Gewerbesteuerpflicht!<br>
+        <strong>Gestaltungsempfehlung:</strong> Gewerbliche Tätigkeit in eine eigenständige Schwester-Personengesellschaft („Zwei-Gesellschaften-Modell“) ausgliedern!</p>
+      `;
+    } else if (gew > 0) {
+      res.className = 'result-box alert-success';
+      html += `
+        <span class="badge badge-success">Bagatellgrenze eingehalten (Unschädlich)</span>
+        <h4 style="color:#065f46; margin-bottom:4px;">Keine Abfärbung nach BFH-Rechtsprechung</h4>
+        <p style="font-size:0.88rem; color:#047857;">Der gewerbliche Umsatz liegt bei maximal 3,0 % und maximal 24.500 €. Die freiberuflichen Einkünfte (${frei.toLocaleString('de-DE')} €) bleiben vor gewerblicher Infektion geschützt.</p>
+      `;
+    } else {
+      res.className = 'result-box alert-success';
+      html += `
+        <span class="badge badge-success">Reine Freiberufler-GbR</span>
+        <p style="font-size:0.88rem; color:#047857;">Keine gewerblichen Einnahmen vorhanden. Keine Abfärbegefahr.</p>
+      `;
+    }
+    res.innerHTML = html;
+    sendHeight();
+  }
+
+  function calcMitunternehmer() {
+    const gesamt = parseFloat(document.getElementById('mu-gesamthand').value) || 0;
+    const gehalt = parseFloat(document.getElementById('mu-gehalt').value) || 0;
+    const miete = parseFloat(document.getElementById('mu-miete').value) || 0;
+    const zins = parseFloat(document.getElementById('mu-zinsen').value) || 0;
+    const sonderba = parseFloat(document.getElementById('mu-sonderba').value) || 0;
+
+    const sonderverguetungen = gehalt + miete + zins;
+    const sondergewinn = sonderverguetungen - sonderba;
+    const steuergewinn = gesamt + sondergewinn;
+
+    const res = document.getElementById('mitunternehmer-result');
+    res.className = 'result-box alert-success';
+    res.innerHTML = `
+      <span class="badge badge-success">Mitunternehmergewinn (§ 15 Abs. 1 Satz 1 Nr. 2 EStG)</span>
+      <h4 style="color:#065f46; margin-bottom:8px;">Zweistufige Gewinnberechnung</h4>
+      <div class="calc-row"><span>1. Stufe: Gewinnanteil aus Gesamthandsbilanz:</span><span>+${gesamt.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row"><span>2. Stufe: Tätigkeitsvergütung (Geschäftsführer):</span><span>+${gehalt.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row"><span>2. Stufe: Nutzungsüberlassung (Miete Sonder-BV I):</span><span>+${miete.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row"><span>2. Stufe: Darlehenszinsen:</span><span>+${zins.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row"><span>2. Stufe: Sonderbetriebsausgaben (AfA/Zinsen SBV):</span><span>-${sonderba.toLocaleString('de-DE')} €</span></div>
+      <div class="calc-row total"><span>Steuerlicher Gesamtertrag des Mitunternehmers:</span><span>${steuergewinn.toLocaleString('de-DE')} €</span></div>
+      <p style="font-size:0.82rem; color:#047857; margin-top:8px;">
+        <strong>Didaktischer Kernhinweis:</strong> Das Geschäftsführergehalt (${gehalt.toLocaleString('de-DE')} €) und die Miete (${miete.toLocaleString('de-DE')} €) sind <strong>keine</strong> Einkünfte nach § 19 oder § 21 EStG, sondern werden steuerlich in originäre Einkünfte aus Gewerbebetrieb umqualifiziert!
+      </p>
+    `;
+    sendHeight();
+  }
+
+  function sendHeight() {
+    const height = document.documentElement.scrollHeight;
+    window.parent.postMessage({ iframeHeight: height, frameHeight: height }, '*');
+  }
+  window.addEventListener('load', () => {
+    evalTatbestand();
+    calcAbfaerbung();
+    calcMitunternehmer();
+  });
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+</script>
+</body>
+</html>

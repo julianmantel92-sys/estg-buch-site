@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abschluss-Klausurfall (Freifeld-Eingabe): Einkünfte aus Kapitalvermögen &amp; TEV (Dr. Hannah Lindner)</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-light: #eef2ff;
+    --primary-dark: #3730a3;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --border: #e2e8f0;
+    --surface: #f8fafc;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --green-border: #a7f3d0;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--slate-900); background: transparent; line-height: 1.55; padding: 4px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%); color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .header-title { font-size: 1.08rem; font-weight: 700; }
+  .header-sub { font-size: 0.82rem; color: #c7d2fe; margin-top: 2px; }
+  .score-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 14px; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+  .progress-wrap { height: 5px; background: #e2e8f0; width: 100%; }
+  .progress-bar { height: 100%; background: var(--primary); width: 14.3%; transition: width 0.3s ease; }
+
+  .case-box { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 22px; }
+  .case-toggle { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); user-select: none; }
+  .case-body { margin-top: 10px; font-size: 0.84rem; color: var(--slate-700); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .case-body.collapsed { display: none; }
+  .case-col { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 8px; padding: 10px 13px; }
+  .case-col h4 { font-size: 0.82rem; color: var(--slate-900); margin-bottom: 5px; }
+  .case-col ul { padding-left: 16px; }
+  .case-col li { margin-bottom: 3px; }
+
+  .main { padding: 20px 22px; }
+  .step-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .step-badge { background: var(--primary-light); color: var(--primary-dark); font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .law-badge { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 6px; cursor: pointer; }
+  .law-badge:hover { background: #d1fae5; }
+  .law-popover { display: none; background: #0f172a; color: #f8fafc; font-size: 0.8rem; padding: 10px 14px; border-radius: 8px; margin: 8px 0 12px 0; line-height: 1.45; }
+  .law-popover.open { display: block; }
+  .question-text { font-size: 0.98rem; font-weight: 600; color: var(--slate-900); margin-bottom: 14px; }
+
+  .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .input-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--slate-700); margin-bottom: 5px; }
+  .input-wrap { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 9px; background: #fff; overflow: hidden; transition: border-color 0.15s, background 0.15s; }
+  .input-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+  .input-wrap.ok { border-color: var(--green); background: var(--green-bg); }
+  .input-wrap.err { border-color: var(--red); background: var(--red-bg); }
+  .input-wrap input { flex: 1; border: none; background: transparent; padding: 10px 12px; font-size: 0.96rem; font-weight: 600; font-family: inherit; color: var(--slate-900); outline: none; }
+  .input-unit { padding: 0 12px; font-size: 0.86rem; font-weight: 700; color: var(--slate-500); background: var(--surface); border-left: 1px solid var(--border); align-self: stretch; display: flex; align-items: center; }
+  .input-hint { font-size: 0.76rem; color: var(--slate-500); margin-top: 4px; }
+  .action-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .parse-err { font-size: 0.82rem; color: var(--red); font-weight: 600; display: none; }
+  .parse-err.show { display: inline; }
+
+  .feedback { margin-top: 16px; border-radius: 10px; padding: 14px 16px; font-size: 0.87rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-bg); border: 1px solid var(--green-border); color: #064e3b; }
+  .feedback.err { background: var(--amber-bg); border: 1px solid var(--amber-border); color: #78350f; }
+  .feedback-title { font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; }
+  .formula-card { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .formula-label { font-size: 0.74rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .formula-body { font-size: 0.95rem; font-weight: 600; color: #1e293b; font-family: 'Cambria Math', 'Times New Roman', serif; }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; background: var(--surface); border-top: 1px solid var(--border); gap: 10px; }
+  .btn { border: 1px solid var(--border); background: #fff; color: var(--slate-700); padding: 8px 16px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); color: #fff; }
+  .btn-check { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-check:hover:not(:disabled) { background: #047857; color: #fff; }
+
+  .summary { display: none; padding: 20px 22px; }
+  .summary.show { display: block; }
+  .summary-banner { background: var(--primary-light); border: 1px solid #c7d2fe; border-radius: 10px; padding: 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .summary-table th, .summary-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .summary-table th { background: var(--surface); font-weight: 700; color: var(--slate-700); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div>
+      <div class="header-title">Abschluss-Klausurfall (Freifeld-Rechentrainer): Dr. Hannah Lindner (VZ 2026)</div>
+      <div class="header-sub">7 aufeinander aufbauende Prüfungsstufen &middot; Eigene Zahlenberechnung ohne Multiple-Choice</div>
+    </div>
+    <div class="score-pill" id="scorePill">Punkte: 0 / 7</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="case-box">
+    <div class="case-toggle" id="caseToggle">
+      <span>📋 Klausursachverhalt: Dr. Hannah Lindner (ledig, Bayern k = 8 %, Grenzsteuersatz 42 % + SolZ = 44,31 %)</span>
+      <span id="caseToggleIcon">▾ Ausblenden</span>
+    </div>
+    <div class="case-body" id="caseBody">
+      <div class="case-col">
+        <h4>📈 Inländisches Depot &amp; Auslandsbroker</h4>
+        <ul>
+          <li><strong>Beta-AG:</strong> 2022 Kauf 200 St. &agrave; 50 &euro; (+ 40 &euro; Order = 10.040 &euro;); 2025 Kauf 100 St. &agrave; 80 &euro; (+ 20 &euro; Order = 8.020 &euro;); Mai 2026 Verkauf <strong>250 St. &agrave; 90 &euro;</strong> (&minus; 50 &euro; Spesen)</li>
+          <li><strong>Gamma-AG (selbes Depot):</strong> Aktienveräußerungsverlust <strong>&minus;11.000 &euro;</strong>; außerdem <strong>3.200 &euro;</strong> Zinsen/Dividenden (Sparer-PB 1.000 &euro; frei)</li>
+          <li><strong>Auslandsbroker:</strong> <strong>6.000 &euro;</strong> Dividenden (kein dt. KESt-Abzug), darauf <strong>900 &euro;</strong> (15 %) anrechenbare ausl. Quellensteuer</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h4>🏢 GmbH-Beteiligungen im Privatvermögen</h4>
+        <ul>
+          <li><strong>Delta GmbH (12 % Anteil, kein berufl. Einfluss):</strong> <strong>9.000 &euro;</strong> Zinsen aus Gesellschafterdarlehen (bei GmbH abziehbare BA)</li>
+          <li><strong>Epsilon GmbH (30 % Anteil):</strong> <strong>40.000 &euro;</strong> offene Dividende; fremdfinanziert mit <strong>14.000 &euro;</strong> Schuldzinsen in 2026 (Vergleich AbgSt vs. TEV ohne KiSt: 26,375 % vs. 44,31 %)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="main" id="quizMain">
+    <div class="step-meta" id="stepMeta"></div>
+    <div class="law-popover" id="lawPopover"></div>
+    <div class="question-text" id="questionText"></div>
+    <div class="inputs-grid" id="inputsWrap"></div>
+    <div class="action-row">
+      <button type="button" class="btn btn-check" id="checkBtn">✓ Ergebnis prüfen</button>
+      <span class="parse-err" id="parseErr">Bitte geben Sie in jedes Feld eine gültige Zahl ein (z. B. 8400 oder 588,24).</span>
+    </div>
+    <div class="feedback" id="feedbackBox"></div>
+  </div>
+
+  <div class="summary" id="summaryBox">
+    <div class="summary-banner">
+      <div>
+        <div style="font-size:1.05rem; font-weight:700; color:#1e1b4b;" id="summaryHeadline">Klausurfall abgeschlossen!</div>
+        <div style="font-size:0.86rem; color:#334155;" id="summarySub"></div>
+      </div>
+      <button class="btn btn-primary" id="restartBtn">↻ Klausurfall neu starten</button>
+    </div>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th style="width:12%;">Stufe</th>
+          <th style="width:30%;">Prüfungsgegenstand</th>
+          <th style="width:24%;">Musterlösung</th>
+          <th style="width:34%;">Rechtsgrundlage</th>
+        </tr>
+      </thead>
+      <tbody id="summaryRows"></tbody>
+    </table>
+  </div>
+
+  <div class="nav" id="navBar">
+    <button class="btn" id="prevBtn">&larr; Zurück</button>
+    <span style="font-size:0.82rem; color:#64748b;" id="stepCounter">Teilaufgabe 1 von 7</span>
+    <button class="btn btn-primary" id="nextBtn">Nächste Teilaufgabe &rarr;</button>
+  </div>
+</div>
+<script>
+const QUESTIONS = [
+  {
+    stage: "Stufe 1 · Veräußerungsgewinn",
+    topic: "FiFo-Prinzip Beta-AG (§ 20 Abs. 4 EStG)",
+    laws: [
+      { label: "§ 20 Abs. 4 S. 1 EStG", text: "§ 20 Abs. 4 Satz 1 EStG: Veräußerungsgewinn = Veräußerungserlös abzüglich unmittelbarer Veräußerungskosten abzüglich Anschaffungskosten (inkl. Anschaffungsnebenkosten)." },
+      { label: "§ 20 Abs. 4 S. 7 EStG", text: "§ 20 Abs. 4 Satz 7 EStG: Bei Girosammelverwahrung gilt zwingend das FiFo-Prinzip (die zuerst angeschafften Wertpapiere gelten als zuerst veräußert)." }
+    ],
+    q: "Berechnen Sie den steuerpflichtigen Veräußerungsgewinn aus dem Verkauf von 250 Stück Beta-AG im Mai 2026 nach dem FiFo-Prinzip:",
+    fields: [
+      { label: "Veräußerungsgewinn Beta-AG", unit: "€", placeholder: "Betrag in €", expected: 8400, tol: 0.05, display: "8.400,00 €" }
+    ],
+    formulaTitle: "Veräußerungsgewinn nach FiFo (§ 20 Abs. 4 S. 1 & 7 EStG)",
+    formula: "AK = 10.040 &euro; (200 St.) + 50 &middot; 80,20 &euro; (4.010 &euro;) = 14.050 &euro; &nbsp;&rarr;&nbsp; 22.500 &minus; 50 &minus; 14.050 = 8.400,00 &euro;",
+    feedback: "Nach <strong>§ 20 Abs. 4 Satz 7 EStG</strong> gilt zwingend FiFo: Zuerst werden alle 200 Stück aus 2022 (AK inkl. Order = 10.040 &euro;) und sodann 50 Stück aus 2025 (50 &middot; 80,20 &euro; = 4.010 &euro;) verbraucht &rarr; AK = 14.050 &euro;. Unmittelbare Veräußerungskosten (50 &euro;) sind trotz § 20 Abs. 9 über § 20 Abs. 4 S. 1 EStG abziehbar: 22.500 &minus; 50 &minus; 14.050 = <strong>8.400,00 &euro;</strong>.",
+    summaryResult: "8.400,00 &euro;",
+    summaryLaw: "§ 20 Abs. 2 S. 1 Nr. 1, Abs. 4 S. 1 &amp; 7 EStG"
+  },
+  {
+    stage: "Stufe 2 · Verlusttöpfe",
+    topic: "Aktienverlusttopf & Sparer-Pauschbetrag (§ 20 Abs. 6 & 9)",
+    laws: [
+      { label: "§ 20 Abs. 6 S. 4 EStG", text: "§ 20 Abs. 6 Satz 4 EStG: Verluste aus der Veräußerung von Aktien dürfen nur mit Gewinnen aus der Veräußerung von Aktien verrechnet werden." },
+      { label: "§ 20 Abs. 9 EStG", text: "§ 20 Abs. 9 EStG: Sparer-Pauschbetrag von 1.000 € (Einzelveranlagung) greift nach Verlustverrechnung und darf keinen Verlust erzeugen." }
+    ],
+    q: "Im selben Depot stehen dem Aktiengewinn (8.400 €) ein Aktienverlust (Gamma-AG: −11.000 €) sowie 3.200 € Zinsen/Dividenden gegenüber (Sparer-PB 1.000 € frei). Ermitteln Sie beide Beträge:",
+    fields: [
+      { label: "Steuerpfl. Einkünfte (inländisches Depot)", unit: "€", placeholder: "Betrag in €", expected: 2200, tol: 0.05, display: "2.200,00 €" },
+      { label: "Aktien-Verlustvortrag (positiver Betrag)", unit: "€", placeholder: "Betrag in €", expected: 2600, tol: 0.05, allowAbs: true, display: "2.600,00 €" }
+    ],
+    formulaTitle: "Aktienverlusttopf (§ 20 Abs. 6 S. 4) &amp; Sparer-Pauschbetrag (§ 20 Abs. 9)",
+    formula: "Aktien: 8.400 &minus; 11.000 = &minus;2.600 &euro; (Vortrag!) &nbsp;|&nbsp; Zinsen/Div.: 3.200 &minus; 1.000 PB = 2.200,00 &euro;",
+    feedback: "Der Aktienverlust von &minus;11.000 &euro; gleicht den Aktiengewinn von 8.400 &euro; aus; der verbleibende Aktienverlust von <strong>2.600,00 &euro;</strong> darf wegen § 20 Abs. 6 S. 4 EStG <strong>nicht</strong> mit den 3.200 &euro; Zinsen/Dividenden verrechnet werden und geht in den Aktien-Verlustvortrag. Die 3.200 &euro; werden um den vollen Sparer-Pauschbetrag (1.000 &euro;) auf <strong>2.200,00 &euro;</strong> gemindert.",
+    summaryResult: "2.200,00 &euro; stpfl. | 2.600,00 &euro; Vortrag",
+    summaryLaw: "§ 20 Abs. 6 S. 4, Abs. 9 EStG"
+  },
+  {
+    stage: "Stufe 3 · Auslandsbroker",
+    topic: "Pflichtveranlagung & Kirchensteuerformel (§ 32d Abs. 1, 3, 5)",
+    laws: [
+      { label: "§ 32d Abs. 3 EStG", text: "§ 32d Abs. 3 EStG: Steuerpflichtige Kapitalerträge ohne inländischen KESt-Abzug müssen zwingend in der ESt-Erklärung angegeben werden." },
+      { label: "§ 32d Abs. 1 S. 4 EStG", text: "§ 32d Abs. 1 Satz 4 EStG: Bei Kirchensteuerpflicht beträgt die Einkommensteuer (e − 4q) / (4 + k)." }
+    ],
+    q: "Die 6.000 € Auslandsdividenden (ohne dt. KESt-Abzug, mit q = 900 € anrechenbarer ausl. Quellensteuer; Sparer-PB bereits verbraucht; Bayern k = 0,08) unterliegen der Pflichtveranlagung. Berechnen Sie die ermäßigte deutsche Einkommensteuer (ohne SolZ/KiSt, auf Cent gerundet):",
+    fields: [
+      { label: "Ermäßigte deutsche ESt nach § 32d Abs. 1 S. 4", unit: "€", placeholder: "Betrag in €", expected: 588.24, tol: 0.05, display: "588,24 €" }
+    ],
+    formulaTitle: "Kirchensteuerformel mit ausländischer Quellensteuer (§ 32d Abs. 1 S. 4, Abs. 5)",
+    formula: "ESt = (6.000 &minus; 4 &middot; 900) / (4 + 0,08) = 2.400 / 4,08 = 588,24 &euro; &nbsp;(zzgl. 32,35 &euro; SolZ + 47,06 &euro; KiSt = 667,65 &euro;)",
+    feedback: "Wegen fehlendem deutschen KESt-Abzug greift die <strong>Pflichtveranlagung (§ 32d Abs. 3 EStG)</strong>. Mit k = 0,08 (Bayern) und q = 900 &euro; (unter dem 25-%-Deckel von 1.500 &euro;) ergibt die Formel des § 32d Abs. 1 S. 4: (6.000 &minus; 3.600) / 4,08 = <strong>588,24 &euro;</strong>.",
+    summaryResult: "588,24 &euro; ESt (667,65 &euro; ges.)",
+    summaryLaw: "§ 32d Abs. 1 S. 4, Abs. 3, Abs. 5 EStG"
+  },
+  {
+    stage: "Stufe 4 · Gesellschafterdarlehen",
+    topic: "Delta GmbH (12 % Anteil): Zwingender Regeltarif (§ 32d Abs. 2 Nr. 1b)",
+    laws: [
+      { label: "§ 32d Abs. 2 Nr. 1b EStG", text: "§ 32d Abs. 2 Nr. 1 Satz 1 lit. b EStG: Der 25-%-Tarif gilt nicht für Zinsen einer Kapitalgesellschaft an einen zu mindestens 10 % beteiligten Anteilseigner, soweit die Aufwendungen bei der GmbH abziehbar sind." }
+    ],
+    q: "Dr. Lindner hält 12 % an der Delta GmbH im PV und erhält 9.000 € Zinsen aus einem Gesellschafterdarlehen (bei der GmbH abziehbare BA). Wie viel Euro dieser Zinsen unterliegen zwingend dem regulären progressiven Einkommensteuertarif (§ 32a EStG)?",
+    fields: [
+      { label: "Tarifpflichtige Darlehenszinsen (§ 32a EStG)", unit: "€", placeholder: "Betrag in €", expected: 9000, tol: 0.05, display: "9.000,00 €" }
+    ],
+    formulaTitle: "Ausnahme vom Abgeltungstarif (§ 32d Abs. 2 Nr. 1 Satz 1 lit. b EStG)",
+    formula: "Beteiligung 12 % &ge; 10 % &nbsp;&rarr;&nbsp; 9.000,00 &euro; zu 100 % tarifpflichtig (§ 32a EStG), kein § 20 Abs. 6 / Abs. 9",
+    feedback: "Für <strong>Darlehenszinsen</strong> einer Kapitalgesellschaft gilt bereits ab <strong>mindestens 10 % Beteiligung</strong> zwingend der reguläre progressive Tarif (<strong>§ 32d Abs. 2 Nr. 1 lit. b EStG</strong>). Die <strong>9.000,00 &euro;</strong> sind zu 100 % tarifpflichtig (kein 25-%-Tarif, kein TEV, kein Sparer-Pauschbetrag).",
+    summaryResult: "9.000,00 &euro; (100 % Regeltarif)",
+    summaryLaw: "§ 32d Abs. 2 Nr. 1 S. 1 lit. b EStG"
+  },
+  {
+    stage: "Stufe 5 · TEV-Option Bindung",
+    topic: "Epsilon GmbH (30 % Anteil): Bindungsdauer (§ 32d Abs. 2 Nr. 3 S. 4)",
+    laws: [
+      { label: "§ 32d Abs. 2 Nr. 3 S. 4 EStG", text: "§ 32d Abs. 2 Nr. 3 Satz 4 EStG: Der Antrag gilt erstmals für den VZ der Antragstellung und ohne Widerruf auch für die folgenden vier Veranlagungszeiträume (insgesamt 5 Jahre)." }
+    ],
+    q: "Für die 30-%-Beteiligung an der Epsilon GmbH (lit. a: ≥ 25 % erfüllt) stellt Dr. Lindner mit der Steuererklärung 2026 den Antrag auf das Teileinkünfteverfahren. Für wie viele Veranlagungszeiträume insgesamt gilt der Antrag (Erstjahr + Folgejahre), solange er nicht widerrufen wird?",
+    fields: [
+      { label: "Gesamtgeltungsdauer des TEV-Antrags", unit: "Jahre", placeholder: "Anzahl Jahre", expected: 5, tol: 0.001, display: "5 Jahre" }
+    ],
+    formulaTitle: "Geltungsdauer &amp; Widerrufssperre (§ 32d Abs. 2 Nr. 3 S. 4–6 EStG)",
+    formula: "Antragsjahr (1) + folgende 4 VZ (4) = 5 Veranlagungszeiträume &nbsp;|&nbsp; Nach Widerruf kein Neuantrag!",
+    feedback: "Nach <strong>§ 32d Abs. 2 Nr. 3 Satz 4 EStG</strong> gilt der Antrag für das Jahr der erstmaligen Antragstellung sowie für die <strong>folgenden vier Veranlagungszeiträume</strong> — insgesamt also <strong>5 Jahre</strong> (sofern kein Widerruf erfolgt; nach einem Widerruf ist ein erneuter Antrag für dieselbe Beteiligung dauerhaft ausgeschlossen).",
+    summaryResult: "5 Jahre (Erstjahr + 4 Folgejahre)",
+    summaryLaw: "§ 32d Abs. 2 Nr. 3 S. 4–6 EStG"
+  },
+  {
+    stage: "Stufe 6 · TEV-Berechnung",
+    topic: "Epsilon GmbH: TEV-Einkünfte & Steuerersparnis (ohne KiSt)",
+    laws: [
+      { label: "§ 3 Nr. 40 & § 3c Abs. 2 EStG", text: "§ 3 Nr. 40 EStG: 40 % der Dividende steuerfrei (60 % steuerpflichtig). § 3c Abs. 2 EStG: 60 % der tatsächlichen Finanzierungszinsen abziehbar." }
+    ],
+    q: "Berechnen Sie für die Epsilon GmbH (40.000 € Dividende, 14.000 € Schuldzinsen; Sparer-PB verbraucht; Vergleich ohne KiSt: AbgSt 26,375 % vs. TEV 44,31 %) die steuerpflichtigen TEV-Einkünfte sowie die exakte Steuerersparnis gegenüber der Abgeltungsteuer:",
+    fields: [
+      { label: "Steuerpflichtige Einkünfte im TEV", unit: "€", placeholder: "Betrag in €", expected: 15600, tol: 0.05, display: "15.600,00 €" },
+      { label: "Steuerersparnis TEV vs. AbgSt", unit: "€", placeholder: "Betrag in €", expected: 3637.64, tol: 0.1, display: "3.637,64 €" }
+    ],
+    formulaTitle: "Steuervergleich Epsilon GmbH (ohne KiSt, Sparer-PB = 0 &euro;)",
+    formula: "AbgSt: 40.000 &middot; 26,375 % = 10.550,00 &euro; &nbsp;vs.&nbsp; TEV: 60 % &middot; (40.000 &minus; 14.000) = 15.600 &euro; &middot; 44,31 % = 6.912,36 &euro; &nbsp;&rarr;&nbsp; Vorteil: 3.637,64 &euro;",
+    feedback: "Im Abgeltungsteuerregime verpuffen die 14.000 &euro; Schuldzinsen wegen § 20 Abs. 9 EStG (Steuer = 10.550,00 &euro;). Mit der TEV-Option sind 60 % der Dividende (24.000 &euro;) steuerpflichtig und 60 % der Zinsen (8.400 &euro;) abziehbar &rarr; <strong>15.600,00 &euro;</strong> &middot; 44,31 % = <strong>6.912,36 &euro;</strong>. Liquiditätsvorteil: <strong>3.637,64 &euro;</strong>!",
+    summaryResult: "15.600,00 &euro; | 3.637,64 &euro; Ersparnis",
+    summaryLaw: "§ 32d Abs. 2 Nr. 3, § 3 Nr. 40, § 3c Abs. 2 EStG"
+  },
+  {
+    stage: "Stufe 7 · Günstigerprüfung",
+    topic: "Werbungskostenabzug bei Günstigerprüfung (§ 32d Abs. 6)",
+    laws: [
+      { label: "§ 32d Abs. 6 EStG", text: "§ 32d Abs. 6 EStG: Einheitliche Einbeziehung sämtlicher Kapitalerträge in die tarifliche ESt — das Werbungskostenabzugsverbot (§ 20 Abs. 9) und § 20 Abs. 6 bleiben unverändert bestehen (BFH VIII R 13/13)." }
+    ],
+    q: "Angenommen, Dr. Lindner hätte einen niedrigen Grenzsteuersatz von 18 % und würde statt der TEV-Option lediglich die Günstigerprüfung nach § 32d Abs. 6 EStG beantragen. Wie viel Euro der 14.000 € Schuldzinsen dürfte sie dann als tatsächliche Werbungskosten abziehen?",
+    fields: [
+      { label: "Abziehbare tatsächliche Schuldzinsen in § 32d Abs. 6", unit: "€", placeholder: "Betrag in €", expected: 0, tol: 0.01, display: "0,00 €" }
+    ],
+    formulaTitle: "Systemunterschied: § 32d Abs. 6 vs. § 32d Abs. 2 Nr. 3 EStG",
+    formula: "Günstigerprüfung (§ 32d VI): § 20 Abs. 9 bleibt bestehen &rarr; 0,00 &euro; tats. WK! &nbsp;|&nbsp; Nur TEV-Option öffnet WK-Abzug!",
+    feedback: "Klassische Examensfalle! Selbst bei erfolgreicher Günstigerprüfung nach <strong>§ 32d Abs. 6 EStG</strong> bleibt das Werbungskostenabzugsverbot des <strong>§ 20 Abs. 9 EStG</strong> ausdrücklich bestehen (<strong>BFH vom 28.01.2015, VIII R 13/13</strong>). Tatsächliche Schuldzinsen sind daher mit genau <strong>0,00 &euro;</strong> abziehbar — sie lassen sich im Privatvermögen nur über die TEV-Option (§ 32d Abs. 2 Nr. 3) steuerlich nutzen!",
+    summaryResult: "0,00 &euro; (BFH VIII R 13/13)",
+    summaryLaw: "§ 32d Abs. 6 i. V. m. § 20 Abs. 9 EStG"
+  }
+];
+
+function parseGermanNumber(raw) {
+  let s = String(raw || "").trim().replace(/€|EUR|Jahre|Jahr/gi, "").replace(/\s+/g, "");
+  if (!s) return NaN;
+  // Support both German (1.234,56 / 588,24) and dot-decimal (588.24)
+  if (s.includes(",") && s.includes(".")) {
+    s = s.replace(/\./g, "").replace(",", ".");
+  } else if (s.includes(",")) {
+    s = s.replace(",", ".");
+  } else if (/^\d{1,3}(\.\d{3})+$/.test(s)) {
+    s = s.replace(/\./g, "");
+  }
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+let current = 0;
+const state = QUESTIONS.map(q => ({ checked: false, passed: false, values: q.fields.map(() => ""), fieldOk: q.fields.map(() => false) }));
+
+const scorePill = document.getElementById("scorePill");
+const progressBar = document.getElementById("progressBar");
+const stepMeta = document.getElementById("stepMeta");
+const lawPopover = document.getElementById("lawPopover");
+const questionText = document.getElementById("questionText");
+const inputsWrap = document.getElementById("inputsWrap");
+const checkBtn = document.getElementById("checkBtn");
+const parseErr = document.getElementById("parseErr");
+const feedbackBox = document.getElementById("feedbackBox");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const stepCounter = document.getElementById("stepCounter");
+const quizMain = document.getElementById("quizMain");
+const summaryBox = document.getElementById("summaryBox");
+const navBar = document.getElementById("navBar");
+
+document.getElementById("caseToggle").addEventListener("click", () => {
+  const body = document.getElementById("caseBody");
+  const icon = document.getElementById("caseToggleIcon");
+  body.classList.toggle("collapsed");
+  icon.textContent = body.classList.contains("collapsed") ? "▸ Einblenden" : "▾ Ausblenden";
+  sendHeight();
+});
+
+function getScore() { return state.reduce((acc, s) => acc + (s.passed ? 1 : 0), 0); }
+
+function checkCurrent() {
+  const item = QUESTIONS[current];
+  const st = state[current];
+  const inputs = Array.from(inputsWrap.querySelectorAll("input"));
+  const parsed = inputs.map(inp => parseGermanNumber(inp.value));
+
+  if (parsed.some(v => Number.isNaN(v))) {
+    parseErr.classList.add("show");
+    sendHeight();
+    return;
+  }
+  parseErr.classList.remove("show");
+  st.values = inputs.map(inp => inp.value);
+  st.fieldOk = item.fields.map((f, idx) => {
+    const val = f.allowAbs ? Math.abs(parsed[idx]) : parsed[idx];
+    return Math.abs(val - f.expected) <= f.tol;
+  });
+  st.checked = true;
+  st.passed = st.fieldOk.every(Boolean);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  quizMain.style.display = "block";
+  navBar.style.display = "flex";
+  summaryBox.classList.remove("show");
+
+  const item = QUESTIONS[current];
+  const st = state[current];
+  scorePill.textContent = "Punkte: " + getScore() + " / " + QUESTIONS.length;
+  progressBar.style.width = (((current + 1) / QUESTIONS.length) * 100).toFixed(1) + "%";
+  stepCounter.textContent = "Teilaufgabe " + (current + 1) + " von " + QUESTIONS.length;
+
+  lawPopover.classList.remove("open");
+  lawPopover.innerHTML = "";
+  parseErr.classList.remove("show");
+
+  stepMeta.innerHTML = '<span class="step-badge">' + item.stage + '</span>' +
+    item.laws.map((l, idx) => '<button type="button" class="law-badge" data-idx="' + idx + '">' + l.label + '</button>').join("");
+
+  stepMeta.querySelectorAll(".law-badge").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const law = item.laws[Number(btn.dataset.idx)];
+      if (lawPopover.classList.contains("open") && lawPopover.dataset.active === btn.dataset.idx) {
+        lawPopover.classList.remove("open");
+      } else {
+        lawPopover.innerHTML = "<strong>" + law.label + ":</strong> " + law.text;
+        lawPopover.dataset.active = btn.dataset.idx;
+        lawPopover.classList.add("open");
+      }
+      sendHeight();
+    });
+  });
+
+  questionText.textContent = (current + 1) + ". " + item.q;
+
+  inputsWrap.innerHTML = item.fields.map((f, idx) => {
+    let wrapCls = "input-wrap";
+    if (st.checked) wrapCls += st.fieldOk[idx] ? " ok" : " err";
+    const hint = st.checked
+      ? (st.fieldOk[idx] ? "✓ Korrekt (" + f.display + ")" : "✗ Erwartet: " + f.display)
+      : "Komma oder Punkt zulässig (z. B. " + f.placeholder.replace("z. B. ", "") + ")";
+    return '<div class="input-group">' +
+      '<label for="fld_' + idx + '">' + f.label + '</label>' +
+      '<div class="' + wrapCls + '">' +
+        '<input type="text" inputmode="decimal" id="fld_' + idx + '" placeholder="' + f.placeholder + '" value="' + st.values[idx].replace(/"/g, "&quot;") + '"' + (st.checked ? " disabled" : "") + ' />' +
+        '<span class="input-unit">' + f.unit + '</span>' +
+      '</div>' +
+      '<div class="input-hint">' + hint + '</div>' +
+    '</div>';
+  }).join("");
+
+  inputsWrap.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("keydown", e => { if (e.key === "Enter" && !st.checked) checkCurrent(); });
+  });
+
+  checkBtn.disabled = st.checked;
+  checkBtn.style.display = st.checked ? "none" : "inline-block";
+
+  if (st.checked) {
+    feedbackBox.className = "feedback show " + (st.passed ? "ok" : "err");
+    feedbackBox.innerHTML =
+      '<div class="feedback-title">' + (st.passed ? "✓ Exakt berechnet!" : "✗ Abweichung — Musterlösung:") + '</div>' +
+      '<div class="formula-card"><div class="formula-label">' + item.formulaTitle + '</div><div class="formula-body">' + item.formula + '</div></div>' +
+      '<div>' + item.feedback + '</div>';
+  } else {
+    feedbackBox.className = "feedback";
+    feedbackBox.innerHTML = "";
+  }
+
+  prevBtn.disabled = current === 0;
+  nextBtn.textContent = current === QUESTIONS.length - 1 ? "Gutachten-Übersicht anzeigen →" : "Nächste Teilaufgabe →";
+  sendHeight();
+}
+
+function renderSummary() {
+  quizMain.style.display = "none";
+  navBar.style.display = "none";
+  summaryBox.classList.add("show");
+  const sc = getScore();
+  scorePill.textContent = "Punkte: " + sc + " / " + QUESTIONS.length;
+  progressBar.style.width = "100%";
+
+  document.getElementById("summaryHeadline").textContent = "Gesamtergebnis: " + sc + " von " + QUESTIONS.length + " Punkten";
+  document.getElementById("summarySub").textContent =
+    sc === QUESTIONS.length ? "Hervorragend! Alle 7 Rechenstufen ohne Multiple-Choice fehlerfrei berechnet."
+    : sc >= 5 ? "Starke Rechenleistung! Prüfen Sie unten die markierten Details zu Verlusttöpfen und Ausnahmen."
+    : "Wiederholen Sie insbesondere die Kirchensteuerformel, die 10-%-Grenze (§ 32d II Nr. 1b) und das TEV.";
+
+  document.getElementById("summaryRows").innerHTML = QUESTIONS.map((item, i) => {
+    const ok = state[i].passed;
+    return '<tr><td><strong>Stufe ' + (i + 1) + '</strong> ' + (ok ? '<span style="color:#059669;">✓</span>' : '<span style="color:#dc2626;">✗</span>') + '</td>' +
+      '<td>' + item.topic + '</td><td><strong>' + item.summaryResult + '</strong></td><td>' + item.summaryLaw + '</td></tr>';
+  }).join("");
+  sendHeight();
+}
+
+checkBtn.addEventListener("click", checkCurrent);
+prevBtn.addEventListener("click", () => { if (current > 0) { current--; renderQuestion(); } });
+nextBtn.addEventListener("click", () => {
+  if (current < QUESTIONS.length - 1) { current++; renderQuestion(); }
+  else { renderSummary(); }
+});
+document.getElementById("restartBtn").addEventListener("click", () => {
+  state.forEach((s, i) => { s.checked = false; s.passed = false; s.values = QUESTIONS[i].fields.map(() => ""); s.fieldOk = QUESTIONS[i].fields.map(() => false); });
+  current = 0;
+  renderQuestion();
+});
+
+function sendHeight() {
+  const height = document.documentElement.scrollHeight;
+  window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+renderQuestion();
+</script>
+</body>
+</html>

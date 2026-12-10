@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.38">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Dienstwagenregelung – Einkommensteuerrecht (EStG)</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./06_Einkünfte_aus_Kapitalvermögen.html" rel="next">
+<link href="./05_02_lohnsteuerabzug_elstam.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0a0bae3333c019e7294b8a0c69903e74.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="site_libs/quarto-contrib/quarto-project/moodle/drag.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05__nicht_selbständige_Arbeit.html">Nichtselbständige Arbeit &amp; Lohnsteuer</a></li><li class="breadcrumb-item"><a href="./05_03_dienstwagenregelung.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dienstwagenregelung</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Einkommensteuerrecht (EStG)</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Suchen"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Einkommensteuerrecht — Themenübersicht</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Grundlagen der Einkommensteuer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01_steuerpflicht.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Die persönliche Steuerpflicht und das System der Einkommensermittlung</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Gewerbebetrieb &amp; Gewinnermittlung</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02_gewerbebetrieb_veraeusserung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Einkünfte aus Gewerbebetrieb, Veräußerungstatbestände und Teileinkünfteverfahren</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03_gewinnermittlung_buchfuehrung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Steuerliche Gewinnermittlung, Buchführungspflicht und Betriebsausgabenabzug</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Selbständige Arbeit &amp; Freie Berufe</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04__selbstaendige_arbeit_18_estg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Einkünfte aus selbständiger Arbeit nach § 18 EStG</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04_01_Parnterschaft.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Partnerschaftsgesellschaft (PartG / PartG mbB) &amp; Freie Berufe im Einkommensteuerrecht</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Nichtselbständige Arbeit &amp; Lohnsteuer</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05__nicht_selbständige_Arbeit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Einkünfte aus nichtselbständiger Arbeit (§ 19 EStG) und Verlustausgleich (§ 2 Abs. 3 EStG)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_02_lohnsteuerabzug_elstam.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Lohnsteuerabzugsverfahren, Steuerklassen, ELStAM &amp; Faktorverfahren (§§ 38–39f EStG)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05_03_dienstwagenregelung.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dienstwagenregelung</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Kapitalvermögen &amp; Abgeltungsteuer</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06_Einkünfte_aus_Kapitalvermögen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Einkünfte aus Kapitalvermögen (§ 20 EStG), Abgeltungsteuer (§ 32d EStG) und Teileinkünfteverfahren</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+   
+  <ul>
+  <li><a href="#teil-i-dienstwagenüberlassung-an-arbeitnehmer-lohnsteuer-umsatzsteuer-arbeitsrecht" id="toc-teil-i-dienstwagenüberlassung-an-arbeitnehmer-lohnsteuer-umsatzsteuer-arbeitsrecht" class="nav-link active" data-scroll-target="#teil-i-dienstwagenüberlassung-an-arbeitnehmer-lohnsteuer-umsatzsteuer-arbeitsrecht"><span class="header-section-number">8.1</span> Teil I: Dienstwagenüberlassung an Arbeitnehmer (Lohnsteuer, Umsatzsteuer &amp; Arbeitsrecht)</a>
+  <ul class="collapse">
+  <li><a href="#ertragsteuerliche-bewertung-beim-arbeitnehmer-lohnsteuer" id="toc-ertragsteuerliche-bewertung-beim-arbeitnehmer-lohnsteuer" class="nav-link" data-scroll-target="#ertragsteuerliche-bewertung-beim-arbeitnehmer-lohnsteuer"><span class="header-section-number">8.1.1</span> Ertragsteuerliche Bewertung beim Arbeitnehmer (Lohnsteuer)</a></li>
+  <li><a href="#umsatzsteuerliche-dienstwagenbesteuerung-beim-arbeitgeber-buchung" id="toc-umsatzsteuerliche-dienstwagenbesteuerung-beim-arbeitgeber-buchung" class="nav-link" data-scroll-target="#umsatzsteuerliche-dienstwagenbesteuerung-beim-arbeitgeber-buchung"><span class="header-section-number">8.1.2</span> Umsatzsteuerliche Dienstwagenbesteuerung beim Arbeitgeber (Buchung)</a></li>
+  <li><a href="#arbeitsrechtliche-aspekte-und-haftungsregeln-im-arbeitsverhältnis" id="toc-arbeitsrechtliche-aspekte-und-haftungsregeln-im-arbeitsverhältnis" class="nav-link" data-scroll-target="#arbeitsrechtliche-aspekte-und-haftungsregeln-im-arbeitsverhältnis"><span class="header-section-number">8.1.3</span> Arbeitsrechtliche Aspekte und Haftungsregeln im Arbeitsverhältnis</a></li>
+  </ul></li>
+  <li><a href="#teil-ii-dienstwagennutzung-durch-den-einzelunternehmer-betriebsvermögen-entnahme-wertabgabe" id="toc-teil-ii-dienstwagennutzung-durch-den-einzelunternehmer-betriebsvermögen-entnahme-wertabgabe" class="nav-link" data-scroll-target="#teil-ii-dienstwagennutzung-durch-den-einzelunternehmer-betriebsvermögen-entnahme-wertabgabe"><span class="header-section-number">8.2</span> Teil II: Dienstwagennutzung durch den Einzelunternehmer (Betriebsvermögen, Entnahme &amp; Wertabgabe)</a>
+  <ul class="collapse">
+  <li><a href="#zuordnung-des-fahrzeugs-zum-betriebsvermögen-und-betriebliche-nutzung" id="toc-zuordnung-des-fahrzeugs-zum-betriebsvermögen-und-betriebliche-nutzung" class="nav-link" data-scroll-target="#zuordnung-des-fahrzeugs-zum-betriebsvermögen-und-betriebliche-nutzung"><span class="header-section-number">8.2.1</span> Zuordnung des Fahrzeugs zum Betriebsvermögen und betriebliche Nutzung</a></li>
+  <li><a href="#ertragsteuerliche-behandlung-entnahme" id="toc-ertragsteuerliche-behandlung-entnahme" class="nav-link" data-scroll-target="#ertragsteuerliche-behandlung-entnahme"><span class="header-section-number">8.2.2</span> Ertragsteuerliche Behandlung (Entnahme)</a></li>
+  <li><a href="#umsatzsteuerliche-behandlung-unentgeltliche-wertabgabe" id="toc-umsatzsteuerliche-behandlung-unentgeltliche-wertabgabe" class="nav-link" data-scroll-target="#umsatzsteuerliche-behandlung-unentgeltliche-wertabgabe"><span class="header-section-number">8.2.3</span> Umsatzsteuerliche Behandlung (unentgeltliche Wertabgabe)</a></li>
+  <li><a href="#kontierung-und-buchungssätze-beim-einzelunternehmer-skr-03" id="toc-kontierung-und-buchungssätze-beim-einzelunternehmer-skr-03" class="nav-link" data-scroll-target="#kontierung-und-buchungssätze-beim-einzelunternehmer-skr-03"><span class="header-section-number">8.2.4</span> Kontierung und Buchungssätze beim Einzelunternehmer (SKR 03)</a></li>
+  <li><a href="#zusammenfassung-und-interaktiver-vergleichsrechner" id="toc-zusammenfassung-und-interaktiver-vergleichsrechner" class="nav-link" data-scroll-target="#zusammenfassung-und-interaktiver-vergleichsrechner"><span class="header-section-number">8.2.5</span> Zusammenfassung und interaktiver Vergleichsrechner</a></li>
+  </ul></li>
+  <li><a href="#sec-klausurfall-dienstwagen" id="toc-sec-klausurfall-dienstwagen" class="nav-link" data-scroll-target="#sec-klausurfall-dienstwagen"><span class="header-section-number">8.3</span> Interaktiver Abschluss-Klausurfall: Mandantenakte Ingenieurbüro Hartmann</a></li>
+  <li><a href="#sec-quick-check-dienstwagen" id="toc-sec-quick-check-dienstwagen" class="nav-link" data-scroll-target="#sec-quick-check-dienstwagen"><span class="header-section-number">8.4</span> Methodischer Quick-Check</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+<header class="custom-sticky-header">
+  <div class="header-container">
+    <div class="header-left">
+      <span class="course-badge">Praxis-Ratgeber</span>
+    </div>
+    <div class="header-center">
+      <span class="header-title">Erbrecht &amp; Nachfolgeplanung</span>
+    </div>
+    <div class="header-right">
+      <span class="header-semester">Stand: 2026</span>
+    </div>
+  </div>
+</header>
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./05__nicht_selbständige_Arbeit.html">Nichtselbständige Arbeit &amp; Lohnsteuer</a></li><li class="breadcrumb-item"><a href="./05_03_dienstwagenregelung.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dienstwagenregelung</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-dienstwagenregelung" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Dienstwagenregelung</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>Steuerliche und arbeitsrechtliche Behandlung von Dienstfahrzeugen — Arbeitnehmer (Lohnsteuer, USt, Arbeitsrecht) &amp; Einzelunternehmer (Betriebsvermögen, Entnahme, Kostendeckelung, SKR 03)</em></p>
+<p>Die Überlassung eines Dienstwagens ist ein klassisches Instrument der betrieblichen Vergütungspolitik, das an der Schnittstelle von Arbeitsrecht, Einkommensteuerrecht und Umsatzsteuerrecht steht. Um eine systematisch präzise Abgrenzung vorzunehmen (insbesondere für die steuerrechtliche Klausurpraxis), unterteilt sich dieses Lernskript in zwei klar getrennte Kernbereiche:</p>
+<ol type="1">
+<li><strong>Teil I: Dienstwagenüberlassung an Arbeitnehmer</strong> (Lohnsteuer beim Arbeitnehmer, Umsatzsteuer und Buchhaltung beim Arbeitgeber sowie arbeitsvertragliche Nutzungs- und Haftungsregeln).</li>
+<li><strong>Teil II: Dienstwagennutzung durch den Einzelunternehmer</strong> (Zuordnung des Fahrzeugs zum Betriebsvermögen, ertragsteuerliche Nutzungsentnahme und umsatzsteuerliche unentgeltliche Wertabgabe).</li>
+</ol>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>🎯 Lernergebnisse des Kapitels
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Nach Durcharbeitung dieser Einheit können Sie:</p>
+<ol type="1">
+<li><strong>Dogmatik:</strong> Die steuerrechtliche Systematik der Dienstwagenbesteuerung beim Arbeitnehmer (<span class="law-tooltip" data-text="§ 8 Abs. 2 S. 2–4 EStG: Bewertung der privaten Nutzung eines betrieblichen Kfz pauschal mit 1 % des Bruttolistenpreises (zzgl. 0,03 % je Entfernungskilometer) oder nach der Fahrtenbuchmethode."><strong>§ 8 Abs. 2 S. 2–4 EStG</strong></span>, <span class="law-tooltip" data-text="§ 19 Abs. 1 Satz 1 Nr. 1 EStG: Zu den Einkünften aus nichtselbständiger Arbeit gehören Gehälter, Löhne, Gratifikationen, Tantiemen und andere Bezüge und Vorteile für eine Beschäftigung."><strong>§ 19 EStG</strong></span>) präzise von der Nutzungsentnahme beim Einzelunternehmer (<span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 3 EStG: Entnahmen sind alle Wirtschaftsgüter, die der Steuerpflichtige dem Betrieb für sich, für seinen Haushalt oder für andere betriebsfremde Zwecke im Laufe des Wirtschaftsjahres entnommen hat."><strong>§ 4 Abs. 1 S. 3 EStG</strong></span>, <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 EStG: Entnahmen sind grundsätzlich mit dem Teilwert anzusetzen; für ein zu mehr als 50 % betrieblich genutztes Kfz gilt die 1-%-Regelung."><strong>§ 6 Abs. 1 Nr. 4 EStG</strong></span>) abgrenzen.</li>
+<li><strong>Subsumtion:</strong> Elektro- und Hybridförderungen (0,25 % / 0,50 %), Betriebsvermögens-Zuordnungsgrenzen (<strong>R 4.2 EStR</strong>), Homeoffice-Einzelbewertung (0,002 %) sowie arbeitsrechtliche Widerrufs- und Haftungsfälle rechtssicher einordnen.</li>
+<li><strong>Berechnung:</strong> Lohnsteuerliche Sachbezüge, ertragsteuerliche Kostendeckelungen, umsatzsteuerliche Bemessungsgrundlagen (tauschähnlicher Umsatz vs.&nbsp;unentgeltliche Wertabgabe inkl. 80-%-Abschlag bzw. Schätzung) sowie SKR-03-Buchungssätze fehlerfrei ermitteln.</li>
+<li><strong>Gestaltung:</strong> Typische Klausur- und Praxisfallen (kein E-Auto-Rabatt in der USt, 100-%-Deckelung ohne Fahrtenbuch, AN-Zuzahlungen in LSt vs.&nbsp;USt, Leasing-Gewerbesteuerhinzurechnung) erkennen und optimale Gestaltungsalternativen ableiten.</li>
+</ol>
+</div>
+</div>
+<div id="fig-dienstwagen-systematik" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dienstwagen-systematik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="diagrams/kapitel-05/dienstwagen-systematik-vergleich.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dienstwagen-systematik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;8.1: Systematik der Dienstwagenbesteuerung: Arbeitnehmer vs.&nbsp;Einzelunternehmer (VZ 2026)
+</figcaption>
+</figure>
+</div>
+<!-- Excalidraw-Quellcode: diagrams/kapitel-05/dienstwagen-systematik-vergleich.excalidraw -->
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Prüfmerkmal</th>
+<th>Teil&nbsp;I: Arbeitnehmer</th>
+<th>Teil&nbsp;II: Einzelunternehmer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>EStG-Qualifikation</strong></td>
+<td>Sachbezug = Arbeitslohn (§ 8 Abs. 2 S. 2, § 19 EStG)</td>
+<td>Nutzungsentnahme (§ 4 Abs. 1 S. 3, § 6 Abs. 1 Nr. 4 EStG)</td>
+</tr>
+<tr class="even">
+<td><strong>1-%-Voraussetzung</strong></td>
+<td>Immer zulässig (unabhängig vom Privatanteil)</td>
+<td><strong>Nur bei &gt; 50 % betrieblicher Nutzung</strong> (notw. BV)</td>
+</tr>
+<tr class="odd">
+<td><strong>Wege Wohnung–Arbeit</strong></td>
+<td>+0,03 %/Monat oder 0,002 %/Fahrt; WK 0,38 €/km</td>
+<td>Nicht abziehbare BA (§ 4 Abs. 5 Nr. 6) über 0,38 €/km</td>
+</tr>
+<tr class="even">
+<td><strong>USt-Systematik</strong></td>
+<td>Tauschähnlicher Umsatz (§ 3 Abs. 12 S. 2 UStG); 1-%-Wert = <strong>Brutto</strong> (÷ 1,19)</td>
+<td>Unentgeltliche Wertabgabe (§ 3 Abs. 9a Nr. 1 UStG); 80 % × 1-%-Wert = <strong>Netto</strong> (× 19 %)</td>
+</tr>
+<tr class="odd">
+<td><strong>USt auf Wege</strong></td>
+<td>Ja (0,03-%-Zuschlag gehört zum tauschähnlichen Umsatz)</td>
+<td><strong>Nein</strong> (unternehmerische Sphäre)</td>
+</tr>
+<tr class="even">
+<td><strong>E-Auto (0,25 / 0,5 %)</strong></td>
+<td>EStG: Ja — <strong>USt: Nein</strong> (immer 100 % BLP)</td>
+<td>EStG: Ja — <strong>USt: Nein</strong> (immer 100 % BLP)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<section id="teil-i-dienstwagenüberlassung-an-arbeitnehmer-lohnsteuer-umsatzsteuer-arbeitsrecht" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="teil-i-dienstwagenüberlassung-an-arbeitnehmer-lohnsteuer-umsatzsteuer-arbeitsrecht"><span class="header-section-number">8.1</span> Teil I: Dienstwagenüberlassung an Arbeitnehmer (Lohnsteuer, Umsatzsteuer &amp; Arbeitsrecht)</h2>
+<p>Dieses Kapitel behandelt die rechtliche und steuerliche Behandlung, wenn ein Arbeitgeber einem Arbeitnehmer ein betriebliches Fahrzeug zur privaten Mitbenutzung zur Verfügung stellt.</p>
+<section id="ertragsteuerliche-bewertung-beim-arbeitnehmer-lohnsteuer" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="ertragsteuerliche-bewertung-beim-arbeitnehmer-lohnsteuer"><span class="header-section-number">8.1.1</span> Ertragsteuerliche Bewertung beim Arbeitnehmer (Lohnsteuer)</h3>
+<p>Darf der Arbeitnehmer den Dienstwagen auch privat nutzen, stellt dies einen lohnsteuerpflichtigen Sachbezug nach <span class="law-tooltip" data-text="§ 8 Abs. 2 Satz 2 EStG: Für die private Nutzung eines betrieblichen Kraftfahrzeugs zu privaten Fahrten gilt § 6 Absatz 1 Nummer 4 Satz 2 entsprechend."><strong>§ 8 Abs. 2 Satz 2 i. V. m. Satz 1 EStG</strong></span> dar. Der geldwerte Vorteil fließt dem Arbeitnehmer als Einnahme aus nichtselbständiger Arbeit (<span class="law-tooltip" data-text="§ 19 Abs. 1 Satz 1 Nr. 1 EStG: Zu den Einkünften aus nichtselbständiger Arbeit gehören Gehälter, Löhne, Gratifikationen, Tantiemen und andere Bezüge und Vorteile, die für eine Beschäftigung im öffentlichen oder privaten Dienst gewährt werden."><strong>§ 19 Abs. 1 Satz 1 Nr. 1 EStG</strong></span>) als Gegenleistung für seine Arbeitsleistung zu (arbeitsrechtlich geregelt in <span class="law-tooltip" data-text="§ 107 Abs. 2 GewO: Dem Arbeitnehmer dürfen Sachbezüge als Teil des Arbeitsentgelts nur gewährt werden, wenn dies im Arbeitsvertrag vereinbart oder durch Tarifvertrag oder Betriebsvereinbarung vorgesehen ist."><strong>§ 107 Abs. 2 GewO</strong></span>).</p>
+<p>Zur Bewertung dieses Vorteils stehen dem Steuerzahler zwei gesetzliche Methoden zur Verfügung: die pauschale Ein-Prozent-Regelung nach <span class="law-tooltip" data-text="§ 8 Abs. 2 Satz 2 EStG i.V.m. § 6 Abs. 1 Nr. 4 Satz 2 EStG: Die Bewertung der privaten Kraftfahrzeugnutzung durch Arbeitnehmer erfolgt pauschal mit 1 Prozent des inländischen Bruttolistenpreises für jeden Kalendermonat."><strong>§ 8 Abs. 2 Satz 2 i. V. m. § 6 Abs. 1 Nr. 4 Satz 2 EStG</strong></span> und die individuelle Fahrtenbuch-Methode nach <span class="law-tooltip" data-text="§ 8 Abs. 2 Satz 4 EStG i.V.m. § 6 Abs. 1 Nr. 4 Satz 3 EStG: Die tatsächlichen Kraftfahrzeugkosten sind durch Belege und ein ordnungsgemäßes Fahrtenbuch nachzuweisen, um den Wert der privaten Nutzung mit dem entsprechenden Kostenanteil anzusetzen."><strong>§ 8 Abs. 2 Satz 4 i. V. m. § 6 Abs. 1 Nr. 4 Satz 3 EStG</strong></span>. Die Wahl der Methode ist für das jeweilige Kalenderjahr bindend; ein unterjähriger Wechsel ist nur bei einem Fahrzeugwechsel zulässig.</p>
+<section id="die-1-regelung-und-ihre-ökologische-modifikation" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="die-1-regelung-und-ihre-ökologische-modifikation">Die 1%-Regelung und ihre ökologische Modifikation</h4>
+<p>Nach <span class="law-tooltip" data-text="§ 8 Abs. 2 Satz 2 EStG i.V.m. § 6 Abs. 1 Nr. 4 Satz 2 EStG: Die Bewertung der privaten Kraftfahrzeugnutzung durch Arbeitnehmer erfolgt pauschal mit 1 Prozent des inländischen Bruttolistenpreises für jeden Kalendermonat."><strong>§ 8 Abs. 2 Satz 2 EStG i. V. m. § 6 Abs. 1 Nr. 4 Satz 2 EStG</strong></span> wird der monatliche geldwerte Vorteil pauschal mit 1 % des inländischen Bruttolistenpreises (UVP des Herstellers bei Erstzulassung inklusive Umsatzsteuer und Sonderausstattung) bewertet. Tatsächliche Anschaffungskosten oder gewonnene Händlerrabatte bleiben unberücksichtigt. <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 EStG: Die private Nutzung eines Kraftfahrzeugs, das zu mehr als 50 Prozent betrieblich genutzt wird, ist für jeden Kalendermonat mit 1 Prozent des inländischen Bruttolistenpreises im Zeitpunkt der Erstzulassung zuzüglich der Kosten für Sonderausstattung einschließlich Umsatzsteuer anzusetzen."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 EStG</strong></span> bestimmt hierbei das Regelungsmaß.</p>
+<p>Um die Elektromobilität zu fördern, hat der Gesetzgeber die Bemessungsgrundlage für E-Fahrzeuge und Hybride degressiv gestaffelt:</p>
+<ol type="1">
+<li><strong>Die 0,25%-Regel (Ein-Viertel-Regelung):</strong> Für reine Elektrofahrzeuge (BEVs) wird die Bemessungsgrundlage geviertelt (<span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 3 EStG: Bei Kraftfahrzeugen mit reinem Elektroantrieb beträgt der Wert der Nutzung nur ein Viertel der Bemessungsgrundlage (0,25 %-Regel), sofern der inländische Bruttolistenpreis die gesetzliche Höchstgrenze (z. B. 100.000 EUR ab Mitte 2025) nicht übersteigt."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 3 EStG</strong></span> in der Fassung des Wachstumschancengesetzes bzw. JStG 2024), wenn der Bruttolistenpreis eine bestimmte Grenze nicht übersteigt. Für Anschaffungen <strong>nach dem 30.06.2025</strong> liegt diese Grenze bei <strong>100.000 EUR</strong> (zuvor für Anschaffungen ab 01.01.2024: 70.000 EUR; davor 60.000 EUR).</li>
+<li><strong>Die 0,5%-Regel (Halbierungs-Regelung):</strong> Für reine Elektrofahrzeuge oberhalb des Preisdeckels sowie für Plug-in-Hybride (PHEVs) wird die Bemessungsgrundlage halbiert (<span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2 EStG: Bei Hybrid- und Elektrofahrzeugen, die nicht unter Nummer 3 fallen, beträgt die monatliche Pauschale 0,5 Prozent des Bruttolistenpreises (0,5 %-Regel), unter Einhaltung bestimmter Mindestreichweiten (mindestens 80 km ab 2025) oder eines CO2-Ausstoßes von höchstens 50 g/km."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2 EStG</strong></span>). Für Plug-in-Hybride, die <strong>ab dem 01.01.2025</strong> (bis 31.12.2030) angeschafft werden, muss die rein elektrische Reichweite <strong>mindestens 80 km</strong> betragen (zuvor bis 31.12.2024: 60 km) — alternativ genügt ein CO₂-Ausstoß von <strong>höchstens 50 g/km</strong>. Auch bei der <strong>Fahrtenbuchmethode</strong> werden die AfA bzw. Leasingraten für reine E-Autos geviertelt und für begünstigte Hybride halbiert (<span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 3 Nr. 3–5 EStG: Bei der Fahrtenbuchmethode sind die Anschaffungskosten (AfA) bzw. Leasingraten für begünstigte reine E-Autos nur zu einem Viertel (25 %) und für begünstigte Hybride nur zur Hälfte (50 %) in die Gesamtkosten einzubeziehen (bis 31.12.2030; nur für EStG, nicht UStG)."><strong>§ 6 Abs. 1 Nr. 4 Satz 3 Nr. 3–5 EStG</strong></span>, nur für EStG, nicht für UStG!).</li>
+</ol>
+<p>Zusätzlich zu dieser Privatnutzungspauschale müssen Fahrten zwischen Wohnung und erster Tätigkeitsstätte versteuert werden (<span class="law-tooltip" data-text="§ 8 Abs. 2 Satz 3 EStG: Kann das Kraftfahrzeug auch für Fahrten zwischen Wohnung und erster Tätigkeitsstätte genutzt werden, erhöht sich der geldwerte Vorteil um 0,03 Prozent des inländischen Bruttolistenpreises für jeden Kalendermonat und Entfernungskilometer."><strong>§ 8 Abs. 2 Satz 3 EStG</strong></span>). Hierzu wird monatlich ein Zuschlag von 0,03 % des Bruttolistenpreises pro Entfernungskilometer erhoben. Fährt der Arbeitnehmer nicht täglich zur Arbeit (z. B. wegen Homeoffice), kann er nach dem <strong>BMF-Schreiben vom 04.04.2018 (BStBl I 2018, S. 571)</strong> eine <strong>Einzelbewertung der Fahrten</strong> verlangen. Hierbei werden die tatsächlichen Fahrten mit 0,002 % des Bruttolistenpreises je Entfernungskilometer und Fahrt versteuert, begrenzt auf maximal 180 Fahrten pro Kalenderjahr.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tipp</span>Homeoffice-Praxis: 0,03 % vs.&nbsp;0,002 % Einzelbewertung &amp; Werbungskosten
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Fährt ein Arbeitnehmer wegen mobiler Arbeit nur selten zur ersten Tätigkeitsstätte (z. B. 1–2 Tage pro Monat), ist die <strong>0,002-%-Einzelbewertung</strong> (BMF vom 04.04.2018; maximal 180 Tage/Jahr) der pauschalen 0,03-%-Regel massiv überlegen (Break-even bei <strong>15 Fahrten/Monat</strong>, da <span class="math inline">\(15 \times 0{,}002\,\% = 0{,}03\,\%\)</span>). Entscheidend für die Steuererklärung (Anlage N): Sobald auf der <strong>Lohnabrechnung</strong> entweder die 0,03-%-Pauschale oder die 0,002-%-Einzelbewertung versteuert wird, darf der Arbeitnehmer für <strong>jeden tatsächlich gefahrenen Arbeitstag</strong> die einheitliche Entfernungspauschale von <strong>0,38 €/km ab dem 1. km</strong> (<span class="law-tooltip" data-text="§ 9 Abs. 1 Satz 3 Nr. 4 Satz 2 EStG: Zur Abgeltung der Aufwendungen für Wege zwischen Wohnung und erster Tätigkeitsstätte ist für jeden Arbeitstag eine einheitliche Entfernungspauschale von 0,38 Euro für jeden vollen Kilometer anzusetzen."><strong>§ 9 Abs. 1 Satz 3 Nr. 4 Satz 2 EStG</strong></span>) als Werbungskosten geltend machen — und für alle übrigen reinen Homeoffice-Tage die <strong>Tagespauschale von 6 €/Tag</strong> (max. 1.260 €/Jahr nach <span class="law-tooltip" data-text="§ 4 Abs. 5 Satz 1 Nr. 6c EStG: Für jeden Kalendertag, an dem die betriebliche oder berufliche Tätigkeit überwiegend in der häuslichen Wohnung ausgeübt und die erste Tätigkeitsstätte nicht aufgesucht wird, kann eine Tagespauschale von 6 Euro (höchstens 1.260 Euro im Jahr) abgezogen werden."><strong>§ 4 Abs. 5 Satz 1 Nr. 6c EStG</strong></span>). Eine vertiefte Berechnung mit interaktivem Vergleichsrechner finden Sie in <a href="./05__nicht_selbständige_Arbeit.html">Einheit 5.1 (Einkünfte aus nichtselbständiger Arbeit)</a>.</p>
+</div>
+</div>
+<p>Da die steuerlichen Vergünstigungen für Elektro- und Hybridfahrzeuge stark von Anschaffungsdatum, Listenpreis und Reichweite abhängen, hilft Ihnen dieser Entscheidungsfinder bei der Ermittlung des korrekten Steuersatzes:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-05-dienstwagen/widget-e-auto-foerderung-check.html" width="100%" height="500px" style="border:none; overflow:hidden;" scrolling="no">
+</iframe>
+</div>
+<details><summary>💡 Deep Dive: Die ertragsteuerliche Kostendeckelung</summary>
+<p>Übersteigen der pauschal ermittelte Nutzungswert (1%-Regelung) und die Wegezeit-Versteuerung die tatsächlichen Gesamtkosten des Fahrzeugs (Abschreibung, Zinsen, Treibstoff, Versicherung), wird der zu versteuernde geldwerte Vorteil nach <strong>R 8.1 Abs. 9 Nr. 1 Satz 8 LStR</strong> (bzw. <strong>BMF-Schreiben vom 18.11.2009, BStBl I 2009, S. 1326</strong>) auf die Höhe der tatsächlichen Gesamtkosten begrenzt. Der Arbeitnehmer muss diesen Nachweis durch Vorlage der Gesamtkostenabrechnung des Arbeitgebers führen.</p>
+</details>
+<details><summary>💡 Deep Dive: Besonderheiten bei Leasing-Fahrzeugen</summary>
+<p>Im Steuerrecht gilt für <strong>Leasing-Fahrzeuge</strong> eine wichtige Grundregel, die häufig als Klausurfalle dient:</p>
+<ol type="1">
+<li><strong>Bemessungsgrundlage:</strong> Auch bei Leasing-Fahrzeugen basiert die 1%-Regelung zwingend auf dem <strong>inländischen Bruttolistenpreis (UVP) im Zeitpunkt der Erstzulassung</strong>. Die tatsächlichen Leasingraten, eventuelle Händlerrabatte oder der Restwert spielen für die pauschale Besteuerung <strong>keine Rolle</strong>.</li>
+<li><strong>Tatsächliche Kostenmethode:</strong> Wird die Fahrtenbuchmethode angewendet, fließen die laufenden <strong>Leasingraten</strong> (netto zzgl. nicht abziehbarer Vorsteuer) anstelle der Abschreibung (AfA) und Finanzierungskosten in die Gesamtkosten des Fahrzeugs ein.</li>
+<li><strong>Leasing-Sonderzahlung:</strong> Eine zu Beginn geleistete Sonderzahlung erhöht die tatsächlichen Gesamtkosten des Zahlungsjahres.
+<ul>
+<li>Bei der <em>Einnahmen-Überschuss-Rechnung (EÜR)</em> ist sie bei einer Vertragslaufzeit von bis zu 5 Jahren sofort im Jahr der Zahlung voll als Betriebsausgabe abziehbar (<span class="law-tooltip" data-text="§ 11 Abs. 2 EStG: Ausgaben sind für das Kalenderjahr abzusetzen, in dem sie geleistet worden sind."><strong>§ 11 Abs. 2 EStG</strong></span>).</li>
+<li>Bei der <em>Bilanzierung</em> muss die Sonderzahlung als aktiver Rechnungsabgrenzungsposten (<strong>ARAP</strong>) aktiviert und linear über die Laufzeit verteilt aufgelöst werden.</li>
+</ul></li>
+<li><strong>Gewerbesteuerliche Hinzurechnung:</strong> Beim Einzelunternehmer (und Arbeitgeber) sind 20 % der Leasingraten für bewegliche Wirtschaftsgüter dem Gewinn für die Gewerbesteuer wieder hinzuzurechnen (<span class="law-tooltip" data-text="§ 8 Nr. 1 Buchst. d GewStG: Dem Gewinn aus Gewerbebetrieb werden ein Viertel der Summe aus 20 Prozent der Miet- und Pachtzinsen (Leasingraten) für die Benutzung der beweglichen Wirtschaftsgüter des Anlagevermögens hinzugerechnet."><strong>§ 8 Nr. 1 Buchst. d GewStG</strong></span>), sofern der Freibetrag von 200.000 € (für die Summe aller Finanzierungsanteile) überschritten ist.</li>
+</ol>
+</details>
+<p>Der folgende Rechner stellt die pauschale Ein-Prozent-Regelung und die Fahrtenbuch-Methode direkt gegenüber und ermittelt die steuerlich vorteilhaftere Option unter Berücksichtigung der Kostendeckelung:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-05-dienstwagen/widget-geldwerter-vorteil-rechner.html" width="100%" height="640px" style="border:none; overflow:hidden;" scrolling="no">
+</iframe>
+</div>
+</section>
+<section id="die-fahrtenbuch-methode-als-exakter-gegenentwurf" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="die-fahrtenbuch-methode-als-exakter-gegenentwurf">Die Fahrtenbuch-Methode als exakter Gegenentwurf</h4>
+<p>Entspricht die pauschale 1%-Regelung nicht den tatsächlichen Nutzungsverhältnissen – insbesondere bei geringer Privatnutzung oder hohem Listenpreis –, kann der geldwerte Vorteil individuell nach <span class="law-tooltip" data-text="§ 8 Abs. 2 Satz 4 EStG i.V.m. § 6 Abs. 1 Nr. 4 Satz 3 EStG: Die tatsächlichen Kraftfahrzeugkosten sind durch Belege und ein ordnungsgemäßes Fahrtenbuch nachzuweisen, um den Wert der privaten Nutzung mit dem entsprechenden Kostenanteil anzusetzen."><strong>§ 8 Abs. 2 Satz 4 EStG i. V. m. § 6 Abs. 1 Nr. 4 Satz 3 EStG</strong></span> ermittelt werden. Die Fahrtenbuch-Methode teilt die tatsächlichen Fahrzeugkosten im exakten Verhältnis der privat zu den geschäftlich gefahrenen Kilometern auf. Ein <strong>elektronisches Fahrtenbuch</strong> wird anerkannt, wenn die Daten unveränderlich sind (oder Änderungen sofort erkennbar protokolliert werden) und der Fahrtanlass im Webportal binnen <strong>7 Tagen</strong> nachgetragen wird; kleinere formale Mängel führen nach BFH-Rechtsprechung nicht zwingend zur Gesamtverwerfung, sofern die Angaben insgesamt plausibel sind. <em>(Hinweis zum Minijob: Die Überlassung eines Dienstwagens an einen geringfügig beschäftigten Angehörigen ist nach <strong>BFH vom 10.10.2018, X R 44-45/17</strong> nicht fremdüblich.)</em></p>
+</section>
+<section id="case-elektro-dienstwagen-der-müller-gmbh" class="level4 unnumbered unlisted case-study">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="case-elektro-dienstwagen-der-müller-gmbh">Case: Elektro-Dienstwagen der Müller GmbH</h4>
+<p>Die Müller GmbH stellt dem Angestellten Herrn Meier im Juli 2025 einen rein elektrischen Dienstwagen zur Verfügung. Der Bruttolistenpreis beträgt 80.000 EUR. Herr Meier fährt monatlich 20 km (einfache Entfernung) zur Arbeit. Die tatsächlichen monatlichen Gesamtkosten des Arbeitgebers für das Fahrzeug betragen 900 EUR. Herr Meier führt kein Fahrtenbuch.</p>
+<p>Da der Wagen nach dem 30.06.2025 angeschafft wurde und der Bruttolistenpreis (80.000 EUR) unter dem neuen Deckel von 100.000 EUR liegt, greift die 0,25%-Regelung (<span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 3 EStG: Bei Kraftfahrzeugen mit reinem Elektroantrieb beträgt der Wert der Nutzung nur ein Viertel der Bemessungsgrundlage (0,25 %-Regel), sofern der inländische Bruttolistenpreis die gesetzliche Höchstgrenze (z. B. 100.000 EUR ab Mitte 2025) nicht übersteigt."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 3 EStG</strong></span>).</p>
+<p><span class="math display">\[\text{Bemessungsgrundlage} = 80.000 \cdot 0{,}25 = 20.000\text{ EUR}\]</span></p>
+<p>Lohnsteuerlich ergibt sich folgender geldwerter Vorteil pro Monat:</p>
+<p><span class="math display">\[\text{Privatnutzung: } 1\% \text{ von } 20.000\text{ EUR} = 200\text{ EUR}\]</span> <span class="math display">\[\text{Wegezeit-Versteuerung: } 0{,}03\% \text{ von } 20.000\text{ EUR} \cdot 20\text{ km} = 120\text{ EUR}\]</span> <span class="math display">\[\text{Gesamter monatlicher geldwerter Vorteil} = 320\text{ EUR}\]</span></p>
+<div class="proof solution">
+<p><span class="proof-title"><em>Lösung</em>. </span><strong>Lösung:</strong> Da kein Fahrtenbuch geführt wird, versteuert Herr Meier monatlich einen geldwerten Vorteil von 320 EUR. Hätte das Fahrzeug einen Verbrennungsmotor, stünde der geldwerte Vorteil bei 1.280 EUR (800 EUR + 480 EUR). Die Kostendeckelung nach <strong>R 8.1 Abs. 9 Nr. 1 Satz 8 LStR</strong> greift hier nicht, da der Pauschalwert (320 EUR) unter den tatsächlichen Kosten (900 EUR) liegt.</p>
+</div>
+</section>
+<div class="quick-check">
+<p>Welche Anforderung stellt der Bundesfinanzhof (BFH) an ein ordnungsgemäßes Fahrtenbuch?</p>
+<ul>
+<li>Eine Excel-Tabelle ist ausreichend, wenn sie monatlich ausgedruckt und unterschrieben wird.</li>
+<li><strong>Es muss zeitnah, fortlaufend und in geschlossener Form geführt werden, sodass nachträgliche Änderungen ausgeschlossen oder manipulationssicher dokumentiert sind.</strong></li>
+<li>Es genügen wöchentliche Zusammenfassungen der gefahrenen Kilometer ohne Angabe von Routen.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Erklärung:</strong> Nach ständiger BFH-Rechtsprechung (vgl. <strong>BFH-Urteil vom 01.03.2012, VI R 33/10</strong> sowie <strong>H 8.1 LStH „Fahrtenbuch“</strong>) muss ein Fahrtenbuch zeitnah, fortlaufend und in geschlossener Form geführt werden, um nachträgliche Änderungen auszuschließen. Eine Excel-Tabelle ist nicht manipulationssicher und wird daher vom Finanzamt verworfen.</p>
+</blockquote>
+</div>
+<section id="auswirkungen-in-der-lohnabrechnung-des-arbeitnehmers" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="auswirkungen-in-der-lohnabrechnung-des-arbeitnehmers">Auswirkungen in der Lohnabrechnung des Arbeitnehmers</h4>
+<p>Die steuerliche und sozialversicherungsrechtliche Behandlung des Dienstwagens führt in der monatlichen Lohn- und Gehaltsabrechnung des Arbeitnehmers zu einem standardisierten Abrechnungsablauf:</p>
+<ol type="1">
+<li><strong>Hinzurechnung zum Bruttogehalt (geldwerter Vorteil als Sachbezug):</strong>
+<ul>
+<li>Der ermittelte geldwerte Vorteil (z. B. aus der 1%-Regelung inkl. Wegezeiten) wird dem laufenden Bruttogehalt des Arbeitnehmers hinzugerechnet.</li>
+<li>Dies erhöht das <strong>Steuerbrutto</strong> und das <strong>Sozialversicherungsbrutto (SV-Brutto)</strong>.</li>
+<li>Auf dieser erhöhten Basis werden die gesetzliche Lohnsteuer (inkl. Kirchensteuer und Solidaritätszuschlag) sowie die Arbeitnehmer-Anteile zur Sozialversicherung (Kranken-, Renten-, Arbeitslosen- und Pflegeversicherung) berechnet.</li>
+</ul></li>
+<li><strong>Abzug vom Nettogehalt (Sachbezugswert-Nettoabzug):</strong>
+<ul>
+<li>Da der Arbeitnehmer den Pkw zur Nutzung (Sachbezug) und nicht als Bargeld erhält, wird der geldwerte Vorteil am Ende der Abrechnung nach Abzug aller Steuern und Sozialabgaben als <strong>Nettoabzug</strong> (Sachbezug Kfz) wieder abgezogen.</li>
+<li>Dies stellt sicher, dass der geldwerte Vorteil nicht als Geldbetrag ausgezahlt wird. Der verbleibende Auszahlungsbetrag (Nettogehalt) verringert sich um die auf den Sachbezug entfallenden Steuern und Sozialabgaben.</li>
+</ul></li>
+<li><strong>Berücksichtigung von Mitarbeiterzuzahlungen (Eigenanteil):</strong>
+<ul>
+<li>Leistet der Arbeitnehmer eine Zuzahlung (z. B. eine monatliche Pauschale oder Kilometer-Zuzahlungen), mindert diese Zuzahlung den geldwerten Vorteil bereits auf der <strong>Bruttoebene</strong> (lohnsteuerrechtlich mindernd bis maximal 0 EUR gemäß <strong>BMF-Schreiben vom 18.11.2009</strong>).</li>
+<li>Auf der Gehaltsabrechnung wird der steuerpflichtige Sachbezug entsprechend um die Zuzahlung reduziert. Der Nettoabzug am Ende der Abrechnung wird um die tatsächliche Zuzahlung angepasst (Kombination aus Sachbezugsabzug und Zuzahlungsabzug).</li>
+</ul></li>
+</ol>
+<details><summary>💡 Deep Dive: Beispiel zur Abrechnungs-Systematik</summary>
+<p>Ein Angestellter hat ein vertragliches Bruttogehalt von 4.000,00 EUR. Der geldwerte Vorteil für den Dienstwagen beträgt monatlich 400,00 EUR.</p>
+<ul>
+<li><strong>Abrechnungsschritt 1 (Brutto):</strong> Das steuer- und SV-pflichtige Gesamtbrutto erhöht sich auf <strong>4.400,00 EUR</strong> (<span class="math inline">\(4.000{,}00\text{ EUR} + 400{,}00\text{ EUR}\)</span>). Auf dieser Basis werden Lohnsteuer und SV-Beiträge einbehalten.</li>
+<li><strong>Abrechnungsschritt 2 (Netto-Ermittlung):</strong> Nach Abzug der Steuern und SV-Beiträge (angenommen insgesamt 1.300,00 EUR auf Basis von 4.400,00 EUR) ergibt sich ein rechnerisches Nettogehalt von <strong>3.100,00 EUR</strong> (<span class="math inline">\(4.400{,}00\text{ EUR} - 1.300{,}00\text{ EUR}\)</span>).</li>
+<li><strong>Abrechnungsschritt 3 (Auszahlung):</strong> Vom Nettogehalt wird der Sachbezugswert in Höhe von <strong>400,00 EUR wieder abgezogen</strong>. Der tatsächliche Auszahlungsbetrag auf das Bankkonto des Arbeitnehmers beträgt somit <strong>2.700,00 EUR</strong> (<span class="math inline">\(3.100{,}00\text{ EUR} - 400{,}00\text{ EUR}\)</span>).</li>
+</ul>
+</details>
+</section>
+</section>
+<section id="umsatzsteuerliche-dienstwagenbesteuerung-beim-arbeitgeber-buchung" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="umsatzsteuerliche-dienstwagenbesteuerung-beim-arbeitgeber-buchung"><span class="header-section-number">8.1.2</span> Umsatzsteuerliche Dienstwagenbesteuerung beim Arbeitgeber (Buchung)</h3>
+<p>Umsatzsteuerrechtlich führt die Dienstwagenüberlassung zu einer eigenständigen Systematik auf Unternehmensebene. Nach der Rechtsprechung des BFH (<strong>BFH-Urteil vom 30.06.2022, V R 25/21</strong>) ist die Gestellung eines Fahrzeugs zur privaten Nutzung eine entgeltliche sonstige Leistung (<span class="law-tooltip" data-text="§ 3 Abs. 9 UStG: Sonstige Leistungen sind Leistungen, die keine Lieferungen sind. Sie können auch in einem Unterlassen oder im Dulden einer Handlung oder eines Zustands bestehen."><strong>§ 3 Abs. 9 UStG</strong></span>) in Form eines <strong>tauschähnlichen Umsatzes</strong> (<span class="law-tooltip" data-text="§ 3 Abs. 12 Satz 2 UStG: Ein tauschähnlicher Umsatz liegt vor, wenn das Entgelt für eine sonstige Leistung in einer Lieferung oder sonstigen Leistung besteht."><strong>§ 3 Abs. 12 Satz 2 UStG</strong></span>). Der Arbeitgeber gewährt die Fahrzeugnutzung (Sachbezug), und der Arbeitnehmer leistet dafür als Gegenleistung einen Teil seiner Arbeitsleistung.</p>
+<p>Der Leistungsort bestimmt sich nach <span class="law-tooltip" data-text="§ 3a Abs. 3 Nr. 2 Satz 3 UStG: Die kurzfristige und die langfristige Vermietung eines Beförderungsmittels an einen Nichtunternehmer wird an dem Ort ausgeführt, an dem der Empfänger seinen Wohnsitz oder Sitz hat."><strong>§ 3a Abs. 3 Nr. 2 Satz 3 UStG</strong></span> nach dem <strong>Wohnsitz des Arbeitnehmers</strong> (langfristige Vermietung eines Beförderungsmittels an einen Nichtunternehmer). Wohnt ein Grenzgänger mit Wohnsitz im Ausland (z. B. Polen), ist die Fahrzeugüberlassung in Deutschland nicht steuerbar, sondern unterliegt den ausländischen Umsatzsteuergesetzen.</p>
+<section id="umsatzsteuerliche-bemessungsgrundlage-und-elektro-ausschluss" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="umsatzsteuerliche-bemessungsgrundlage-und-elektro-ausschluss">Umsatzsteuerliche Bemessungsgrundlage und Elektro-Ausschluss</h4>
+<p>Als Bemessungsgrundlage für die Umsatzsteuer kann aus Vereinfachungsgründen die lohnsteuerliche 1%-Regelung herangezogen werden (sog. Mindestbemessungsgrundlage nach <span class="law-tooltip" data-text="§ 10 Abs. 5 Nr. 2 i. V. m. § 10 Abs. 4 Satz 1 Nr. 2 UStG: Bei sonstigen Leistungen an das Personal wird der Umsatz nach den bei der Ausführung entstandenen Ausgaben bemessen (§ 10 Abs. 4 Satz 1 Nr. 2 UStG), sofern dieser Wert das tatsächlich gezahlte Entgelt übersteigt."><strong>§ 10 Abs. 5 Nr. 2 i. V. m. § 10 Abs. 4 Satz 1 Nr. 2 UStG</strong></span>). Der sich ergebende lohnsteuerliche Pauschalwert gilt umsatzsteuerrechtlich als <strong>Bruttobetrag</strong>, aus dem die 19 % Umsatzsteuer (<span class="law-tooltip" data-text="§ 12 Abs. 1 UStG: Die Steuer beträgt für jeden steuerpflichtigen Umsatz 19 Prozent der Bemessungsgrundlage."><strong>§ 12 Abs. 1 UStG</strong></span>) herauszurechnen sind (vgl. <strong>Abschnitt 1.8 Abs. 8 Satz 1 UStAE</strong> sowie <strong>BMF-Schreiben vom 05.06.2014, BStBl I 2014, S. 896</strong>).</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warnung</span>Systembruch: Keine E-Auto-Begünstigung in der Umsatzsteuer!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Die ertragsteuerlichen Vergünstigungen für Elektro- und Hybridfahrzeuge (<strong>0,25 %</strong> und <strong>0,50 %</strong>) sind bei der Umsatzbesteuerung <strong>nicht anwendbar</strong>. Die Umsatzsteuer muss stets vom <strong>vollen, nicht reduzierten Bruttolistenpreis (1 % monatlich)</strong> berechnet werden (vgl. <strong>Abschnitt 1.8 Abs. 8 Satz 3 UStAE</strong> sowie <strong>BMF-Schreiben vom 05.11.2020, BStBl I 2020, S. 1222</strong>).</p>
+</div>
+</div>
+</section>
+<section id="zuzahlungen-des-arbeitnehmers" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="zuzahlungen-des-arbeitnehmers">Zuzahlungen des Arbeitnehmers</h4>
+<p>Leistet der Arbeitnehmer Zuzahlungen (z. B. eine monatliche Zuzahlung zum Leasing oder die Übernahme von laufenden Kosten), mindert dies zwar den lohnsteuerlichen geldwerten Vorteil, <strong>nicht jedoch die umsatzsteuerliche Bemessungsgrundlage</strong> (gemäß <strong>Abschnitt 1.8 Abs. 8 Satz 4 UStAE</strong>). Die Zuzahlung gilt lediglich als Bar-Entgeltanteil des tauschähnlichen Umsatzes, sodass die Umsatzsteuer weiterhin vom ungekürzten Gesamtwert erhoben wird.</p>
+<details class="infobox"><summary>ℹ️ Infobox: Zuzahlungen des Arbeitnehmers (LSt vs.&nbsp;USt auf einen Blick)</summary>
+<p>Zahlt der Arbeitnehmer z. B. 150 €/Monat zu einem Dienstwagen mit 500 € geldwertem Vorteil (1-%-Regel), sinkt der <strong>lohnsteuerpflichtige Sachbezug</strong> auf <span class="math inline">\(500 - 150 = 350\ \text{€}\)</span> (<strong>BMF vom 18.11.2009</strong>, maximal bis auf 0 €, kein negativer Arbeitslohn). <strong>Umsatzsteuerlich</strong> bleibt die Brutto-Bemessungsgrundlage unverändert bei <strong>500 €</strong> (<span class="math inline">\(500 / 1{,}19 = 420{,}17\ \text{€}\)</span> Netto, <span class="math inline">\(79{,}83\ \text{€}\)</span> USt), da lediglich der Tauschanteil sinkt und der Bar-Entgeltanteil entsprechend steigt (<strong>Abschn. 1.8 Abs. 8 Satz 4 UStAE</strong>).</p>
+</details>
+</section>
+<section id="kontierung-in-der-buchhaltungspraxis" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="kontierung-in-der-buchhaltungspraxis">Kontierung in der Buchhaltungspraxis</h4>
+<p>Die Buchung des Sachbezugs erfolgt monatlich über das Gehaltskonto an das Automatikkonto für verrechnete Sachbezüge (SKR 03: 8611):</p>
+<ul>
+<li><strong>SKR 03:</strong> <code>4120 (Gehälter) an 8611 (Verrechnete sonstige Sachbezüge aus Kfz-Gestellung 19% USt)</code></li>
+</ul>
+<p>Liegt eine rein gelegentliche Nutzung (max. 5 Tage/Monat) vor, handelt es sich um eine unentgeltliche Wertabgabe nach <span class="law-tooltip" data-text="§ 3 Abs. 9a Nr. 1 UStG: Einer sonstigen Leistung gegen Entgelt gleichgestellt ist die Verwendung eines dem Unternehmen zugeordneten Gegenstands, der zum vollen oder teilweisen Vorsteuerabzug berechtigt hat, durch einen Unternehmer für Zwecke, die außerhalb des Unternehmens liegen, oder für den privaten Bedarf seines Personals..."><strong>§ 3 Abs. 9a Nr. 1 UStG</strong></span> (als Fiktion einer entgeltlichen sonstigen Leistung), die über das Konto unentgeltliche Wertabgaben (SKR 03: 1880) an das Erlöskonto 8921 gebucht wird:</p>
+<ul>
+<li><strong>SKR 03:</strong> <code>1880 (Unentgeltliche Wertabgaben) an 8921 (Verwendung von Gegenständen f. Zwecke außerhalb d. Unternehmens 19% USt)</code></li>
+</ul>
+<p>Um die Buchungssätze für die verschiedenen Sachverhalte (Gehaltsabrechnung, Wertabgabe, Zuzahlung) in SKR 03 nachzuvollziehen, können Sie diesen Buchungssatz-Visualisierer nutzen:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-05-dienstwagen/widget-buchungssatz-visualisierer.html" width="100%" height="460px" style="border:none; overflow:hidden;" scrolling="no">
+</iframe>
+</div>
+<div class="quick-check">
+<p>Ein Unternehmen überlässt einem Mitarbeiter einen Dienstwagen (Listenpreis 50.000 EUR) zur privaten Nutzung. Wie hoch ist die monatliche umsatzsteuerliche Bemessungsgrundlage, wenn die 1%-Regelung angewendet wird?</p>
+<ul>
+<li><strong>420,17 EUR (500 EUR Bruttowert abzüglich 19 % Umsatzsteuer)</strong></li>
+<li>500,00 EUR (der lohnsteuerliche Pauschalwert gilt als Nettobetrag)</li>
+<li>105,04 EUR (da E-Auto-Kürzung auf 0,25 % auch für die Umsatzsteuer gilt)</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Erklärung:</strong> Die ertragsteuerlichen Vergünstigungen für Elektrofahrzeuge (0,25 %) gelten nicht für die Umsatzsteuer (<strong>Abschnitt 1.8 Abs. 8 Satz 3 UStAE</strong>). Der lohnsteuerliche Standardwert (1 % von 50.000 EUR = 500 EUR) gilt als Bruttobetrag. Daraus wird die 19 % USt herausgerechnet: <span class="math inline">\(500\text{ EUR} / 1{,}19 = 420{,}17\text{ EUR}\)</span> Netto-Bemessungsgrundlage.</p>
+</blockquote>
+</div>
+</section>
+</section>
+<section id="arbeitsrechtliche-aspekte-und-haftungsregeln-im-arbeitsverhältnis" class="level3" data-number="8.1.3">
+<h3 data-number="8.1.3" class="anchored" data-anchor-id="arbeitsrechtliche-aspekte-und-haftungsregeln-im-arbeitsverhältnis"><span class="header-section-number">8.1.3</span> Arbeitsrechtliche Aspekte und Haftungsregeln im Arbeitsverhältnis</h3>
+<p>Die Überlassung eines Dienstwagens berührt den Kern des Arbeitsvertrags. Da das Recht zur privaten Nutzung einen geldwerten Vorteil und damit einen festen Vergütungsbestandteil (<span class="law-tooltip" data-text="§ 611a Abs. 2 BGB: Der Arbeitgeber ist zur Zahlung der vereinbarten Vergütung und zur Bereitstellung der vereinbarten Arbeitsbedingungen verpflichtet."><strong>§ 611a Abs. 2 BGB</strong></span>) darstellt, genießt der Arbeitnehmer weitreichenden Schutz vor einseitigen Änderungen. Der Arbeitgeber kann das Nutzungsrecht nicht willkürlich entziehen, es sei denn, es wurde ein rechtlich wirksamer Widerrufsvorbehalt vereinbart.</p>
+<section id="der-widerrufsvorbehalt-und-agb-kontrollen" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="der-widerrufsvorbehalt-und-agb-kontrollen">Der Widerrufsvorbehalt und AGB-Kontrollen</h4>
+<p>Widerrufsklauseln unterliegen der strengen AGB-Kontrolle nach <span class="law-tooltip" data-text="§ 307 Abs. 1 BGB: Bestimmungen in Allgemeinen Geschäftsbedingungen sind unwirksam, wenn sie den Vertragspartner des Verwenders entgegen den Geboten von Treu und Glauben unangemessen benachteiligen. Eine unangemessene Benachteiligung kann sich auch daraus ergeben, dass die Bestimmung nicht klar und verständlich ist."><strong>§ 307 Abs. 1 Satz 2 BGB</strong></span> (Transparenzgebot) und <span class="law-tooltip" data-text="§ 308 Nr. 4 BGB: In Allgemeinen Geschäftsbedingungen ist unwirksam die Vereinbarung eines Rechts des Verwenders, die versprochene Leistung zu ändern oder von ihr abzuweichen, es sei denn, dass die Vereinbarung der Änderung oder Abweichung unter Berücksichtigung der Interessen des Verwenders für den anderen Vertragspartner zumutbar ist."><strong>§ 308 Nr. 4 BGB</strong></span> (Widerrufsvorbehalt). Klauseln, die dem Arbeitgeber das Recht einräumen, die Überlassung “jederzeit” oder “ohne Angabe von Gründen” zu widerrufen, sind wegen unangemessener Benachteiligung unwirksam. Das Bundesarbeitsgericht (BAG) fordert, dass die Widerrufsgründe im Vertrag konkret benannt werden müssen (vgl. <strong>BAG-Urteil vom 12.02.2025, Az. 5 AZR 171/24</strong>).</p>
+</section>
+<section id="case-widerruf-in-der-freistellung" class="level4 unnumbered unlisted case-study">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="case-widerruf-in-der-freistellung">Case: Widerruf in der Freistellung</h4>
+<p>Ein Arbeitgeber kündigt dem Vertriebsleiter Herr Schmidt ordentlich und stellt ihn unter Anrechnung von Urlaub unwiderruflich frei. Im Dienstwagenüberlassungsvertrag ist vereinbart: „Die private Nutzung kann widerrufen werden, wenn das Arbeitsverhältnis gekündigt ist und der Arbeitgeber den Mitarbeiter berechtigt von der Arbeitsleistung freistellt.“ Der Arbeitgeber fordert den Dienstwagen sofort heraus. Herr Schmidt verweigert dies, weil er die Steuern für den laufenden Monat bereits voll tragen muss.</p>
+<div class="proof solution">
+<p><span class="proof-title"><em>Lösung</em>. </span><strong>Lösung:</strong> Die Widerrufsklausel ist nach neuerer BAG-Rechtsprechung (2025) wirksam, da ein sachlicher Grund (Freistellung nach Kündigung) vorliegt. Herr Schmidt muss das Fahrzeug herausgeben. Allerdings muss der Arbeitgeber aus Gründen des billigen Ermessens (<span class="law-tooltip" data-text="§ 315 Abs. 1 BGB: Soll die Leistung durch einen der Vertragschließenden bestimmt werden, so ist im Zweifel anzunehmen, dass die Bestimmung nach billigem Ermessen zu treffen ist."><strong>§ 315 BGB</strong></span>) in der Regel eine Auslauffrist zum jeweiligen Monatsende gewähren, da die einkommensteuerliche Abrechnung nur monatlich erfolgt und dem Arbeitnehmer sonst eine ungerechtfertigte Steuerlast im laufenden Monat entsteht.</p>
+</div>
+</section>
+<section id="die-arbeitnehmerhaftung-im-schadensfall" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="die-arbeitnehmerhaftung-im-schadensfall">Die Arbeitnehmerhaftung im Schadensfall</h4>
+<p>Ereignet sich ein Unfall mit dem Dienstwagen, unterscheidet die Rechtsprechung strikt nach dem Anlass der Fahrt:</p>
+</section>
+<section id="innerbetrieblicher-schadensausgleich" class="level4 unnumbered unlisted flip-card">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="innerbetrieblicher-schadensausgleich">Innerbetrieblicher Schadensausgleich</h4>
+<p>Eine durch die Rechtsprechung des BAG (vgl. <strong>BAG-Beschluss vom 27.09.1994, GS 1/89</strong>) entwickelte Haftungsbegrenzung bei betrieblich veranlassten Tätigkeiten in analoger Anwendung des <span class="law-tooltip" data-text="§ 254 Abs. 1 BGB: Hat bei der Entstehung des Schadens ein Verschulden des Beschädigten mitgewirkt, so hängt die Verpflichtung zum Ersatz sowie der Umfang des zu leistenden Ersatzes von den Umständen, insbesondere davon ab, inwieweit der Schaden vorwiegend von dem einen oder dem anderen Teil verursacht worden ist."><strong>§ 254 BGB</strong></span> (unter Berücksichtigung der arbeitsvertraglichen Fürsorgepflicht nach <span class="law-tooltip" data-text="§ 241 Abs. 2 BGB: Das Schuldverhältnis kann nach seinem Inhalt jeden Teil zur Rücksicht auf die Rechte, Rechtsgüter und Interessen des anderen Teils verpflichten."><strong>§ 241 Abs. 2 BGB</strong></span>).</p>
+</section>
+<p>Bei <strong>Dienstfahrten</strong> greift die beschränkte Arbeitnehmerhaftung:</p>
+<ul>
+<li>Bei <strong>leichtester Fahrlässigkeit</strong> (z. B. minimaler, alltäglicher Fahrfehler beim Einparken) haftet der Arbeitnehmer gar nicht (vollständiger Haftungsausschluss).</li>
+<li>Bei <strong>mittlerer Fahrlässigkeit</strong> (z. B. kurzzeitige Unaufmerksamkeit) wird der Schaden anteilig geteilt (sog. Quotelung). Da der Arbeitgeber im Rahmen seiner Fürsorgepflicht eine Vollkaskoversicherung abschließen muss, beschränkt sich die Haftung des Arbeitnehmers im Regelfall auf die Höhe der Selbstbeteiligung (meist 300 EUR bis 500 EUR, vgl. <strong>BAG-Urteil vom 28.10.2010, 8 AZR 418/09</strong>).</li>
+<li>Bei <strong>grober Fahrlässigkeit</strong> (z. B. vorsätzliches Überfahren einer roten Ampel) und Vorsatz haftet der Arbeitnehmer grundsätzlich voll, es sei denn, die Schadenssumme steht in einem krassen Missverhältnis zu seinem Gehalt (Existenzgefährdung).</li>
+</ul>
+<p>Auf <strong>Privatfahrten</strong> greift dieses Haftungsprivileg <strong>nicht</strong>. Der Arbeitnehmer haftet für alle selbst verschuldeten Schäden voll nach den allgemeinen deliktsrechtlichen (<span class="law-tooltip" data-text="§ 823 Abs. 1 BGB: Wer vorsätzlich oder fahrlässig das Leben, den Körper, die Gesundheit, die Freiheit, das Eigentum oder ein sonstiges Recht eines anderen widerrechtlich verletzt, ist dem anderen zum Ersatz des daraus entstehenden Schadens verpflichtet."><strong>§ 823 Abs. 1 BGB</strong></span>) und vertraglichen (<span class="law-tooltip" data-text="§ 280 Abs. 1 BGB: Verletzt der Schuldner eine Pflicht aus dem Schuldverhältnis, so kann der Gläubiger Ersatz des hierdurch entstehenden Schadens verlangen. Dies gilt nicht, wenn der Schuldner die Pflichtverletzung nicht zu vertreten hat."><strong>§ 280 Abs. 1 BGB</strong></span>) Vorschriften des BGB. Die Haftung wird jedoch auch hier in der Praxis meist durch die bestehende Vollkaskoversicherung des Arbeitgebers auf die Selbstbeteiligung abgefedert, sofern keine grobe Fahrlässigkeit (z. B. Alkohol am Steuer) vorliegt.</p>
+<p>Der folgende Haftungs-Simulator veranschaulicht die Schadensverteilung zwischen Arbeitgeber und Arbeitnehmer bei Dienst- und Privatfahrten in Abhängigkeit vom Verschuldensgrad:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-05-dienstwagen/widget-schadensausgleich-simulator.html" width="100%" height="480px" style="border:none; overflow:hidden;" scrolling="no">
+</iframe>
+</div>
+<div class="quick-check">
+<p>Ein Angestellter verursacht auf dem Heimweg von einem Kundentermin (Dienstfahrt) durch mittlere Fahrlässigkeit einen Blechschaden am Dienstwagen. Der Arbeitgeber hat eine Vollkaskoversicherung mit 500 EUR Selbstbeteiligung. Für welchen Betrag haftet der Angestellte höchstens?</p>
+<ul>
+<li>Für den gesamten entstandenen Sachschaden am Fahrzeug.</li>
+<li>Überhaupt nicht, da es sich um eine Dienstfahrt handelte und mittlere Fahrlässigkeit vorliegt.</li>
+<li><strong>Maximal bis zur Höhe der vereinbarten Selbstbeteiligung der Vollkaskoversicherung (500 EUR).</strong></li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Erklärung:</strong> Da es sich um eine Dienstfahrt handelt, greifen die Grundsätze des innerbetrieblichen Schadensausgleichs (<span class="law-tooltip" data-text="§ 254 Abs. 1 BGB: Hat bei der Entstehung des Schadens ein Verschulden des Beschädigten mitgewirkt, so hängt die Verpflichtung zum Ersatz sowie der Umfang des zu leistenden Ersatzes von den Umständen ab, insbesondere davon ab, inwieweit der Schaden vorwiegend von dem einen oder dem anderen Teil verursacht worden ist."><strong>§ 254 BGB analog</strong></span>). Bei mittlerer Fahrlässigkeit wird die Haftung des Arbeitnehmers im Regelfall auf die vertraglich vereinbarte Selbstbeteiligung einer üblichen Vollkaskoversicherung (hier 500 EUR) gedeckelt.</p>
+</blockquote>
+</div>
+<hr>
+</section>
+</section>
+<section id="teil-ii-dienstwagennutzung-durch-den-einzelunternehmer-betriebsvermögen-entnahme-wertabgabe" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="teil-ii-dienstwagennutzung-durch-den-einzelunternehmer-betriebsvermögen-entnahme-wertabgabe"><span class="header-section-number">8.2</span> Teil II: Dienstwagennutzung durch den Einzelunternehmer (Betriebsvermögen, Entnahme &amp; Wertabgabe)</h2>
+<p>Befindet sich ein Pkw im Betriebsvermögen eines Einzelunternehmers, ist die private Nutzung ertragsteuerlich als Entnahme (<span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 3 EStG: Entnahmen sind alle Wirtschaftsgüter, die der Steuerpflichtige dem Betrieb für sich, für seinen Haushalt oder für andere betriebsfremde Zwecke im Laufe des Wirtschaftsjahres entnommen hat."><strong>§ 4 Abs. 1 Satz 3 EStG</strong></span>) und umsatzsteuerlich als unentgeltliche Wertabgabe (<span class="law-tooltip" data-text="§ 3 Abs. 9a Nr. 1 UStG: Einer sonstigen Leistung gegen Entgelt gleichgestellt ist die Verwendung eines dem Unternehmen zugeordneten Gegenstands, der zum vollen oder teilweisen Vorsteuerabzug berechtigt hat, durch einen Unternehmer für Zwecke, die außerhalb des Unternehmens liegen, oder für den privaten Bedarf seines Personals..."><strong>§ 3 Abs. 9a Nr. 1 UStG</strong></span>) zu erfassen. Die steuerrechtlichen Systematiken weichen hierbei in wesentlichen Punkten von der Behandlung bei Arbeitnehmern ab.</p>
+<section id="zuordnung-des-fahrzeugs-zum-betriebsvermögen-und-betriebliche-nutzung" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="zuordnung-des-fahrzeugs-zum-betriebsvermögen-und-betriebliche-nutzung"><span class="header-section-number">8.2.1</span> Zuordnung des Fahrzeugs zum Betriebsvermögen und betriebliche Nutzung</h3>
+<p>Bevor eine Bewertung der privaten Nutzung erfolgen kann, muss geklärt werden, ob das Fahrzeug überhaupt dem Betriebsvermögen zuzuordnen ist. Die gesetzliche Grundlage für das Betriebsvermögen bildet der Betriebsvermögensvergleich nach <span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 1 EStG: Gewinn ist der Unterschiedsbetrag zwischen dem Betriebsvermögen am Schluss des Wirtschaftsjahres und dem Betriebsvermögen am Schluss des vorangegangenen Wirtschaftsjahres, vermehrt um den Wert der Entnahmen und vermindert um den Wert der Einlagen."><strong>§ 4 Abs. 1 Satz 1 EStG</strong></span> (ggf. i. V. m. <span class="law-tooltip" data-text="§ 5 Abs. 1 Satz 1 EStG: Gewerbetreibende, die auf Grund gesetzlicher Vorschriften verpflichtet sind, Bücher zu führen und regelmäßig Abschlüsse zu machen, oder die dies ohne eine solche Verpflichtung tun, haben für den Schluss des Wirtschaftsjahres das Betriebsvermögen anzusetzen, das nach den handelsrechtlichen Grundsätzen ordnungsmäßiger Buchführung auszuweisen ist."><strong>§ 5 Abs. 1 Satz 1 EStG</strong></span> für bilanzierende Steuerpflichtige).</p>
+<p>Diese Zuordnung entscheidet darüber, ob Aufwendungen für das Fahrzeug als Betriebsausgaben (<span class="law-tooltip" data-text="§ 4 Abs. 4 EStG: Betriebsausgaben sind die Aufwendungen, die durch den Betrieb veranlasst sind."><strong>§ 4 Abs. 4 EStG</strong></span>) geltend gemacht werden können. Maßgeblich für die Zuordnung ist die tatsächliche betriebliche Nutzung des Pkws im Verhältnis zur Gesamtfahrleistung, deren Kategorien durch die Rechtsprechung und die Finanzverwaltung in <strong>R 4.2 EStR</strong> konkretisiert werden.</p>
+<p>Das Steuerrecht unterscheidet bei beweglichen Wirtschaftsgütern drei Nutzungsstufen, die zu unterschiedlichen Zuordnungspflichten führen:</p>
+<section id="notwendiges-betriebsvermögen" class="level4 unnumbered unlisted flip-card">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="notwendiges-betriebsvermögen">Notwendiges Betriebsvermögen</h4>
+<p>Ein Wirtschaftsgut, das zu mehr als 50 % betrieblich genutzt wird (<strong>R 4.2 Abs. 1 Satz 1 EStR</strong>). Es muss zwingend als Betriebsvermögen bilanziert werden; eine Zuordnung zum Privatvermögen ist ausgeschlossen.</p>
+</section>
+<p>Liegt eine betriebliche Nutzung von mehr als 50 % vor, handelt es sich um notwendiges Betriebsvermögen. In diesem Fall sind sämtliche laufenden Kosten (Treibstoff, Versicherung, Wartung) als Betriebsausgaben (<span class="law-tooltip" data-text="§ 4 Abs. 4 EStG: Betriebsausgaben sind die Aufwendungen, die durch den Betrieb veranlasst sind."><strong>§ 4 Abs. 4 EStG</strong></span>) sowie die Abnutzung als Abschreibung (AfA nach <span class="law-tooltip" data-text="§ 7 Abs. 1 EStG: Bei Wirtschaftsgütern, deren Verwendung oder Nutzung zur Erzielung von Einkünften sich erfahrungsgemäß auf einen Zeitraum von mehr als einem Jahr erstreckt, ist jeweils für ein Jahr der Teil der Anschaffungs- oder Herstellungskosten abzuziehen (AfA)."><strong>§ 7 Abs. 1 EStG</strong></span>) absetzbar. Die private Nutzung wird einkommensteuerlich als Entnahme (<span class="law-tooltip" data-text="§ 4 Abs. 1 Satz 3 EStG: Entnahmen sind alle Wirtschaftsgüter, die der Steuerpflichtige dem Betrieb für sich, für seinen Haushalt oder für andere betriebsfremde Zwecke im Laufe des Wirtschaftsjahres entnommen hat."><strong>§ 4 Abs. 1 Satz 3 EStG</strong></span>) bewertet und nach <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 EStG: Entnahmen sind grundsätzlich mit dem Teilwert anzusetzen. Die private Nutzung eines Kraftfahrzeugs, das zu mehr als 50 Prozent betrieblich genutzt wird, ist für jeden Kalendermonat mit 1 Prozent des inländischen Bruttolistenpreises anzusetzen."><strong>§ 6 Abs. 1 Nr. 4 EStG</strong></span> korrigiert.</p>
+<p>Beträgt die betriebliche Nutzung hingegen zwischen 10 % und 50 %, liegt gewillkürtes Betriebsvermögen vor (<strong>R 4.2 Abs. 9 Satz 1 EStR</strong>). Hier hat der Unternehmer ein Wahlrecht. Er kann den Pkw dem Betriebsvermögen zuordnen und alle Kosten absetzen (wobei die Privatnutzung versteuert wird), oder das Fahrzeug im Privatvermögen belassen.</p>
+<p>Fällt die betriebliche Nutzung unter 10 %, handelt es sich um notwendiges Privatvermögen (<strong>R 4.2 Abs. 1 Satz 4 EStR</strong>). Eine Bilanzierung im Betrieb ist direkt unzulässig.</p>
+<div class="drag-exercise">
+<p>Wird ein Pkw zu mehr als <em>fünfzig Prozent</em> betrieblich genutzt, liegt zwingend <em>notwendiges Betriebsvermögen</em> vor, und die pauschale 1-%-Regelung ist anwendbar. Bei einer betrieblichen Nutzung zwischen zehn und fünfzig Prozent besteht hingegen ein Wahlrecht zur Bildung von <em>gewillkürtem Betriebsvermögen</em> nach R 4.2 Abs. 9 EStR. Beträgt der betriebliche Anteil weniger als zehn Prozent, gehört das Fahrzeug zwingend zum <em>notwendigen Privatvermögen</em>.</p>
+<!-- Distraktoren: Sonderbetriebsvermögen, Umlaufvermögen -->
+</div>
+<p>Um die Zuordnungsgrenzen und deren steuerrechtliche Konsequenzen interaktiv nachzuvollziehen, können Sie im folgenden Simulator den Grad der betrieblichen Nutzung verschieben:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-05-dienstwagen/widget-betriebsvermoegen-simulator.html" width="100%" height="460px" style="border:none; overflow:hidden;" scrolling="no">
+</iframe>
+</div>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Wichtig</span>Zuordnungsgrenzen nach R 4.2 EStR im Überblick
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 28%">
+<col style="width: 22%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Betriebliche Nutzung</th>
+<th>Vermögensart</th>
+<th>Zuordnungswahlrecht</th>
+<th>1-%-Regel (§ 6 Abs. 1 Nr. 4)?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>&gt; 50 %</strong></td>
+<td>Notwendiges Betriebsvermögen</td>
+<td>Nein (Pflicht-BV)</td>
+<td><strong>Ja</strong> (Standard) oder Fahrtenbuch</td>
+</tr>
+<tr class="even">
+<td><strong>10 % bis 50 %</strong></td>
+<td>Gewillkürtes Betriebsvermögen</td>
+<td><strong>Ja</strong> (BV oder PV)</td>
+<td><strong>Nein</strong> (nur tats. Kosten / Schätzung)</td>
+</tr>
+<tr class="odd">
+<td><strong>&lt; 10 %</strong></td>
+<td>Notwendiges Privatvermögen</td>
+<td>Nein (Pflicht-PV)</td>
+<td><strong>Nein</strong> (nur 0,30 €/km betriebl. Fahrt)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>Für die Zuordnung muss der Unternehmer die tatsächliche Nutzung glaubhaft machen. Ein formelles Fahrtenbuch ist für diese Zuordnungsentscheidung zwar nicht zwingend vorgeschrieben, doch verlangt die Finanzverwaltung aussagekräftige Belege (vgl. <strong>H 4.2 Abs. 3 EStH „Glaubhaftmachung“</strong> und <strong>BFH-Urteil vom 21.08.2012, VIII R 11/11</strong>), es sei denn, die betriebliche Nutzung über 50 % ergibt sich zweifelsfrei aus der Art der Tätigkeit (z. B. bei Vertretern oder Taxiunternehmern).</p>
+<div class="quick-check">
+<p>Ein Steuerberater nutzt seinen neuen Pkw zu 45 % für Mandantenbesuche und Fahrten zur Kanzlei, die restlichen 55 % entfallen auf private Fahrten. Welche Zuordnung ist zulässig?</p>
+<ul>
+<li>Es liegt notwendiges Betriebsvermögen vor, da die betriebliche Nutzung über 10 % liegt.</li>
+<li><strong>Es besteht ein Wahlrecht zur Zuordnung als gewillkürtes Betriebsvermögen, da die betriebliche Nutzung zwischen 10 % und 50 % liegt.</strong></li>
+<li>Das Fahrzeug muss zwingend im Privatvermögen verbleiben, da die private Nutzung überwiegt.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Erklärung:</strong> Nach <strong>R 4.2 Abs. 9 Satz 1 EStR</strong> können Wirtschaftsgüter, die zwischen 10 % und 50 % betrieblich genutzt werden, als gewillkürtes Betriebsvermögen zugeordnet werden. Erst ab einer betrieblichen Nutzung von mehr als 50 % liegt zwingend notwendiges Betriebsvermögen vor (<strong>R 4.2 Abs. 1 Satz 1 EStR</strong>).</p>
+</blockquote>
+</div>
+</section>
+<section id="ertragsteuerliche-behandlung-entnahme" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="ertragsteuerliche-behandlung-entnahme"><span class="header-section-number">8.2.2</span> Ertragsteuerliche Behandlung (Entnahme)</h3>
+<p>Die Bewertung der privaten Nutzung (Entnahme) hängt zwingend von der Zuordnungsart des Pkws ab. Ist das Fahrzeug dem notwendigen Betriebsvermögen zuzuordnen (betriebliche Nutzung über 50 % gemäß <strong>R 4.2 Abs. 1 Satz 1 EStR</strong>), gilt für die Ermittlung des Entnahmewerts standardmäßig die pauschale 1%-Regelung nach <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 EStG: Die private Nutzung eines Kraftfahrzeugs, das zu mehr als 50 Prozent betrieblich genutzt wird, ist für jeden Kalendermonat mit 1 Prozent des inländischen Bruttolistenpreises im Zeitpunkt der Erstzulassung zuzüglich der Kosten für Sonderausstattung einschließlich Umsatzsteuer anzusetzen."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 EStG</strong></span>.</p>
+<ul>
+<li><strong>Pauschale 1%-Regelung:</strong> Der monatliche Entnahmewert beträgt 1 % des inländischen Bruttolistenpreises im Zeitpunkt der Erstzulassung (abgerundet auf volle 100 EUR) zuzüglich Sonderausstattung und Umsatzsteuer.</li>
+<li><strong>Fahrten Wohnung–Betriebsstätte:</strong> Die Fahrten zwischen Wohnung und erster Betriebsstätte (ortsfeste Einrichtung &gt; 48 Monate; ein häusliches Arbeitszimmer ist <strong>keine</strong> Betriebsstätte!) erhöhen den Entnahmewert nach <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 Halbsatz 2 EStG: Der pauschale Nutzungswert erhöht sich um 0,03 Prozent des Bruttolistenpreises je Kalendermonat für jeden Entfernungskilometer zwischen Wohnung und Betriebsstätte, wenn das Fahrzeug für solche Fahrten genutzt wird."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 Halbsatz 2 EStG</strong></span> zwingend um monatlich <strong>0,03 %</strong> des Bruttolistenpreises pro Entfernungskilometer (<em>wichtiger Unterschied zu Teil I:</em> die 0,002-%-Einzelbewertung gilt <strong>nur für Arbeitnehmer</strong>, nicht für Einzelunternehmer!). Die Aufwendungen für diese Fahrten sind nach <span class="law-tooltip" data-text="§ 4 Abs. 5 Satz 1 Nr. 6 EStG i.V.m. § 9 Abs. 1 Satz 3 Nr. 4 EStG: Aufwendungen für Fahrten zwischen Wohnung und Betriebsstätte sind nicht abzugsfähig, soweit sie die gesetzliche Entfernungspauschale von einheitlich 0,38 EUR ab dem 1. Entfernungskilometer übersteigen."><strong>§ 4 Abs. 5 Satz 1 Nr. 6 EStG</strong> i. V. m. <strong>§ 9 Abs. 1 Satz 3 Nr. 4 EStG</strong></span> nur in Höhe der Entfernungspauschale (0,38 €/km ab 1. km) als Betriebsausgaben abziehbar.</li>
+<li><strong>Fahrtenbuchmethode:</strong> Alternativ kann die Entnahme nach <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 3 EStG: Die tatsächlichen Aufwendungen für das Kraftfahrzeug sind durch Belege und das Verhältnis der privaten Fahrten zu den übrigen Fahrten durch ein ordnungsgemäßes Fahrtenbuch nachzuweisen."><strong>§ 6 Abs. 1 Nr. 4 Satz 3 EStG</strong></span> durch Nachweis der tatsächlichen Kosten anteilig nach den gefahrenen Kilometern ermittelt werden (bei E-Autos Viertelung, bei PHEV Halbierung von AfA/Leasingraten). Auch wer ein Fahrtenbuch führt, darf am Jahresende die 1-%-Regel wählen, wenn diese günstiger ist.</li>
+<li><strong>Ertragsteuerliche Kostendeckelung inkl. R 4.12 Abs. 1 S. 2 EStR:</strong> Übersteigen die pauschal ermittelte 1-%-Entnahme und der 0,03-%-Wegezuschlag die tatsächlichen Gesamtkosten des Fahrzeugs, wird der Brutto-Nutzungswert auf die tatsächlichen Gesamtkosten begrenzt (<strong>BMF vom 18.11.2009</strong>). <strong>Wichtige Feinheit nach R 4.12 Abs. 1 Satz 2 EStR:</strong> Dem Unternehmer muss die <strong>Entfernungspauschale stets ungekürzt</strong> als Netto-Betriebsausgabe verbleiben — die steuerliche Gewinnerhöhung wird daher auf <strong><code>tatsächliche Gesamtkosten − Entfernungspauschale</code></strong> begrenzt! Bei der Fahrtenbuchmethode gibt es keine Kostendeckelung.</li>
+</ul>
+<p>Bei gewillkürtem Betriebsvermögen (betriebliche Nutzung zwischen 10 % und 50 % gemäß <strong>R 4.2 Abs. 9 Satz 1 EStR</strong>) ist die Anwendung der pauschalen 1%-Regelung gesetzlich ausgeschlossen (<span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 EStG: Die 1-%-Regelung gilt ausschließlich für Kraftfahrzeuge, die zu mehr als 50 % betrieblich genutzt werden (notwendiges Betriebsvermögen)."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 EStG</strong></span>). In diesem Fall muss der private Entnahmewert nach <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 1 EStG: Entnahmen sind mit dem Teilwert anzusetzen; bei privater Pkw-Nutzung im gewillkürten Betriebsvermögen entspricht dies den anteiligen tatsächlichen Gesamtkosten."><strong>§ 6 Abs. 1 Nr. 4 Satz 1 EStG</strong></span> zwingend anhand der <strong>tatsächlichen anteiligen Gesamtkosten</strong> (ordnungsgemäßes Fahrtenbuch oder sachgerechte Schätzung) ermittelt werden. <em>(Nur wenn der Pkw stattdessen im Privatvermögen belassen wird, können die betrieblichen Fahrten als Nutzungseinlage pauschal mit 0,30 EUR/km angesetzt werden.)</em></p>
+<section id="nutzungsentnahme-4-abs.-1-satz-3-estg" class="level4 unnumbered unlisted flip-card">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="nutzungsentnahme-4-abs.-1-satz-3-estg">Nutzungsentnahme (§ 4 Abs. 1 Satz 3 EStG)</h4>
+<p>Die private Nutzung eines betrieblichen Wirtschaftsguts durch den Einzelunternehmer stellt eine Entnahme dar, die den Gewinn erhöht und ertragsteuerlich nach den Vorgaben des <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 EStG: Entnahmen sind grundsätzlich mit dem Teilwert anzusetzen. Die private Nutzung eines Kraftfahrzeugs, das zu mehr als 50 Prozent betrieblich genutzt wird, ist für jeden Kalendermonat mit 1 Prozent des inländischen Bruttolistenpreises anzusetzen."><strong>§ 6 Abs. 1 Nr. 4 EStG</strong></span> zu bewerten ist.</p>
+</section>
+<div class="drag-exercise">
+<p>Wird das Fahrzeug als <em>gewillkürtes Betriebsvermögen</em> qualifiziert, ist die Anwendung der <em>pauschalen Ein-Prozent-Regelung</em> nach § 6 Abs. 1 Nr. 4 Satz 2 EStG gesetzlich ausgeschlossen. Der private Entnahmewert muss in diesem Fall anhand der tatsächlichen Fahrzeugkosten geschätzt oder durch ein ordnungsgemäßes <em>Fahrtenbuch</em> nachgewiesen werden. Die Aufwendungen für Fahrten zwischen Wohnung und Betriebsstätte sind gemäß § 4 Abs. 5 Satz 1 Nr. 6 EStG nur bis zur Höhe der <em>Entfernungspauschale</em> als Betriebsausgaben abziehbar.</p>
+<!-- Distraktoren: Kostendeckelung, Mindestbemessungsgrundlage -->
+</div>
+</section>
+<section id="umsatzsteuerliche-behandlung-unentgeltliche-wertabgabe" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="umsatzsteuerliche-behandlung-unentgeltliche-wertabgabe"><span class="header-section-number">8.2.3</span> Umsatzsteuerliche Behandlung (unentgeltliche Wertabgabe)</h3>
+<p>Umsatzsteuerlich stellt die private Nutzung eines dem Unternehmen vollständig zugeordneten Fahrzeugs eine steuerbare und steuerpflichtige <strong>unentgeltliche Wertabgabe</strong> im Sinne des <span class="law-tooltip" data-text="§ 3 Abs. 9a Nr. 1 UStG: Einer sonstigen Leistung gegen Entgelt gleichgestellt ist die Verwendung eines dem Unternehmen zugeordneten Gegenstands, der zum vollen oder teilweisen Vorsteuerabzug berechtigt hat, durch einen Unternehmer für Zwecke, die außerhalb des Unternehmens liegen, oder für den privaten Bedarf seines Personals..."><strong>§ 3 Abs. 9a Nr. 1 UStG</strong></span> dar, sofern für das Fahrzeug ein voller oder teilweiser Vorsteuerabzug bei der Anschaffung oder bei den laufenden Unterhaltskosten möglich war.</p>
+<section id="regelbesteuerung-die-5-kombinationsvarianten-est-vs.-ust-80--vereinfachung" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="regelbesteuerung-die-5-kombinationsvarianten-est-vs.-ust-80--vereinfachung">Regelbesteuerung: Die 5 Kombinationsvarianten (ESt vs.&nbsp;USt) &amp; 80-%-Vereinfachung</h4>
+<p>Nutzt ein Unternehmer seinen Pkw überwiegend (&gt; 50 %) betrieblich, ergeben sich für Einkommensteuer und Umsatzsteuer <strong>fünf klar abgrenzbare Kombinationsvarianten</strong> (inkl. Kleinunternehmer nach <span class="law-tooltip" data-text="§ 19 UStG: Kleinunternehmerregelung — kein Umsatzsteuerausweis und kein Vorsteuerabzug; folglich keine Umsatzsteuer auf die private Pkw-Nutzung."><strong>§ 19 UStG</strong></span> bzw. steuerfreie Umsätze nach <span class="law-tooltip" data-text="§ 4 Nr. 8–28 UStG: Steuerbefreiungen ohne Vorsteuerabzug (z. B. Heilbehandlungen von Ärzten nach Nr. 14, Versicherungsvermittler nach Nr. 11) — mangels Vorsteuerabzugs entsteht keine unentgeltliche Wertabgabe nach § 3 Abs. 9a Nr. 1 UStG."><strong>§ 4 Nr. 8–28 UStG</strong></span> ohne Vorsteuerabzug):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 32%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variante</th>
+<th style="text-align: left;">Einkommensteuer</th>
+<th style="text-align: left;">Umsatzsteuer</th>
+<th style="text-align: left;">Buchung SKR 03 / SKR 04</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Variante&nbsp;1</strong></td>
+<td style="text-align: left;">Fahrtenbuch</td>
+<td style="text-align: left;"><strong>Keine USt</strong> (kein Vorsteuerabzug)</td>
+<td style="text-align: left;"><code>1880/2130 an 8924/4639</code> (100 % ohne USt)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Variante&nbsp;2</strong></td>
+<td style="text-align: left;">1-%-Methode</td>
+<td style="text-align: left;"><strong>Keine USt</strong> (kein Vorsteuerabzug)</td>
+<td style="text-align: left;"><code>1880/2130 an 8924/4639</code> (100 % ohne USt)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Variante&nbsp;3</strong></td>
+<td style="text-align: left;">Fahrtenbuch</td>
+<td style="text-align: left;">Fahrtenbuch (nur VSt-Kosten × Privat-%)</td>
+<td style="text-align: left;"><code>1880/2130</code> an <code>8921/4645</code> (+ <code>1776/3806</code>) &amp; <code>8924/4639</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Variante&nbsp;4</strong></td>
+<td style="text-align: left;">1-%-Methode</td>
+<td style="text-align: left;">1-%-Methode (<strong>80 %</strong> USt-BMG, 20 % frei)</td>
+<td style="text-align: left;"><code>1880/2130</code> an <code>8921/4645</code> (80 %) &amp; <code>8924/4639</code> (20 %)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Variante&nbsp;5</strong></td>
+<td style="text-align: left;">1-%-Methode</td>
+<td style="text-align: left;"><strong>Freiwillige sachgerechte Schätzung</strong></td>
+<td style="text-align: left;"><code>1880/2130</code> an <code>8921/4645</code> (Schätz-VSt-Anteil) &amp; <code>8924/4639</code> (Rest)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Praxis-Tipp zu Variante 5:</strong> Auch <strong>ohne</strong> Kostendeckelung darf ein Unternehmer ertragsteuerlich die 1-%-Regel anwenden und umsatzsteuerlich freiwillig eine <strong>sachgerechte Schätzung</strong> der vorsteuerbelasteten Kosten wählen (z. B. 30 % anhand repräsentativer Aufzeichnungen), wenn dies günstiger ist als 80 % des 1-%-Werts (bei &gt; 50 % betrieblicher Nutzung liegt die Privatnutzung zwangsläufig bei maximal 49 %!).</p>
+<p>Für die reguläre Ermittlung der umsatzsteuerlichen Bemessungsgrundlage gelten beim Einzelunternehmer vier zentrale Grundsätze:</p>
+<ul>
+<li><strong>1%-Vereinfachungsregelung als Mindestbemessungsgrundlage:</strong> Für Zwecke der Umsatzsteuer kann zur Ermittlung der Bemessungsgrundlage aus Vereinfachungsgründen an den einkommensteuerlichen Nutzungswert (1%-Regelung) angeknüpft werden (<strong>Abschnitt 15.23 Abs. 5 Satz 1 UStAE</strong> / <strong>BMF-Schreiben vom 05.06.2014</strong>). Der 1%-Wert gilt hierbei als <strong>Nettowert</strong> (anders als beim Arbeitnehmer, wo er als Bruttowert gilt).</li>
+<li><strong>Pauschaler Abschlag von 20 %:</strong> Da in den Pkw-Gesamtkosten auch Aufwendungen enthalten sind, die nicht mit Vorsteuer belastet waren (z. B. Kfz-Steuer, Versicherung, Zinsen), gewährt die Finanzverwaltung einen pauschalen Abschlag von 20 %. Die umsatzsteuerliche Bemessungsgrundlage beträgt somit <strong>80 %</strong> des einkommensteuerlichen 1%-Werts. Darauf sind 19 % Umsatzsteuer abzuführen.</li>
+<li><strong>Keine Umsatzsteuer auf Wegezeiten:</strong> Die Fahrten zwischen Wohnung und Betriebsstätte unterliegen beim Einzelunternehmer <strong>nicht</strong> der Umsatzsteuer. Sie sind der unternehmerischen Sphäre zuzuordnen und stellen keine private Nutzung dar.</li>
+<li><strong>Ausschluss von Elektro-Vergünstigungen:</strong> Die ertragsteuerlichen Abschläge bei Elektrofahrzeugen (0,25 % und 0,5 %) sind bei der Umsatzbesteuerung ausdrücklich <strong>nicht anwendbar</strong> (gemäß <strong>Abschnitt 15.23 Abs. 5 Nr. 1 Buchst. a Satz 3</strong> für die 1-%-Regel bzw. <strong>Nr. 2 Satz 2 UStAE</strong> für die Fahrtenbuchmethode). Die Bemessungsgrundlage berechnet sich stets vom vollen Bruttolistenpreis bzw. den ungekürzten vorsteuerbelasteten Kosten.</li>
+</ul>
+</section>
+<section id="die-umsatzsteuerliche-kostendeckelung" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="die-umsatzsteuerliche-kostendeckelung">Die umsatzsteuerliche Kostendeckelung</h4>
+<p>Ein gravierender Systembruch liegt beim Zusammentreffen von einkommensteuerlicher Kostendeckelung und Umsatzsteuer vor. Umsatzsteuerlich gibt es <strong>keine gesetzliche pauschale Kostendeckelung</strong>.</p>
+<p>Greift die ertragsteuerliche Kostendeckelung, weil der 1%-Wert die tatsächlichen Gesamtkosten übersteigt, entfällt die 80%-Vereinfachungsregelung für die Umsatzsteuer. Die umsatzsteuerliche Bemessungsgrundlage der unentgeltlichen Wertabgabe muss stattdessen nach <span class="law-tooltip" data-text="§ 10 Abs. 4 Satz 1 Nr. 2 UStG: Der Umsatz wird bemessen bei sonstigen Leistungen im Sinne des § 3 Abs. 9a nach den bei der Ausführung dieser Umsätze entstandenen Ausgaben, soweit sie zum Vorsteuerabzug berechtigt haben."><strong>§ 10 Abs. 4 Satz 1 Nr. 2 UStG</strong></span> durch eine <strong>sachgerechte Schätzung</strong> auf Basis der tatsächlichen, vorsteuerbelasteten Kosten ermittelt werden:</p>
+<ol type="1">
+<li><strong>Ermittlung der vorsteuerbelasteten Nettokosten (inkl. § 15a UStG):</strong> Maßgeblich sind die <strong>tatsächlichen laufenden Nettokosten mit Vorsteuerabzug</strong> (also ohne nicht vorsteuerbelastete Kosten wie Kfz-Steuer, Versicherung, Zinsen oder steuerfreie Garagenmieten) zuzüglich in den Jahren 1–5 <strong>1/5 der vorsteuerbelasteten Netto-Anschaffungskosten</strong> (<span class="law-tooltip" data-text="§ 10 Abs. 4 Satz 1 Nr. 2 Satz 2 i.V.m. § 15a UStG: Anschaffungskosten ab 500 EUR, die zum Vorsteuerabzug berechtigt haben, sind für die USt-Bemessungsgrundlage gleichmäßig auf den 5-jährigen Berichtigungszeitraum des § 15a UStG (20 % p.a.) zu verteilen; ab dem 6. Jahr beträgt der Ansatz 0 EUR."><strong>§ 10 Abs. 4 Satz 1 Nr. 2 Satz 2 i. V. m. § 15a UStG</strong></span>). Die gezahlte Vorsteuer gehört bei Regelbesteuerern <em>nicht</em> in die Bemessungsgrundlage (keine Umsatzsteuer auf Umsatzsteuer!).</li>
+<li><strong>Aufteilung nach Nutzungsverhältnis:</strong> Die verbleibenden vorsteuerbelasteten Kosten werden mit dem prozentualen privaten Nutzungsanteil multipliziert (z. B. ermittelt aus einem nicht ordnungsgemäßen Fahrtenbuch oder Aufzeichnungen über einen repräsentativen Zeitraum).</li>
+<li><strong>Berechnung:</strong> Der sich ergebende Betrag stellt die umsatzsteuerliche Netto-Bemessungsgrundlage dar, auf die 19 % Umsatzsteuer fällig werden. Die einkommensteuerlich nicht abziehbaren Kosten für Fahrten Wohnung–Betriebsstätte bleiben umsatzsteuerlich außer Ansatz.</li>
+</ol>
+</section>
+<section id="der-vermeintliche-logische-bruch-est-1--regel-50-betrieblich-vs.-ust-schätzung-5050" class="level4 unnumbered unlisted">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="der-vermeintliche-logische-bruch-est-1--regel-50-betrieblich-vs.-ust-schätzung-5050">Der vermeintliche logische Bruch: ESt-1-%-Regel (&gt; 50 % betrieblich) vs.&nbsp;USt-Schätzung (50:50)</h4>
+<p>In der Steuerpraxis und Klausurvorbereitung stößt die Kombination aus <strong>einkommensteuerlicher 1-%-Regelung</strong> (<span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 EStG: Die private Nutzung eines Kraftfahrzeugs, das zu mehr als 50 Prozent betrieblich genutzt wird, ist für jeden Kalendermonat mit 1 Prozent des inländischen Bruttolistenpreises anzusetzen."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 EStG</strong></span>) und <strong>umsatzsteuerlicher Schätzung</strong> (<span class="law-tooltip" data-text="§ 10 Abs. 4 Satz 1 Nr. 2 UStG: Bei unentgeltlichen Wertabgaben nach § 3 Abs. 9a Nr. 1 UStG bemisst sich der Umsatz nach den bei der Ausführung entstandenen vorsteuerbelasteten Ausgaben."><strong>§ 10 Abs. 4 Satz 1 Nr. 2 UStG</strong></span> i. V. m. <strong>Abschn. 15.23 Abs. 5 Nr. 3 UStAE</strong>) häufig auf scheinbare Widersprüche. Einerseits verlangt der Wortlaut des <strong>Abschn. 15.23 Abs. 5 Nr. 3 UStAE</strong>, dass der Unternehmer <em>„die 1-%-Regelung (Nummer 1) nicht anwendet“</em>; andererseits greift ohne weitere Nachweise umsatzsteuerlich die pauschale Auffangschätzung von <strong>mindestens 50 % Privatnutzung (50:50)</strong> — obwohl die einkommensteuerliche 1-%-Regelung zwingend <strong>mehr als 50 % betriebliche Nutzung</strong> (also maximal 49,99 % privat) voraussetzt.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Wichtig</span>Zentrale dogmatische Auflösung: Warum ESt-1-%-Regel und 50:50-USt-Schätzung dennoch nebeneinander möglich sind
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Der vermeintliche logische Bruch besteht auf zwei getrennten Ebenen, die sich durch Rechtsprechung (<strong>BFH vom 19.05.2010, XI R 32/08</strong>) und Verwaltungspraxis (<strong>BMF vom 18.11.2009</strong>) sauber auflösen lassen:</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-top: 1.2rem;">
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #6366f1; border-radius: 8px; padding: 1.25rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.6rem; margin-bottom: 0.9rem;">
+<p><strong style="color: #1e293b; font-size: 1.02rem;">⚖️ Ebene 1: Wortlaut des UStAE</strong> <span style="background: #eef2ff; color: #4f46e5; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 9999px;">BFH XI R 32/08</span></p>
+</div>
+<p><strong>Scheinbarer Bruch:</strong> Abschn. 15.23 Abs. 5 Nr. 3 UStAE erlaubt die Schätzung nur, wenn der Unternehmer <em>„die 1-%-Regelung (Nummer 1) nicht anwendet“</em>.</p>
+<p><strong>Lösung:</strong> Nach dem <strong>BFH-Urteil vom 19.05.2010 (Az. XI R 32/08)</strong> sind Einkommensteuer und Umsatzsteuer bei der Pkw-Besteuerung vollständig getrennt zu betrachten. Der Klammerverweis <em>(Nummer 1)</em> bezieht sich ausschließlich auf die <strong>umsatzsteuerliche</strong> Wahl der 1-%-Vereinfachung (Abschn. 15.23 Abs. 5 Nr. 1 UStAE). Der Unternehmer darf daher in der ESt die 1-%-Regelung nach <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 EStG: Ertragsteuerliche 1-%-Regelung bei über 50 % betrieblicher Nutzung."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 EStG</strong></span> anwenden und gleichzeitig für die USt auf die 80-%-Pauschale verzichten und schätzen (<strong>Variante 5</strong>).</p>
+</div>
+<div style="background: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #0284c7; border-radius: 8px; padding: 1.25rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04);">
+<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; padding-bottom: 0.6rem; margin-bottom: 0.9rem;">
+<p><strong style="color: #1e293b; font-size: 1.02rem;">📊 Ebene 2: 50-%-Tatsachenkonflikt</strong> <span style="background: #f0f9ff; color: #0284c7; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 9999px;">Praxis &amp; 3 Monate</span></p>
+</div>
+<p><strong>Echter Bruch:</strong> ESt fordert <strong>&gt; 50 % betrieblich</strong> (höchstens 49,99 % privat), während die USt-Auffangschätzung ohne Nachweise <strong>mindestens 50 % privat</strong> (50:50) ansetzt.</p>
+<p><strong>Lösung über zwei Wege:</strong></p>
+<ol type="1">
+<li><strong>Pragmatische Duldung (50:50):</strong> Finanzämter beanstanden den 50:50-Ansatz neben der ESt-1-%-Regel regelmäßig nicht, weil 50 % privat der vom UStAE selbst vorgegebene Mindest-Auffangwert ist — der Unternehmer versteuert damit umsatzsteuerlich sogar leicht <em>mehr</em> als bei 49 %.</li>
+<li><strong>Saubere Auflösung (empfohlen — 3-Monats-Aufzeichnung):</strong> Formlose Dokumentation der betrieblichen Fahrten über <strong>3 repräsentative Monate</strong> (Terminkalender, Reisekostenbelege, einfache Fahrtenliste; <strong>BMF vom 18.11.2009</strong>). Bei z. B. <strong>60 % betrieblich / 40 % privat</strong> ist die ESt-1-%-Regel zweifelsfrei gedeckt und die USt sinkt widerspruchsfrei auf 40 %.</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+<details><summary>💡 Deep Dive: Zahlenvergleich — 50:50-Auffangschätzung vs.&nbsp;3-Monats-Aufzeichnung (Fall Markus Lindner)</summary>
+<p>Einzelunternehmer Markus Lindner nutzt seinen bereits vollständig abgeschriebenen Firmen-Pkw (Verbrenner, BLP 50.000 EUR, ab 7. Nutzungsjahr, AfA und <span class="law-tooltip" data-text="§ 15a UStG: 5-jähriger Berichtigungszeitraum für bewegliche Wirtschaftsgüter; ab Jahr 6 beträgt der USt-AfA-Anteil 0 EUR."><strong>§ 15a UStG</strong></span> = 0 EUR; keine Fahrten Wohnung–Betriebsstätte) überwiegend betrieblich, führt aber kein ordnungsgemäßes Fahrtenbuch. Die laufenden Jahreskosten betragen <strong>5.600,00 EUR</strong>, davon <strong>4.200,00 EUR netto mit Vorsteuerabzug</strong> und <strong>1.400,00 EUR ohne Vorsteuer</strong> (Versicherung, Kfz-Steuer).</p>
+<ol type="1">
+<li><p><strong>Einkommensteuer (1-%-Regelung mit Kostendeckelung):</strong><br>
+Der pauschale 1-%-Jahreswert (<span class="math inline">\(50\,000 \times 1\,\% \times 12 = 6\,000{,}00\ \text{EUR}\)</span>) übersteigt die Gesamtkosten von 5.600,00 EUR. Die ertragsteuerliche Entnahme wird daher auf <strong>100 % der Gesamtkosten = 5.600,00 EUR</strong> gedeckelt (BMF 18.11.2009).</p></li>
+<li><p><strong>Umsatzsteuer — Vergleich der beiden Schätzungswege (<span class="law-tooltip" data-text="§ 10 Abs. 4 Satz 1 Nr. 2 UStG: Bemessungsgrundlage bei unentgeltlichen Wertabgaben sind die entstandenen vorsteuerbelasteten Ausgaben."><strong>§ 10 Abs. 4 Satz 1 Nr. 2 UStG</strong></span>):</strong></p>
+<ul>
+<li><strong>Weg 1 — Ohne Nachweise (50:50-Auffangschätzung, pragmatisch geduldet):</strong> <span class="math display">\[\text{USt-BMG (Kto. 8921)} = 4\,200{,}00 \cdot 50\,\% = 2\,100{,}00\ \text{EUR} \implies \text{USt (19 \%)} = \mathbf{399{,}00\ \text{EUR}}\]</span> Der umsatzsteuerfreie Entnahmeteil auf Konto <code>8924</code> beträgt <span class="math inline">\(5\,600{,}00 - 2\,100{,}00 = \mathbf{3\,500{,}00\ \text{EUR}}\)</span>.</li>
+<li><strong>Weg 2 — Mit formloser 3-Monats-Aufzeichnung (60 % betrieblich / 40 % privat, widerspruchsfrei):</strong> <span class="math display">\[\text{USt-BMG (Kto. 8921)} = 4\,200{,}00 \cdot 40\,\% = 1\,680{,}00\ \text{EUR} \implies \text{USt (19 \%)} = \mathbf{319{,}20\ \text{EUR}}\]</span> Der umsatzsteuerfreie Entnahmeteil auf Konto <code>8924</code> beträgt <span class="math inline">\(5\,600{,}00 - 1\,680{,}00 = \mathbf{3\,920{,}00\ \text{EUR}}\)</span>.</li>
+</ul></li>
+</ol>
+<p><strong>Ergebnis:</strong> Schon eine einfache 3-Monats-Aufzeichnung beseitigt den 50-%-Widerspruch zwischen ESt und USt vollständig und spart Markus Lindner zusätzlich <strong>79,80 EUR Umsatzsteuer pro Jahr</strong> (<span class="math inline">\(399{,}00 - 319{,}20\ \text{EUR}\)</span>).</p>
+</details>
+<div class="quick-check">
+<p>Ein Einzelunternehmer wendet die 1%-Regelung an. Der Pkw (Listenpreis 60.000 EUR) ist notwendiges Betriebsvermögen. Wegezeiten gibt es nicht. Wie hoch ist die monatliche umsatzsteuerliche Bemessungsgrundlage und die fällige Umsatzsteuer?</p>
+<ul>
+<li>600,00 EUR Bemessungsgrundlage und 114,00 EUR Umsatzsteuer (da der 1%-Wert voll steuerpflichtig ist).</li>
+<li><strong>480,00 EUR Bemessungsgrundlage und 91,20 EUR Umsatzsteuer (unter Berücksichtigung des 20 %-Abschlags für nicht vorsteuerbelastete Kosten).</strong></li>
+<li>403,36 EUR Bemessungsgrundlage und 76,64 EUR Umsatzsteuer (da 600 EUR als Bruttowert gelten).</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Erklärung:</strong> Der ertragsteuerliche Nutzungswert beträgt monatlich 600 EUR (1 % von 60.000 EUR). Nach <strong>Abschnitt 15.23 Abs. 5 UStAE</strong> beträgt der steuerpflichtige Anteil 80 % (20 % Abschlag für Versicherungen/Steuern), also 480 EUR Bemessungsgrundlage. Die Umsatzsteuer beträgt 19 % von 480 EUR = 91,20 EUR. Beim Einzelunternehmer gilt der Wert als Nettobetrag.</p>
+</blockquote>
+</div>
+</section>
+</section>
+<section id="kontierung-und-buchungssätze-beim-einzelunternehmer-skr-03" class="level3" data-number="8.2.4">
+<h3 data-number="8.2.4" class="anchored" data-anchor-id="kontierung-und-buchungssätze-beim-einzelunternehmer-skr-03"><span class="header-section-number">8.2.4</span> Kontierung und Buchungssätze beim Einzelunternehmer (SKR 03)</h3>
+<p>Für Einzelunternehmer stellt die Pkw-Nutzung keine Gehaltsleistung, sondern eine <strong>Entnahme</strong> dar. Die Buchung erfolgt über das Privatkonto an die entsprechenden Ertragskonten für Sachbezüge bzw. unentgeltliche Wertabgaben:</p>
+<ul>
+<li><strong>Verbuchung der privaten Nutzung (1%-Methode):</strong>
+<ul>
+<li><strong>SKR 03:</strong> <code>1880 (Unentgeltliche Wertabgaben) an 8921 (Verwendung von Gegenständen f. Zwecke außerhalb d. Unternehmens 19% USt)</code> [in Höhe der Netto-Bemessungsgrundlage, USt wird vom System berechnet] und <code>1880 (Unentgeltliche Wertabgaben) an 8924 (Verwendung von Gegenständen f. Zwecke außerhalb d. Unternehmens ohne USt)</code> [in Höhe des 20%-Abschlags]</li>
+</ul></li>
+<li><strong>Verbuchung der Wegezeiten Wohnung–Betriebsstätte:</strong> Die Wegezeiten mindern als nicht abziehbare Betriebsausgaben den gewinnmindernden Aufwand.
+<ul>
+<li><strong>SKR 03:</strong> <code>4680 (Nicht abziehbare Betriebsausgaben) an 4685 (Nicht abziehbare Betriebsausgaben Fahrten Wohnung/Betriebsstätte, Hinzurechnung)</code></li>
+</ul></li>
+</ul>
+<p>Um die konkreten Buchungswege und die Verteilung der Beträge auf die verschiedenen T-Konten nachzuvollziehen, können Sie die Buchungen im Kontenrahmen SKR 03 im folgenden T-Konten-Visualisierer interaktiv simulieren:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-05-dienstwagen/widget-t-konten-einzelunternehmer.html" width="100%" height="740px" style="border:none; overflow:hidden;" scrolling="no">
+</iframe>
+</div>
+<section id="case-einzelunternehmer-dr.-berger" class="level4 unnumbered unlisted case-study">
+<h4 class="unnumbered unlisted anchored" data-anchor-id="case-einzelunternehmer-dr.-berger">Case: Einzelunternehmer Dr.&nbsp;Berger</h4>
+<p>Der Einzelunternehmer Dr.&nbsp;Berger nutzt einen betrieblichen Pkw (inländischer Bruttolistenpreis: 80.000 EUR, Anschaffung mit Vorsteuerabzug) für private Zwecke. Fahrten Wohnung–Betriebsstätte gibt es nicht.</p>
+<p><strong>Szenario A: Standardfall (1%-Methode, laufende Abschreibung / keine Kostendeckelung)</strong> Ertragsteuerlich ergibt sich ein monatlicher Entnahmebetrag von 800,00 EUR (<span class="math inline">\(80\,000 \cdot 1\,\%\)</span>). Umsatzsteuerlich greift das Vereinfachungsverfahren (<strong>Abschn. 15.23 Abs. 5 Nr. 1 Buchst. a UStAE</strong>): Die Bemessungsgrundlage wird um pauschal 20 % gekürzt und beträgt 80 % von 800,00 EUR = <strong>640,00 EUR</strong>; darauf entfallen 19 % Umsatzsteuer = <strong>121,60 EUR</strong>.</p>
+<p>Monatlicher Buchungssatz (SKR 03, Soll = Haben = 921,60 EUR):</p>
+<ul>
+<li><strong>Soll:</strong> <code>1880 (Unentgeltliche Wertabgaben)</code>: <strong>921,60 EUR</strong></li>
+<li><strong>an Haben:</strong> <code>8921 (Verwendung v. Gegenständen 19% USt)</code>: <strong>640,00 EUR</strong> <em>(80 % USt-pflichtig)</em></li>
+<li><strong>an Haben:</strong> <code>1776 (Umsatzsteuer 19%)</code>: <strong>121,60 EUR</strong> <em>(19 % von 640,00 EUR)</em></li>
+<li><strong>an Haben:</strong> <code>8924 (Verwendung v. Gegenständen ohne USt)</code>: <strong>160,00 EUR</strong> <em>(20 % USt-frei)</em></li>
+</ul>
+<p><strong>Szenario B: Kostendeckelung (vollständig abgeschriebener Pkw, ab 7. Nutzungsjahr)</strong> Der Pkw (BLP 80.000 EUR) befindet sich bereits im <strong>7. Nutzungsjahr</strong> und ist damit <strong>vollständig abgeschrieben</strong> (lineare ESt-AfA nach <span class="law-tooltip" data-text="§ 7 Abs. 1 EStG: Absetzung für Abnutzung (lineare AfA) über die betriebsgewöhnliche Nutzungsdauer — bei Pkw regelmäßig 6 Jahre."><strong>§ 7 Abs. 1 EStG</strong></span> = <strong>0 EUR</strong>; zugleich ist der 5-jährige Berichtigungszeitraum des <span class="law-tooltip" data-text="§ 15a UStG: Berichtigungszeitraum für bewegliche Wirtschaftsgüter (z. B. Pkw) beträgt 5 Jahre ab erstmaliger Verwendung; nach Ablauf sind die Anschaffungskosten nicht mehr Teil der USt-Bemessungsgrundlage."><strong>§ 15a UStG</strong></span> abgelaufen, sodass auch umsatzsteuerlich keine anteiligen Anschaffungskosten mehr anzusetzen sind). Im gesamten Kalenderjahr fielen nur noch laufende Kfz-Kosten von <strong>7.200,00 EUR netto</strong> an (entspricht <strong>600,00 EUR/Monat</strong>). Darin enthalten sind <strong>1.800,00 EUR</strong> für Versicherung und Kfz-Steuer (nicht vorsteuerbelastet) und <strong>5.400,00 EUR netto</strong> vorsteuerbelastete laufende Kosten (Kraftstoff, Wartung, Reparaturen). Dr.&nbsp;Berger führt <strong>kein ordnungsgemäßes Fahrtenbuch</strong> (für die ESt ist die Fahrtenbuchmethode daher gesperrt), belegt aber durch repräsentative Aufzeichnungen für die <strong>Umsatzsteuer</strong>, dass die private Nutzung <strong>40 %</strong> beträgt (60 % betrieblich → notwendiges BV).</p>
+<p>Da der pauschale Jahreswert (<span class="math inline">\(12 \times 800\ \text{EUR} = 9\,600\ \text{EUR}\)</span>) die tatsächlichen Gesamtkosten von 7.200 EUR übersteigt, greift die einkommensteuerliche <strong>Kostendeckelung</strong> (BMF vom 18.11.2009; Jahresbetrachtung). Mangels ordnungsgemäßen Fahrtenbuchs erfolgt ertragsteuerlich <em>keine</em> Kürzung auf 40 %, sondern eine Begrenzung auf <strong>100 % der tatsächlichen Gesamtkosten</strong>:</p>
+<p><span class="math display">\[\text{Entnahmewert ESt (Kostendeckelung)} = 7\,200{,}00\ \text{EUR/Jahr} \quad (600{,}00\ \text{EUR/Monat})\]</span></p>
+<p>Umsatzsteuerlich entfällt bei Kostendeckelung die 80-%-Pauschale. Die Bemessungsgrundlage wird durch <strong>sachgerechte Schätzung</strong> anhand der tatsächlichen vorsteuerbelasteten Kosten und des belegten Privatanteils (40 %) ermittelt (<strong>Abschn. 15.23 Abs. 5 Nr. 3 UStAE</strong>):</p>
+<p><span class="math display">\[\text{Vorsteuerbelastete Kosten (Netto, AfA/§ 15a = 0 EUR)} = 7\,200 - 1\,800 = 5\,400{,}00\ \text{EUR/Jahr}\]</span></p>
+<p><span class="math display">\[\text{USt-Bemessungsgrundlage} = 5\,400{,}00 \cdot 40\,\% = 2\,160{,}00\ \text{EUR/Jahr} \quad (180{,}00\ \text{EUR/Monat})\]</span></p>
+<p><span class="math display">\[\text{Umsatzsteuer (19 \%)} = 2\,160{,}00 \cdot 19\,\% = 410{,}40\ \text{EUR/Jahr} \quad (34{,}20\ \text{EUR/Monat})\]</span></p>
+<div class="proof solution">
+<p><span class="proof-title"><em>Lösung</em>. </span><strong>Lösung:</strong> Im Szenario B (Kostendeckelung bei voll abgeschriebenem Pkw) beträgt der Entnahmebetrag ertragsteuerlich <strong>7.200,00 EUR/Jahr</strong> (<strong>600,00 EUR/Monat</strong> = 100 % der Gesamtkosten). Umsatzsteuerlich beträgt die Bemessungsgrundlage <strong>2.160,00 EUR/Jahr</strong> (<strong>180,00 EUR/Monat</strong>), worauf <strong>410,40 EUR/Jahr</strong> (<strong>34,20 EUR/Monat</strong>) Umsatzsteuer entfallen. Der nicht mit USt belastete Entnahmeteil ergibt sich als Differenz (<span class="math inline">\(7\,200 - 2\,160 = \mathbf{5\,040{,}00\ \text{EUR/Jahr}}\)</span> bzw. <span class="math inline">\(600 - 180 = \mathbf{420{,}00\ \text{EUR/Monat}}\)</span>).</p>
+<p><strong>Buchungssatz in SKR 03 (Jahresbuchung / monatlicher Durchschnitt):</strong></p>
+<ul>
+<li><strong>Soll:</strong> <code>1880 (Unentgeltliche Wertabgaben)</code>: <strong>7.610,40 EUR/Jahr</strong> <em>(monatlich: <strong>634,20 EUR</strong>)</em></li>
+<li><strong>an Haben:</strong> <code>8921 (Verwendung v. Gegenständen 19% USt)</code>: <strong>2.160,00 EUR/Jahr</strong> <em>(monatlich: <strong>180,00 EUR</strong>)</em></li>
+<li><strong>an Haben:</strong> <code>1776 (Umsatzsteuer 19%)</code>: <strong>410,40 EUR/Jahr</strong> <em>(monatlich: <strong>34,20 EUR</strong>)</em></li>
+<li><strong>an Haben:</strong> <code>8924 (Verwendung v. Gegenständen ohne USt)</code>: <strong>5.040,00 EUR/Jahr</strong> <em>(monatlich: <strong>420,00 EUR</strong>)</em></li>
+</ul>
+<p><em>GuV-Kontrolle:</em> Die Ertragskonten <code>8921</code> (2.160 EUR) + <code>8924</code> (5.040 EUR) ergeben exakt <strong>7.200,00 EUR</strong> (= 100 % der gebuchten Kfz-Kosten neutralisiert). Die <code>410,40 EUR</code> USt (<code>1776</code>) bleiben gewinnneutral. <em>(Hinweis: Wäre der 80.000-EUR-Pkw noch nicht abgeschrieben, lägen allein die lineare ESt-AfA bei ~11.204 EUR und die 5-jährige Verteilung nach <span class="law-tooltip" data-text="§ 15a UStG: 5-jähriger Berichtigungszeitraum (20 % der Netto-AK p.a. für die USt-BMG in Jahren 1–5)."><strong>§ 15a UStG</strong></span> bei ~13.445 EUR — dann gäbe es keine Kostendeckelung!)</em></p>
+</div>
+</section>
+<details class="infobox"><summary>ℹ️ Infobox: Kostendeckelung — Warum 100 % der Gesamtkosten und nicht der Privatanteil?</summary>
+<p>Ohne ein ordnungsgemäßes Fahrtenbuch akzeptiert die Finanzverwaltung ertragsteuerlich <strong>keinen</strong> geschätzten Privatanteil (wie z. B. 40 % im Fall Dr.&nbsp;Berger). Die Kostendeckelung nach <strong>BMF vom 18.11.2009</strong> verhindert lediglich, dass die pauschale 1-%-Entnahme höher ausfällt als die gesamten im Betrieb abgezogenen Fahrzeugkosten — im Ergebnis werden also maximal 100 % der tatsächlichen Gesamtkosten neutralisiert (Netto-Betriebsausgabenabzug = 0 €). <strong>Nur in der Umsatzsteuer</strong> wird mangels 80-%-Pauschale auf den geschätzten Privatanteil der vorsteuerbelasteten Kosten abgestellt (<span class="law-tooltip" data-text="§ 10 Abs. 4 Satz 1 Nr. 2 UStG: Bemessungsgrundlage bei unentgeltlichen Wertabgaben sind die entstandenen vorsteuerbelasteten Ausgaben (inkl. 1/5 AK in Jahren 1–5 nach § 15a UStG)."><strong>§ 10 Abs. 4 Satz 1 Nr. 2 UStG</strong></span>).</p>
+</details>
+<details><summary>💡 Deep Dive: Die Rolle der Abschreibung (AfA) bei 1-%-Regel, Fahrtenbuch, Kostendeckelung &amp; USt (§ 15a UStG)</summary>
+<p>Die Abschreibung (AfA) nach <span class="law-tooltip" data-text="§ 7 Abs. 1 EStG: Absetzung für Abnutzung (lineare AfA) bei abnutzbaren Wirtschaftsgütern über die betriebsgewöhnliche Nutzungsdauer — für Pkw regelmäßig 6 Jahre."><strong>§ 7 Abs. 1 EStG</strong></span> ist der größte Kostenblock eines Firmenwagens und birgt vier zentrale Klausurfallen:</p>
+<ol type="1">
+<li><strong>6 Jahre EStG vs.&nbsp;5 Jahre UStG (<span class="law-tooltip" data-text="§ 10 Abs. 4 Satz 1 Nr. 2 Satz 2 i.V.m. § 15a UStG: Vorsteuerbelastete Anschaffungskosten ab 500 EUR werden für die USt gleichmäßig auf den 5-jährigen Berichtigungszeitraum verteilt (20 % p.a.)."><strong>§ 10 Abs. 4 Satz 1 Nr. 2 Satz 2 i. V. m. § 15a UStG</strong></span>):</strong><br>
+Ertragsteuerlich wird ein neuer Pkw linear über <strong>6 Jahre</strong> abgeschrieben (bei Vorsteuerabzug vom <strong>Netto-Kaufpreis</strong>; ohne Vorsteuerabzug — z. B. Kleinunternehmer nach <span class="law-tooltip" data-text="§ 19 UStG: Kleinunternehmerregelung ohne Umsatzsteuerausweis und ohne Vorsteuerabzug."><strong>§ 19 UStG</strong></span> — vom <strong>Brutto-Kaufpreis</strong> nach <span class="law-tooltip" data-text="§ 9b Abs. 1 EStG: Soweit die Vorsteuer nicht abziehbar ist, gehört sie zu den Anschaffungs- oder Herstellungskosten."><strong>§ 9b Abs. 1 EStG</strong></span>). Für die <strong>umsatzsteuerliche</strong> unentgeltliche Wertabgabe (Fahrtenbuch oder sachgerechte Schätzung) werden die vorsteuerbelasteten Anschaffungskosten hingegen gesetzlich auf den <strong>5-jährigen Berichtigungszeitraum des <span class="law-tooltip" data-text="§ 15a UStG: 5-jähriger Berichtigungszeitraum für bewegliche Wirtschaftsgüter."><strong>§ 15a UStG</strong></span></strong> verteilt (<code>20 %</code> p.a. in den Jahren 1–5; ab Jahr 6 = <code>0 €</code> für die USt, auch wenn im 6. Jahr ertragsteuerlich noch AfA läuft!).</li>
+<li><strong>E-Auto- &amp; Hybrid-AfA im Fahrtenbuch (<span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 3 Nr. 3–5 EStG: Im Fahrtenbuch werden die AfA bzw. Leasingraten für begünstigte E-Autos geviertelt (25 %) und für begünstigte Hybride halbiert (50 %); gilt nur ertragsteuerlich."><strong>§ 6 Abs. 1 Nr. 4 Satz 3 Nr. 3–5 EStG</strong></span>):</strong><br>
+Bei reinen Elektrofahrzeugen (≤ 100.000 € ab 01.07.2025) fließt im Fahrtenbuch nur <strong>ein Viertel (25 %)</strong> der linearen AfA (bei begünstigten Hybriden <strong>50 %</strong>) in die Gesamtkosten ein — laufende Kosten (Strom, Versicherung, Wartung) bleiben zu 100 % drin. <strong>In der Umsatzsteuer gilt diese Kürzung nicht!</strong></li>
+<li><strong>Voll abgeschriebener Pkw (AfA = 0 €) als Hauptauslöser der Kostendeckelung:</strong><br>
+Ab dem 7. Jahr beträgt die AfA <code>0 €</code>, während die 1-%-Regel unverändert vom historischen Bruttolistenpreis bei Erstzulassung rechnet — genau dann übersteigt der 1-%-Wert die laufenden Kosten und löst die <strong>Kostendeckelung</strong> (BMF 18.11.2009 / R 4.12 EStR) aus.</li>
+<li><strong>Sonderabschreibungen (z. B. <span class="law-tooltip" data-text="§ 7g EStG: Investitionsabzugsbeträge und Sonderabschreibungen zur Förderung kleiner und mittlerer Betriebe."><strong>§ 7g EStG</strong></span>) bleiben außen vor:</strong><br>
+Bei der Ermittlung der Gesamtkosten für Fahrtenbuch und Kostendeckelung zählt ausschließlich die reguläre lineare AfA (<span class="law-tooltip" data-text="§ 7 Abs. 1 EStG: Reguläre lineare AfA über die betriebsgewöhnliche Nutzungsdauer (6 Jahre bei Pkw)."><strong>§ 7 Abs. 1 EStG</strong></span>) — Sonderabschreibungen werden nicht einbezogen, damit der private Nutzungsanteil im Erstjahr nicht künstlich aufgebläht wird.</li>
+</ol>
+</details>
+</section>
+<section id="zusammenfassung-und-interaktiver-vergleichsrechner" class="level3" data-number="8.2.5">
+<h3 data-number="8.2.5" class="anchored" data-anchor-id="zusammenfassung-und-interaktiver-vergleichsrechner"><span class="header-section-number">8.2.5</span> Zusammenfassung und interaktiver Vergleichsrechner</h3>
+<p>Zusammenfassend lässt sich festhalten, dass die Besteuerung der Pkw-Nutzung beim Einzelunternehmer durch die Zuordnung zum Betriebsvermögen und das Zusammenspiel aus Ertrag- und Umsatzsteuer geprägt ist. Die einkommensteuerliche Kostendeckelung schützt den Steuerpflichtigen vor einer Besteuerung, die die tatsächlichen Gesamtkosten übersteigt. Tritt dieser Fall ein, kommt es umsatzsteuerrechtlich zu einem Systembruch, da die 80 %-Vereinfachungsregelung entfällt und die Bemessungsgrundlage der unentgeltlichen Wertabgabe stattdessen auf Basis einer sachgerechten Schätzung der vorsteuerbelasteten Kosten ermittelt werden muss.</p>
+<p>Um diese Berechnungen, den <strong>6-Jahres-ESt-AfA- vs.&nbsp;5-Jahres-UStG-Split</strong> (<span class="law-tooltip" data-text="§ 15a UStG: 5-jähriger Berichtigungszeitraum für bewegliche Wirtschaftsgüter (20 % der Netto-AK p.a. für die USt-BMG in Jahren 1–5)."><strong>§ 15a UStG</strong></span>), den <strong>umsatzsteuerlichen Systembruch</strong> sowie den <strong>50:50-Auffangwert vs.&nbsp;3-Monats-Aufzeichnung (BFH XI R 32/08)</strong> interaktiv nachzuvollziehen, können Sie im folgenden Rechner sowohl die einzelnen Parameter und die USt-Methode als auch fünf vorkonfigurierte Szenarien (<em>Dr.&nbsp;Mayer voll abgeschrieben</em>, <em>Neuwagen Jahr 1–5 mit AfA</em>, <em>Jahr 6</em>, <em>E-Auto 70k</em> und <em>50:50-Bruch</em>) direkt laden. Das standardmäßig voreingestellte Beispiel entspricht der Fallstudie von Dr.&nbsp;Sabine Mayer (bereits voll abgeschriebener Pkw mit AfA = 0 EUR, Bruttolistenpreis: 70.000 EUR, 15 km Entfernung Wohnung–Betriebsstätte, 100 Pendeltage, 6.000 EUR laufende Nettokosten mit Vorsteuerabzug + 2.200 EUR nicht vorsteuerbelastete Versicherungs- und Steuerkosten = 8.200 EUR Gesamtkosten, 35 % Privatnutzung und 15 % Wegezeiten):</p>
+<div class="widget">
+<iframe src="widgets/kapitel-05-dienstwagen/widget-einzelunternehmer-rechner.html" width="100%" height="940px" style="border:none; overflow:hidden;" scrolling="no">
+</iframe>
+</div>
+<p>Anhand der voreingestellten Werte des Fallbeispiels (<em>Dr.&nbsp;Sabine Mayer</em>) lässt sich die Funktionsweise beider Methoden unter Beachtung von <strong>R 4.12 Abs. 1 Satz 2 EStR</strong> wie folgt vergleichen:</p>
+<ul>
+<li><strong>Pauschale Methode (1%-Regelung mit Kostendeckelung &amp; R 4.12 EStR):</strong> Der ungekürzte Brutto-Nutzungswert inklusive Wegezeiten beträgt 12.180 EUR p.a. (<span class="math inline">\(8\,400\ \text{EUR} + 3\,780\ \text{EUR}\)</span>). Da dies die tatsächlichen Gesamtkosten von 8.200 EUR übersteigt, greift die einkommensteuerliche Kostendeckelung (<strong>BMF vom 18.11.2009</strong>), wodurch der Brutto-Nutzungswert auf 8.200 EUR begrenzt wird. Weil dem Unternehmer nach <strong>R 4.12 Abs. 1 Satz 2 EStR</strong> die einheitliche Entfernungspauschale (<span class="math inline">\(15\ \text{km} \times 0{,}38\ \text{EUR/km} \times 100\ \text{Tage} = 570\ \text{EUR}\)</span>) stets ungekürzt verbleiben muss, beträgt die <strong>Netto-Gewinnerhöhung</strong> genau <strong><span class="math inline">\(8\,200 - 570 = \mathbf{7\,630\ \text{EUR}}\)</span></strong> (im Ergebnis sind alle Kfz-Kosten neutralisiert und die 570 EUR Entfernungspauschale wirken gewinnmindernd!). Da die Deckelung aktiv ist, entfällt die 80-%-Vereinfachung für die Umsatzsteuer; die USt-Bemessungsgrundlage wird geschätzt: <span class="math display">\[(8\,200\ \text{EUR} - 2\,200\ \text{EUR nicht vorsteuerbelastete Kosten}) \cdot 35\,\% = 2\,100\ \text{EUR} \implies \mathbf{399\ \text{EUR}}\ \text{USt}\]</span></li>
+<li><strong>Tatsächliche Kostenmethode (Fahrtenbuch):</strong> Die tatsächliche Privatnutzung beträgt <span class="math inline">\(8\,200\ \text{EUR} \cdot 35\,\% = 2\,870\ \text{EUR}\)</span>. Für die Wegezeiten betragen die tatsächlichen Kosten <span class="math inline">\(8\,200\ \text{EUR} \cdot 15\,\% = 1\,230\ \text{EUR}\)</span>, wovon die einheitliche Entfernungspauschale von <strong>570 EUR</strong> (<span class="law-tooltip" data-text="§ 9 Abs. 1 Satz 3 Nr. 4 Satz 2 EStG (VZ 2026): Einheitliche Entfernungspauschale von 0,38 EUR ab dem 1. vollen Entfernungskilometer."><strong>§ 9 Abs. 1 Satz 3 Nr. 4 Satz 2 EStG</strong></span>) abgezogen wird → Hinzurechnung von <strong>660 EUR</strong> (<span class="math inline">\(1\,230 - 570\ \text{EUR}\)</span>) für nicht abziehbare Betriebsausgaben. Die gesamte Gewinnerhöhung beträgt somit <strong>3.530 EUR</strong> (<span class="math inline">\(2\,870 + 660\ \text{EUR}\)</span>). Die USt-Bemessungsgrundlage beträgt ebenfalls <strong>2.100 EUR</strong> (399 EUR USt).</li>
+</ul>
+<p>Durch den Wechsel zur tatsächlichen Methode (Fahrtenbuch) reduziert sich die einkommensteuerliche Gewinnerhöhung um <strong>4.100 EUR</strong> (<span class="math inline">\(7\,630 - 3\,530\ \text{EUR}\)</span>). Bei einem Grenzsteuersatz von 35 % entspricht dies einer jährlichen Steuerersparnis von <strong>1.435,00 EUR</strong> (<span class="math inline">\(4\,100 \cdot 35\,\%\)</span>).</p>
+<hr>
+</section>
+</section>
+<section id="sec-klausurfall-dienstwagen" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-klausurfall-dienstwagen"><span class="header-section-number">8.3</span> Interaktiver Abschluss-Klausurfall: Mandantenakte Ingenieurbüro Hartmann</h2>
+<p>Trainieren Sie das gesamte Zusammenspiel aus Arbeitnehmer-Lohnsteuer (0,25-%-E-Auto-Förderung, 0,002-%-Einzelbewertung, Zuzahlung, Werbungskosten), Arbeitgeber-Umsatzsteuer sowie Einzelunternehmer-Entnahme, Kostendeckelung und SKR-03-Buchung an einem durchgehenden, siebenstufigen Examensfall mit neuen Sachverhaltsdaten:</p>
+<div class="widget">
+<iframe src="widgets/kapitel-05-dienstwagen/widget-klausurfall-dienstwagen.html" width="100%" height="760px" frameborder="0" style="border:none;" title="Abschluss-Klausurfall: Dienstwagenregelung Arbeitnehmer und Einzelunternehmer">
+</iframe>
+</div>
+<hr>
+</section>
+<section id="sec-quick-check-dienstwagen" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-quick-check-dienstwagen"><span class="header-section-number">8.4</span> Methodischer Quick-Check</h2>
+<p>Überprüfen Sie abschließend Ihr Verständnis der fünf zentralen Prüfungsdimensionen dieses Kapitels anhand neuer Sachverhalte:</p>
+<div class="quick-check">
+<p>Ein Einzelunternehmer kauft im Januar 2026 einen neuen Pkw (Bruttolistenpreis 55.000 EUR) und nutzt ihn nachweislich zu <strong>35 %</strong> betrieblich sowie zu <strong>65 %</strong> privat. Er möchte das Fahrzeug seinem gewillkürten Betriebsvermögen zuordnen und den privaten Nutzungsanteil pauschal nach der 1-%-Regelung versteuern. Ist dies zulässig?</p>
+<ul>
+<li>Ja, da bei einer betrieblichen Nutzung über 10 % Betriebsvermögen vorliegt und die 1-%-Regel immer ein Wahlrecht des Steuerpflichtigen ist.</li>
+<li><strong>Nein — die Zuordnung zum gewillkürten Betriebsvermögen ist zulässig, aber die Anwendung der 1-%-Regelung ist bei einer betrieblichen Nutzung von höchstens 50 % gesetzlich ausgeschlossen.</strong></li>
+<li>Nein — bei 35 % betrieblicher Nutzung liegt zwingend notwendiges Privatvermögen vor.</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong><br>
+Nach <strong>R 4.2 Abs. 9 Satz 1 EStR</strong> besteht bei einer betrieblichen Nutzung zwischen 10 % und 50 % ein Wahlrecht zur Zuordnung als gewillkürtes Betriebsvermögen. Gemäß <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 EStG: Die private Nutzung eines Kraftfahrzeugs, das zu mehr als 50 Prozent betrieblich genutzt wird, ist für jeden Kalendermonat mit 1 Prozent des inländischen Bruttolistenpreises anzusetzen."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 EStG</strong></span> setzt die pauschale 1-%-Regelung jedoch zwingend eine betriebliche Nutzung von <strong>mehr als 50 %</strong> voraus; im gewillkürten Betriebsvermögen muss die Entnahme daher anhand der tatsächlichen Kosten (Fahrtenbuch oder sachgerechte Schätzung) ermittelt werden.</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p>Eine GmbH überlässt ihrem angestellten Vertriebsmitarbeiter im September 2025 ein rein elektrisches Neufahrzeug (BLP 64.000 EUR, keine Fahrten Wohnung–erste Tätigkeitsstätte). Der Mitarbeiter zahlt monatlich 120 EUR aus seinem Netto als pauschale Zuzahlung. Welcher Brutto-Betrag ist monatlich der <strong>Umsatzsteuer</strong> (tauschähnlicher Umsatz) beim Arbeitgeber zugrunde zu legen?</p>
+<ul>
+<li>40,00 EUR (0,25-%-Wert von 160 EUR abzüglich 120 EUR Zuzahlung)</li>
+<li>160,00 EUR (0,25-%-Wert ohne Abzug der Zuzahlung)</li>
+<li><strong>640,00 EUR (voller 1-%-Wert vom ungekürzten BLP ohne E-Auto-Rabatt und ohne Abzug der Zuzahlung)</strong></li>
+<li>512,00 EUR (80 % von 640 EUR wegen pauschalen Abschlags für nicht vorsteuerbelastete Kosten)</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong><br>
+Bei der Dienstwagenüberlassung an Arbeitnehmer liegt ein tauschähnlicher Umsatz nach <span class="law-tooltip" data-text="§ 3 Abs. 12 Satz 2 UStG: Ein tauschähnlicher Umsatz liegt vor, wenn das Entgelt für eine sonstige Leistung in einer Lieferung oder sonstigen Leistung besteht."><strong>§ 3 Abs. 12 Satz 2 UStG</strong></span> vor. Nach <strong>Abschnitt 1.8 Abs. 8 Satz 3 und Satz 4 UStAE</strong> gelten weder die ertragsteuerliche E-Auto-Viertelung (0,25 %) noch eine Minderung durch Arbeitnehmerzuzahlungen; zudem gibt es bei Arbeitnehmern keinen 20-%-Abschlag. Aus dem Bruttowert von 640,00 EUR werden 19 % USt herausgerechnet (<span class="math inline">\(640 / 1{,}19 = 537{,}82\ \text{EUR}\)</span> Netto-BMG).</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p>Ein Arbeitnehmer nutzt einen im März 2025 angeschafften Plug-in-Hybrid (BLP 72.000 EUR, rein elektrische Reichweite <strong>90 km</strong>) privat sowie für 4 Fahrten pro Monat zur 30 km entfernten ersten Tätigkeitsstätte (0,002-%-Einzelbewertung, kein Fahrtenbuch). Wie hoch ist der monatliche lohnsteuerpflichtige geldwerte Vorteil?</p>
+<ul>
+<li>720,00 EUR Privatnutzung + 172,80 EUR Wege = 892,80 EUR</li>
+<li><strong>360,00 EUR Privatnutzung + 86,40 EUR Wege = 446,40 EUR</strong></li>
+<li>180,00 EUR Privatnutzung + 43,20 EUR Wege = 223,20 EUR</li>
+<li>360,00 EUR Privatnutzung + 324,00 EUR Wege = 684,00 EUR</li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong><br>
+Da der Plug-in-Hybrid ab dem 01.01.2025 angeschafft wurde und die gesetzliche Mindestreichweite von <strong>80 km</strong> erfüllt (90 km ≥ 80 km), greift gemäß <span class="law-tooltip" data-text="§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2 EStG: Bei Plug-in-Hybridfahrzeugen wird die Bemessungsgrundlage halbiert (0,5 %-Regel), sofern bei Anschaffung ab 2025 eine rein elektrische Reichweite von mindestens 80 km erreicht wird."><strong>§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 2 EStG</strong></span> die <strong>0,5-%-Regelung</strong> (halbe BMG = 36.000 EUR). Privatnutzung: <span class="math inline">\(1\,\% \times 36\,000 = 360{,}00\ \text{EUR}\)</span>. Einzelbewertung nach <strong>BMF 04.04.2018</strong>: <span class="math inline">\(4 \times 30\ \text{km} \times 0{,}002\,\% \times 36\,000 = 86{,}40\ \text{EUR}\)</span>. Summe: <strong>446,40 EUR/Monat</strong>.</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p>Worin liegt der systematische Hauptunterschied bei der <strong>umsatzsteuerlichen Behandlung von Fahrten zwischen Wohnung und Tätigkeits-/Betriebsstätte</strong> zwischen Arbeitnehmer (Teil I) und Einzelunternehmer (Teil II)?</p>
+<ul>
+<li>Beim Einzelunternehmer unterliegen diese Fahrten der 19-%-Umsatzsteuer, beim Arbeitnehmer sind sie steuerfrei.</li>
+<li>Bei beiden Gruppen werden 80 % des 0,03-%-Zuschlags mit 19 % Umsatzsteuer belastet.</li>
+<li><strong>Beim Arbeitnehmer gehört der 0,03-%-/0,002-%-Wegeanteil zum umsatzsteuerpflichtigen tauschähnlichen Umsatz; beim Einzelunternehmer unterliegen Fahrten Wohnung–Betriebsstätte dagegen nicht der Umsatzsteuer.</strong></li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong><br>
+Beim Arbeitnehmer ist die gesamte Fahrzeugüberlassung Teil des entgeltlichen tauschähnlichen Umsatzes (<span class="law-tooltip" data-text="§ 3 Abs. 12 Satz 2 UStG: Ein tauschähnlicher Umsatz liegt vor, wenn das Entgelt für eine sonstige Leistung in einer Lieferung oder sonstigen Leistung besteht."><strong>§ 3 Abs. 12 Satz 2 UStG</strong></span>), sodass auch der Wegeanteil umsatzsteuerpflichtig ist. Beim Einzelunternehmer zählen Fahrten zwischen Wohnung und Betriebsstätte hingegen umsatzsteuerlich zur <strong>unternehmerischen Sphäre</strong> (<strong>Abschn. 15.23 Abs. 5 UStAE</strong>), weshalb hierfür keine unentgeltliche Wertabgabe nach <span class="law-tooltip" data-text="§ 3 Abs. 9a Nr. 1 UStG: Unentgeltliche Wertabgabe liegt nur bei Verwendung für Zwecke vor, die außerhalb des Unternehmens liegen."><strong>§ 3 Abs. 9a Nr. 1 UStG</strong></span> entsteht.</p>
+</blockquote>
+</div>
+<div class="quick-check">
+<p>Ein Arbeitgeber spricht gegenüber einem gekündigten Mitarbeiter mit Dienstwagen eine unwiderrufliche Freistellung aus und beruft sich auf eine im Vertrag konkret formulierte Widerrufsklausel für den Freistellungsfall. Darf der Arbeitgeber die <strong>sofortige Herausgabe am 5. des Monats</strong> verlangen?</p>
+<ul>
+<li>Ja, die sofortige Herausgabe am selben Tag ist stets zulässig, sobald eine wirksame Widerrufsklausel vereinbart wurde.</li>
+<li>Nein, Widerrufsklauseln bei Dienstwagen sind generell nach § 307 BGB unwirksam.</li>
+<li><strong>Die Klausel ist zwar wirksam, der Arbeitgeber muss aber regelmäßig nach billigem Ermessen (§ 315 BGB) eine Auslauffrist bis zum Monatsende gewähren, damit der Mitarbeiter nicht die volle Monats-Lohnsteuer ohne Nutzungsrecht trägt.</strong></li>
+</ul>
+<blockquote class="blockquote">
+<p><strong>Feedback:</strong><br>
+Nach <strong>BAG-Urteil vom 12.02.2025 (5 AZR 171/24)</strong> sind konkret gefasste Widerrufsklauseln für den Fall einer berechtigten Freistellung nach Kündigung wirksam (<span class="law-tooltip" data-text="§ 308 Nr. 4 BGB: Ein Änderungsvorbehalt in AGB ist wirksam, wenn die Vereinbarung unter Berücksichtigung der Interessen des Verwenders für den Vertragspartner zumutbar ist."><strong>§ 308 Nr. 4 BGB</strong></span>). Da die 1-%-Regelung jedoch monatsbezogen wirkt, gebietet billiges Ermessen nach <span class="law-tooltip" data-text="§ 315 Abs. 1 BGB: Soll die Leistung durch einen der Vertragschließenden bestimmt werden, so ist im Zweifel anzunehmen, dass die Bestimmung nach billigem Ermessen zu treffen ist."><strong>§ 315 BGB</strong></span> in der Regel eine Herausgabe erst zum <strong>Monatsende</strong>.</p>
+</blockquote>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    
+    // --- 00. DYNAMISCHER TITEL IM HEADER ---
+    try {
+      const titleEl = document.querySelector('h1.title');
+      const headerTitleEl = document.querySelector('.header-title');
+      if (titleEl && headerTitleEl) {
+        headerTitleEl.textContent = titleEl.textContent.trim();
+      }
+    } catch (e) {
+      console.error("Error setting header title:", e);
+    }
+
+    // --- 0. KONFIGURATION (Automatische Spracherkennung) ---
+  // Wir lesen das "lang"-Attribut aus dem HTML-Tag (das Quarto setzt)
+  const currentLang = document.documentElement.lang || 'en';
+  const isGerman = currentLang.startsWith('de'); // Erkennt 'de', 'de-DE', 'de-AT'
+
+  const t = isGerman ? {
+    // DEUTSCH
+    placeholder: "Ihre Überlegungen hier notieren...",
+  reveal: "Lösung anzeigen",
+  hide: "Lösung verbergen"
+  } : {
+    // ENGLISCH (Fallback)
+    placeholder: "Write your thoughts here...",
+  reveal: "Show Solution",
+  hide: "Hide Solution"
+  };
+
+  // --- MODUL 1: Click-to-Select (Gap Text) ---
+  try {
+    const dragExercises = document.querySelectorAll(".drag-exercise");
+    dragExercises.forEach((ex) => {
+      let distractorWords = [];
+
+      // 1. Extrahiere Distraktoren aus data-distractors Attribut
+      if (ex.dataset.distractors) {
+        distractorWords = distractorWords.concat(
+          ex.dataset.distractors.split(",").map(s => s.trim()).filter(Boolean)
+        );
+      }
+
+      // 2. Extrahiere Distraktoren aus HTML-Kommentaren (<!-- Distraktoren: Wort 1, Wort 2 -->)
+      const rawHTML = ex.innerHTML;
+      const commentMatch = rawHTML.match(/<!--\s*(?:distraktoren?|distractors?|extra|optionen?):\s*([\s\S]*?)\s*-->/i);
+      if (commentMatch) {
+        const extraFromComment = commentMatch[1].split(",").map(s => s.trim()).filter(Boolean);
+        distractorWords = distractorWords.concat(extraFromComment);
+      }
+
+      // 3. Bereinige HTML vom Distraktoren-Kommentar vor dem Gaps-Splitten
+      const cleanHTML = rawHTML.replace(/<!--\s*(?:distraktoren?|distractors?|extra|optionen?):[\s\S]*?-->/gi, "");
+      const parts = cleanHTML.split(/(<em>.*?<\/em>)/g);
+
+      let newHtml = '<div class="click-text">';
+      let words = [];
+      let wordIdCounter = 0;
+      
+      parts.forEach(part => {
+        if (part.startsWith("<em>") && part.endsWith("</em>")) {
+          const wordText = part.replace("<em>", "").replace("</em>", "");
+          words.push({text: wordText, id: wordIdCounter++ });
+          newHtml += `<span class="click-gap" data-answer="${wordText}"></span>`;
+        } else {
+          newHtml += part;
+        }
+      });
+
+      // Distraktor-Wörter (Nieten / min. +20 % Optionen) zum Wort-Pool hinzufügen
+      distractorWords.forEach(dW => {
+        words.push({ text: dW, id: wordIdCounter++ });
+      });
+
+      newHtml += '</div><div class="click-pool"></div><button class="check-btn">Check</button>';
+      ex.innerHTML = newHtml;
+
+    let selectedWordBtn = null;
+    const pool = ex.querySelector(".click-pool");
+      
+      words.sort(() => Math.random() - 0.5);
+
+      words.forEach(w => {
+        const btn = document.createElement("button");
+    btn.textContent = w.text;
+    btn.classList.add("pool-word");
+    btn.dataset.id = w.id;
+        
+        btn.addEventListener("click", () => {
+          if (btn.classList.contains("used")) return;
+    if (selectedWordBtn) selectedWordBtn.classList.remove("selected");
+    selectedWordBtn = btn;
+    btn.classList.add("selected");
+        });
+    pool.appendChild(btn);
+      });
+
+    const gaps = ex.querySelectorAll(".click-gap");
+      gaps.forEach(gap => {
+      gap.addEventListener("click", () => {
+        if (gap.classList.contains("filled")) {
+          const currentId = gap.dataset.currentId;
+          const originalBtn = pool.querySelector(`.pool-word[data-id="${currentId}"]`);
+          if (originalBtn) originalBtn.classList.remove("used");
+
+          gap.textContent = "";
+          gap.classList.remove("filled", "correct", "wrong");
+          delete gap.dataset.currentId;
+          return;
+        }
+        if (selectedWordBtn) {
+          gap.textContent = selectedWordBtn.textContent;
+          gap.classList.add("filled");
+          gap.dataset.currentId = selectedWordBtn.dataset.id;
+
+          selectedWordBtn.classList.remove("selected");
+          selectedWordBtn.classList.add("used");
+          selectedWordBtn = null;
+        }
+      });
+      });
+
+      ex.querySelector(".check-btn").addEventListener("click", () => {
+      gaps.forEach(gap => {
+        if (!gap.classList.contains("filled")) return;
+        if (gap.textContent.trim() === gap.dataset.answer.trim()) {
+          gap.classList.add("correct");
+          gap.classList.remove("wrong");
+        } else {
+          gap.classList.add("wrong");
+          gap.classList.remove("correct");
+        }
+      });
+      });
+    });
+  } catch (e) {console.error("Error in Drag Module:", e); }
+
+
+    // --- MODUL 2: Flip-Cards ---
+    try {
+    const cards = document.querySelectorAll(".flip-card");
+    cards.forEach(card => {
+      const title = card.querySelector("h4");
+    if(!title) return;
+
+    const content = card.innerHTML.replace(title.outerHTML, "");
+
+    card.innerHTML = `
+    <div class="flip-inner">
+      <div class="flip-front">
+        <div class="flip-content">
+          <span class="flip-icon">↻</span>
+          <h4>${title.innerHTML}</h4>
+        </div>
+      </div>
+      <div class="flip-back">
+        <div class="flip-content">${content}</div>
+      </div>
+    </div>
+    `;
+      
+      card.addEventListener("click", (e) => {
+        if (e.target.closest(".law-tooltip") || e.target.closest("a")) {
+          return;
+        }
+        card.classList.toggle("flipped");
+      });
+    });
+  } catch (e) {console.error("Error in Flip-Card Module:", e); }
+
+
+    // --- MODUL 3: Quick-Check (Quiz) ---
+    try {
+      document.querySelectorAll(".quick-check").forEach(qc => {
+        const listItems = qc.querySelectorAll("li");
+        const explanationBlock = qc.querySelector("blockquote");
+        const explanation = explanationBlock ? explanationBlock.innerHTML : "";
+
+        let questionText = "Test your knowledge:";
+        const p = qc.querySelector("p");
+        if (p && p !== explanationBlock) questionText = p.innerHTML;
+        else if (qc.firstChild.nodeType === 3) questionText = qc.firstChild.textContent;
+
+        let html = `<div class="qc-question">${questionText}</div><div class="qc-options">`;
+
+        listItems.forEach(li => {
+          const isCorrect = li.querySelector("strong") !== null;
+          const text = li.textContent;
+          html += `<button class="qc-btn" data-correct="${isCorrect}">${text}</button>`;
+        });
+
+        html += `</div><div class="qc-feedback" style="display:none;">${explanation}</div>`;
+        qc.innerHTML = html;
+
+        const btns = qc.querySelectorAll(".qc-btn");
+        const feedback = qc.querySelector(".qc-feedback");
+
+        btns.forEach(btn => {
+          btn.addEventListener("click", () => {
+            btns.forEach(b => b.disabled = true);
+
+            if (btn.dataset.correct === "true") {
+              btn.classList.add("correct");
+              feedback.classList.add("show-correct");
+              feedback.innerHTML = "<strong>Correct!</strong> " + feedback.innerHTML;
+            } else {
+              btn.classList.add("wrong");
+              btns.forEach(b => { if (b.dataset.correct === "true") b.classList.add("correct-dimmed"); });
+              feedback.classList.add("show-wrong");
+              feedback.innerHTML = "<strong>Not quite.</strong> " + feedback.innerHTML;
+            }
+            feedback.style.display = "block";
+          });
+        });
+      });
+  } catch (e) {console.error("Error in Quiz Module:", e); }
+
+
+    // --- MODUL 4: Reflection Pattern (Case Study) ---
+    try {
+    const cases = document.querySelectorAll('.case-study');
+
+    cases.forEach((caseBox) => {
+      const solution = caseBox.querySelector('.solution');
+
+    if (solution) {
+        // 1. Textfeld
+        const inputArea = document.createElement('textarea');
+    inputArea.className = 'student-input';
+    inputArea.placeholder = t.placeholder;
+
+    // 2. Button
+    const button = document.createElement('button');
+    button.className = 'reveal-btn';
+    button.innerText = t.reveal;
+
+    // 3. Einfügen
+    caseBox.insertBefore(inputArea, solution);
+    caseBox.insertBefore(button, solution);
+
+    // 4. Klick-Logik
+    button.addEventListener('click', function() {
+          if (solution.style.display === 'block') {
+      solution.style.display = 'none';
+    button.innerText = t.reveal;
+          } else {
+      solution.style.display = 'block';
+    button.innerText = t.hide;
+          }
+        });
+      }
+    });
+  } catch (e) {console.error("Error in Reflection Module:", e); }
+
+    // WICHTIG: Erst hier endet der Event-Listener für alle Module!
+
+    // --- MODUL 5: Sidebar Logo ---
+
+    try {
+
+const logoData = document.getElementById('logo-data');
+
+    if (logoData) {
+
+const logoSrc = logoData.dataset.logoSrc;
+
+    if (logoSrc) {
+
+const sidebar = document.getElementById('quarto-margin-sidebar');
+
+    const toc = document.getElementById('TOC');
+
+
+
+    if (sidebar && toc) {
+
+// Logo-Container erstellen
+
+const logoContainer = document.createElement('div');
+
+    logoContainer.className = 'sidebar-logo';
+
+    logoContainer.innerHTML = `<img src="${logoSrc}" alt="Logo">`;
+
+
+
+      // Vor dem TOC einfügen
+
+      sidebar.insertBefore(logoContainer, toc);
+
+}
+
+}
+
+      // Verstecktes Element entfernen (Aufräumen)
+
+      logoData.remove();
+
+}
+
+} catch (e) {console.error("Error in Sidebar Logo Module:", e); }
+});
+
+// --- MODUL 6: Widget iFrame Auto-Resize ---
+window.addEventListener('message', function(event) {
+  if (!event.data || typeof event.data.iframeHeight !== 'number') return;
+  const targetH = Math.ceil(event.data.iframeHeight) + 'px';
+  const msgSrc = typeof event.data.src === 'string' ? event.data.src.split('/').pop() : '';
+  document.querySelectorAll('iframe').forEach(function(iframe) {
+    try {
+      if (iframe.contentWindow === event.source) {
+        iframe.style.height = targetH;
+        return;
+      }
+      if (msgSrc && iframe.getAttribute('src') && iframe.getAttribute('src').split('/').pop() === msgSrc) {
+        iframe.style.height = targetH;
+      }
+    } catch(e) {}
+  });
+});
+// --- MODUL 7: Viewport-Clamped .law-tooltip Floating Portal ---
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    const portal = document.createElement('div');
+    portal.id = 'law-tooltip-portal';
+    portal.setAttribute('role', 'tooltip');
+    document.body.appendChild(portal);
+    document.body.classList.add('law-tooltip-portal-ready');
+
+    let activeEl = null;
+
+    function positionPortal(el) {
+      const text = el.getAttribute('data-text');
+      if (!text) return;
+      portal.textContent = text;
+      portal.classList.add('visible');
+
+      const rect = el.getBoundingClientRect();
+      const tipRect = portal.getBoundingClientRect();
+      const margin = 12;
+
+      // Horizontal zentriert, aber strikt innerhalb [margin, innerWidth - tipWidth - margin] geklemmt
+      let left = rect.left + (rect.width / 2) - (tipRect.width / 2);
+      left = Math.max(margin, Math.min(left, window.innerWidth - tipRect.width - margin));
+
+      // Bevorzugt oberhalb; falls oben zu wenig Platz, automatisch unterhalb anzeigen
+      let top = rect.top - tipRect.height - 10;
+      if (top < margin) {
+        top = rect.bottom + 10;
+      }
+
+      portal.style.left = left + 'px';
+      portal.style.top = top + 'px';
+    }
+
+    function hidePortal() {
+      activeEl = null;
+      portal.classList.remove('visible');
+    }
+
+    document.addEventListener('mouseover', function(e) {
+      const target = e.target.closest('.law-tooltip');
+      if (target) {
+        activeEl = target;
+        positionPortal(target);
+      }
+    });
+
+    document.addEventListener('mouseout', function(e) {
+      if (activeEl && !e.relatedTarget?.closest?.('.law-tooltip')) {
+        hidePortal();
+      }
+    });
+
+    window.addEventListener('scroll', hidePortal, { passive: true });
+    window.addEventListener('resize', hidePortal, { passive: true });
+  } catch (e) {
+    console.error('Error in Law-Tooltip Portal Module:', e);
+  }
+});
+    </script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./05_02_lohnsteuerabzug_elstam.html" class="pagination-link" aria-label="Lohnsteuerabzugsverfahren, Steuerklassen, ELStAM &amp; Faktorverfahren (§§ 38–39f EStG)">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Lohnsteuerabzugsverfahren, Steuerklassen, ELStAM &amp; Faktorverfahren (§§ 38–39f EStG)</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./06_Einkünfte_aus_Kapitalvermögen.html" class="pagination-link" aria-label="Einkünfte aus Kapitalvermögen (§ 20 EStG), Abgeltungsteuer (§ 32d EStG) und Teileinkünfteverfahren">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Einkünfte aus Kapitalvermögen (§ 20 EStG), Abgeltungsteuer (§ 32d EStG) und Teileinkünfteverfahren</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

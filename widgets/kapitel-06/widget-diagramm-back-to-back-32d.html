@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interaktives Diagramm: Back-to-Back-Finanzierung &amp; Steuerarbitrage (&sect; 32d Abs. 2 Nr. 1c EStG)</title>
+  <style>
+    :root {
+      --primary: #ff6a00;
+      --primary-soft: #fff7ed;
+      --green: #16a34a;
+      --red: #dc2626;
+      --blue: #2563eb;
+      --slate: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #ffffff;
+      --card: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--slate);
+      background: transparent;
+      padding: 4px;
+      line-height: 1.45;
+    }
+    .widget-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .header-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      background: var(--primary-soft);
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    h2 { font-size: 1.05rem; font-weight: 700; color: var(--slate); }
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #334155;
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--primary); color: #c2410c; background: var(--primary-soft); }
+    .preset-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+    .ctrl .val { color: var(--primary); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.79rem;
+      background: #ffffff;
+      color: var(--slate);
+    }
+
+    .svg-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .svg-panel svg { width: 100%; height: auto; display: block; }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .comp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .comp-card.good { border-top: 4px solid var(--green); }
+    .comp-card.bad { border-top: 4px solid var(--red); }
+    .comp-title { font-size: 0.84rem; font-weight: 700; margin-bottom: 8px; color: var(--slate); }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      padding: 3px 0;
+      color: #334155;
+    }
+    .row.sum {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid #cbd5e1;
+      font-weight: 700;
+      font-size: 0.86rem;
+      color: var(--slate);
+    }
+    .pos { color: #15803d; font-weight: 700; }
+    .neg { color: #b91c1c; font-weight: 700; }
+
+    .insight-bar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-box">
+    <div class="header-col">
+      <div class="title-row">
+        <span class="badge">Interaktives Diagramm</span>
+        <h2>Back-to-Back-Steuerarbitrage vs. &sect; 32d Abs. 2 Nr. 1c EStG</h2>
+      </div>
+      <div class="preset-bar">
+        <button type="button" class="preset-btn active" data-cap="200000" data-zp="4.0" data-zu="4.5" data-su="30" data-sp="42" data-solz="0">Alpha GmbH (Skript-Beispiel)</button>
+        <button type="button" class="preset-btn" data-cap="200000" data-zp="4.0" data-zu="4.5" data-su="42" data-sp="42" data-solz="0">Einzelunternehmen (42 % BA-Abzug)</button>
+        <button type="button" class="preset-btn" data-cap="200000" data-zp="4.0" data-zu="4.5" data-su="30" data-sp="42" data-solz="1">Alpha GmbH inkl. 5,5 % SolZ</button>
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <div class="ctrl">
+        <label for="inp-cap">Anlage- / Kreditbetrag <span class="val" id="lbl-cap">200.000 &euro;</span></label>
+        <input id="inp-cap" type="range" min="50000" max="500000" step="25000" value="200000">
+      </div>
+      <div class="ctrl">
+        <label for="inp-zp">Festgeldzins privat <span class="val" id="lbl-zp">4,0 % (8.000 &euro;)</span></label>
+        <input id="inp-zp" type="range" min="1" max="8" step="0.5" value="4">
+      </div>
+      <div class="ctrl">
+        <label for="inp-zu">Kreditzins Unternehmen <span class="val" id="lbl-zu">4,5 % (9.000 &euro;)</span></label>
+        <input id="inp-zu" type="range" min="1" max="9" step="0.5" value="4.5">
+      </div>
+      <div class="ctrl">
+        <label for="inp-su">Steuersatz Unternehmen <span class="val" id="lbl-su">30 %</span></label>
+        <input id="inp-su" type="range" min="15" max="45" step="1" value="30">
+      </div>
+      <div class="ctrl">
+        <label for="inp-sp">Grenzsteuersatz A privat <span class="val" id="lbl-sp">42 %</span></label>
+        <input id="inp-sp" type="range" min="14" max="45" step="1" value="42">
+      </div>
+      <div class="ctrl">
+        <label for="sel-solz">Solidarit&auml;tszuschlag</label>
+        <select id="sel-solz">
+          <option value="0" selected>Ohne SolZ (reine ESt-Sicht)</option>
+          <option value="1">Mit SolZ (5,5 % auf ESt)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="svg-panel">
+      <svg id="svg-compare" viewBox="0 0 740 205" role="img" aria-label="Balkenvergleich der Steuerersparnis ohne und mit § 32d Abs. 2 Nr. 1c EStG"></svg>
+    </div>
+
+    <div class="compare-grid">
+      <div class="comp-card good">
+        <div class="comp-title">Ohne lit. c (25 % Abgeltungsteuer &mdash; Wunsch)</div>
+        <div class="row"><span>Steuerersparnis Unternehmen (BA):</span><span class="pos" id="c1-u">+2.700,00 &euro;</span></div>
+        <div class="row"><span>Private Steuer A (AbgSt):</span><span class="neg" id="c1-p">&minus;2.000,00 &euro;</span></div>
+        <div class="row sum"><span>Steuer-Nettoeffekt (Arbitrage):</span><span id="c1-net">+700,00 &euro;</span></div>
+        <div class="row" style="font-size:0.74rem;color:#64748b;"><span>Nach Bankmarge (&minus;1.000 &euro; Zinsdiff.):</span><span id="c1-after">&minus;300,00 &euro;</span></div>
+      </div>
+
+      <div class="comp-card bad">
+        <div class="comp-title">Mit lit. c (Regeltarif &mdash; Rechtslage!)</div>
+        <div class="row"><span>Steuerersparnis Unternehmen (BA):</span><span class="pos" id="c2-u">+2.700,00 &euro;</span></div>
+        <div class="row"><span>Private Steuer A (Regeltarif):</span><span class="neg" id="c2-p">&minus;3.360,00 &euro;</span></div>
+        <div class="row sum"><span>Steuer-Nettoeffekt gesamt:</span><span id="c2-net">&minus;660,00 &euro;</span></div>
+        <div class="row" style="font-size:0.74rem;color:#64748b;"><span>Nach Bankmarge (&minus;1.000 &euro; Zinsdiff.):</span><span id="c2-after">&minus;1.660,00 &euro;</span></div>
+      </div>
+    </div>
+
+    <div class="insight-bar" id="insight-bar"></div>
+  </div>
+  <script>
+    (function () {
+      const inpCap = document.getElementById('inp-cap');
+      const inpZp = document.getElementById('inp-zp');
+      const inpZu = document.getElementById('inp-zu');
+      const inpSu = document.getElementById('inp-su');
+      const inpSp = document.getElementById('inp-sp');
+      const selSolz = document.getElementById('sel-solz');
+      const lblCap = document.getElementById('lbl-cap');
+      const lblZp = document.getElementById('lbl-zp');
+      const lblZu = document.getElementById('lbl-zu');
+      const lblSu = document.getElementById('lbl-su');
+      const lblSp = document.getElementById('lbl-sp');
+      const svgCompare = document.getElementById('svg-compare');
+      const c1U = document.getElementById('c1-u');
+      const c1P = document.getElementById('c1-p');
+      const c1Net = document.getElementById('c1-net');
+      const c1After = document.getElementById('c1-after');
+      const c2U = document.getElementById('c2-u');
+      const c2P = document.getElementById('c2-p');
+      const c2Net = document.getElementById('c2-net');
+      const c2After = document.getElementById('c2-after');
+      const insightBar = document.getElementById('insight-bar');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      function fmtEur(v) {
+        return v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' \u20ac';
+      }
+      function fmtIntEur(v) {
+        return Math.round(v).toLocaleString('de-DE') + ' \u20ac';
+      }
+      function fmtSigned(v) {
+        if (Math.abs(v) < 0.005) return '0,00 \u20ac';
+        return (v > 0 ? '+' : '\u2212') + fmtEur(Math.abs(v));
+      }
+
+      function compute() {
+        const cap = Math.max(0, Number(inpCap.value) || 0);
+        const zp = Math.max(0, Number(inpZp.value) || 0) / 100;
+        const zu = Math.max(0, Number(inpZu.value) || 0) / 100;
+        const su = Math.max(0, Number(inpSu.value) || 0) / 100;
+        const sp = Math.max(0, Number(inpSp.value) || 0) / 100;
+        const withSolz = selSolz.value === '1';
+        const solzFactor = withSolz ? 1.055 : 1.0;
+
+        const zinsPrivat = cap * zp;
+        const zinsUnternehmen = cap * zu;
+        const bankMarge = zinsPrivat - zinsUnternehmen; // z. B. 8.000 - 9.000 = -1.000 €
+
+        const ersparnisU = zinsUnternehmen * su;
+        const steuerAbgSt = zinsPrivat * 0.25 * solzFactor;
+        const steuerRegel = zinsPrivat * sp * solzFactor;
+
+        const netOhne = ersparnisU - steuerAbgSt;
+        const netMit = ersparnisU - steuerRegel;
+        const litCDiff = steuerRegel - steuerAbgSt; // verhindert durch lit. c
+
+        return {
+          cap, zp, zu, su, sp, withSolz,
+          zinsPrivat, zinsUnternehmen, bankMarge,
+          ersparnisU, steuerAbgSt, steuerRegel,
+          netOhne, netMit, litCDiff
+        };
+      }
+
+      function renderSvg(r) {
+        const maxVal = Math.max(r.ersparnisU, r.steuerAbgSt, r.steuerRegel, Math.abs(r.netOhne), Math.abs(r.netMit), 100);
+        const barMaxW = 195;
+
+        function barW(v) { return Math.max(3, (Math.abs(v) / maxVal) * barMaxW); }
+
+        const netOhneColor = r.netOhne >= 0 ? '#16a34a' : '#dc2626';
+        const netMitColor = r.netMit >= 0 ? '#16a34a' : '#dc2626';
+        const diffLabel = r.litCDiff >= 0
+          ? 'Durch lit. c gestrichene Steuerersparnis: ' + fmtEur(r.litCDiff) + ' p. a.'
+          : 'Kein Steuervorteil (Regeltarif ' + Math.round(r.sp * 100) + ' % < 25 % AbgSt)';
+
+        const out =
+          '<rect x="0" y="0" width="740" height="205" fill="#ffffff" rx="8"/>' +
+
+          // Left block: OHNE lit. c
+          '<rect x="12" y="10" width="348" height="142" rx="10" fill="#f8fafc" stroke="#16a34a" stroke-width="1.8"/>' +
+          '<text x="186" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">1. OHNE lit. c (25 % Abgeltungsteuer)</text>' +
+          '<text x="126" y="61" text-anchor="end" font-size="10.8" fill="#334155">GmbH-Ersparnis</text>' +
+          '<rect x="132" y="48" width="' + barW(r.ersparnisU).toFixed(1) + '" height="18" rx="4" fill="#16a34a"/>' +
+          '<text x="' + (138 + barW(r.ersparnisU)).toFixed(1) + '" y="61" font-size="10.5" font-weight="700" fill="#15803d">+' + fmtIntEur(r.ersparnisU) + '</text>' +
+
+          '<text x="126" y="93" text-anchor="end" font-size="10.8" fill="#334155">Steuer A (AbgSt)</text>' +
+          '<rect x="132" y="80" width="' + barW(r.steuerAbgSt).toFixed(1) + '" height="18" rx="4" fill="#f59e0b"/>' +
+          '<text x="' + (138 + barW(r.steuerAbgSt)).toFixed(1) + '" y="93" font-size="10.5" font-weight="700" fill="#b45309">&minus;' + fmtIntEur(r.steuerAbgSt) + '</text>' +
+
+          '<line x1="24" y1="108" x2="346" y2="108" stroke="#cbd5e1" stroke-width="1"/>' +
+          '<text x="126" y="133" text-anchor="end" font-size="11.2" font-weight="700" fill="#0f172a">Steuer-Netto</text>' +
+          '<rect x="132" y="120" width="' + barW(r.netOhne).toFixed(1) + '" height="18" rx="4" fill="' + netOhneColor + '"/>' +
+          '<text x="' + (138 + barW(r.netOhne)).toFixed(1) + '" y="133" font-size="11" font-weight="700" fill="' + netOhneColor + '">' + (r.netOhne >= 0 ? '+' : '\u2212') + fmtIntEur(Math.abs(r.netOhne)) + '</text>' +
+
+          // Right block: MIT lit. c
+          '<rect x="380" y="10" width="348" height="142" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="1.8"/>' +
+          '<text x="554" y="31" text-anchor="middle" font-size="12" font-weight="700" fill="#991b1b">2. MIT lit. c (' + Math.round(r.sp * 100) + ' % Regeltarif)</text>' +
+          '<text x="494" y="61" text-anchor="end" font-size="10.8" fill="#334155">GmbH-Ersparnis</text>' +
+          '<rect x="500" y="48" width="' + barW(r.ersparnisU).toFixed(1) + '" height="18" rx="4" fill="#16a34a"/>' +
+          '<text x="' + (506 + barW(r.ersparnisU)).toFixed(1) + '" y="61" font-size="10.5" font-weight="700" fill="#15803d">+' + fmtIntEur(r.ersparnisU) + '</text>' +
+
+          '<text x="494" y="93" text-anchor="end" font-size="10.8" fill="#334155">Steuer A (Tarif)</text>' +
+          '<rect x="500" y="80" width="' + barW(r.steuerRegel).toFixed(1) + '" height="18" rx="4" fill="#dc2626"/>' +
+          '<text x="' + (506 + barW(r.steuerRegel)).toFixed(1) + '" y="93" font-size="10.5" font-weight="700" fill="#b91c1c">&minus;' + fmtIntEur(r.steuerRegel) + '</text>' +
+
+          '<line x1="392" y1="108" x2="714" y2="108" stroke="#fecaca" stroke-width="1"/>' +
+          '<text x="494" y="133" text-anchor="end" font-size="11.2" font-weight="700" fill="#0f172a">Steuer-Netto</text>' +
+          '<rect x="500" y="120" width="' + barW(r.netMit).toFixed(1) + '" height="18" rx="4" fill="' + netMitColor + '"/>' +
+          '<text x="' + (506 + barW(r.netMit)).toFixed(1) + '" y="133" font-size="11" font-weight="700" fill="' + netMitColor + '">' + (r.netMit >= 0 ? '+' : '\u2212') + fmtIntEur(Math.abs(r.netMit)) + '</text>' +
+
+          // Bottom summary ribbon
+          '<rect x="12" y="162" width="716" height="34" rx="8" fill="#fff7ed" stroke="#ff6a00" stroke-width="1.6"/>' +
+          '<text x="370" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#c2410c">' + diffLabel + '</text>';
+
+        svgCompare.innerHTML = out;
+      }
+
+      function update() {
+        const r = compute();
+        lblCap.textContent = fmtIntEur(r.cap);
+        lblZp.textContent = (r.zp * 100).toFixed(1).replace('.', ',') + ' % (' + fmtIntEur(r.zinsPrivat) + ')';
+        lblZu.textContent = (r.zu * 100).toFixed(1).replace('.', ',') + ' % (' + fmtIntEur(r.zinsUnternehmen) + ')';
+        lblSu.textContent = Math.round(r.su * 100) + ' %';
+        lblSp.textContent = Math.round(r.sp * 100) + ' %';
+
+        c1U.textContent = '+' + fmtEur(r.ersparnisU);
+        c1P.textContent = '\u2212' + fmtEur(r.steuerAbgSt);
+        c1Net.textContent = fmtSigned(r.netOhne);
+        c1Net.className = r.netOhne >= 0 ? 'pos' : 'neg';
+        c1After.textContent = fmtSigned(r.netOhne + r.bankMarge);
+
+        c2U.textContent = '+' + fmtEur(r.ersparnisU);
+        c2P.textContent = '\u2212' + fmtEur(r.steuerRegel);
+        c2Net.textContent = fmtSigned(r.netMit);
+        c2Net.className = r.netMit >= 0 ? 'pos' : 'neg';
+        c2After.textContent = fmtSigned(r.netMit + r.bankMarge);
+
+        if (r.litCDiff > 0) {
+          insightBar.innerHTML =
+            '<strong>Fazit Steuerarbitrage:</strong> Ohne &sect; 32d Abs. 2 Nr. 1c EStG w&uuml;rde A durch den Tarifunterschied ' +
+            'einen Steuer-Nettoeffekt von <strong>' + fmtSigned(r.netOhne) + '</strong> erzielen. Durch lit. c steigt seine private Steuer um ' +
+            '<strong>' + fmtEur(r.litCDiff) + ' p. a.</strong> (von ' + fmtEur(r.steuerAbgSt) + ' auf ' + fmtEur(r.steuerRegel) +
+            ') &mdash; aus dem Steuervorteil wird eine Gesamt-Steuermehrbelastung von <strong>' + fmtSigned(r.netMit) + '</strong>!';
+        } else {
+          insightBar.innerHTML =
+            '<strong>Exkulpation:</strong> Da der private Grenzsteuersatz (' + Math.round(r.sp * 100) +
+            ' %) nicht &uuml;ber 25 % liegt, entsteht kein Steuerbelastungsvorteil aus dem Abgeltungstarif.';
+        }
+
+        renderSvg(r);
+        sendHeight();
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          presetBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          inpCap.value = btn.dataset.cap;
+          inpZp.value = btn.dataset.zp;
+          inpZu.value = btn.dataset.zu;
+          inpSu.value = btn.dataset.su;
+          inpSp.value = btn.dataset.sp;
+          selSolz.value = btn.dataset.solz;
+          update();
+        });
+      });
+
+      [inpCap, inpZp, inpZu, inpSu, inpSp, selSolz].forEach(function (el) {
+        el.addEventListener('input', function () {
+          presetBtns.forEach(function (b) { b.classList.remove('active'); });
+          update();
+        });
+        el.addEventListener('change', update);
+      });
+
+      function sendHeight() {
+        const height = document.documentElement.scrollHeight;
+        window.parent.postMessage({
+          iframeHeight: height,
+          frameHeight: height,
+          height: height,
+          type: 'resize-iframe',
+          src: window.location.pathname
+        }, '*');
+      }
+      window.addEventListener('load', function () {
+        update();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(sendHeight);
+        }
+      });
+      window.addEventListener('resize', sendHeight);
+      if (window.ResizeObserver) {
+        new ResizeObserver(sendHeight).observe(document.body);
+      }
+      update();
+    })();
+  </script>
+</body>
+</html>

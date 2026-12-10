@@ -1,0 +1,76 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "box-1",
+      "type": "rectangle",
+      "x": 360,
+      "y": 90,
+      "width": 280,
+      "height": 60,
+      "backgroundColor": "#f8fafc",
+      "strokeColor": "#cbd5e1",
+      "label": "1. Steuersubjekt: Natürliche Person (Mensch)?"
+    },
+    {
+      "id": "box-kst",
+      "type": "rectangle",
+      "x": 780,
+      "y": 95,
+      "width": 180,
+      "height": 50,
+      "backgroundColor": "#fff1f2",
+      "strokeColor": "#f43f5e",
+      "label": "Körperschaftsteuer (§ 1 KStG)"
+    },
+    {
+      "id": "box-2",
+      "type": "rectangle",
+      "x": 330,
+      "y": 200,
+      "width": 340,
+      "height": 70,
+      "backgroundColor": "#f8fafc",
+      "strokeColor": "#cbd5e1",
+      "label": "2. Inlandsnexus: Wohnsitz (§ 8 AO) oder gew. Aufenthalt (§ 9 AO)?"
+    },
+    {
+      "id": "box-unbeschraenkt",
+      "type": "rectangle",
+      "x": 50,
+      "y": 315,
+      "width": 280,
+      "height": 110,
+      "backgroundColor": "#ecfdf5",
+      "strokeColor": "#10b981",
+      "label": "Unbeschränkte Steuerpflicht (§ 1 Abs. 1 EStG) -> Welteinkommensprinzip"
+    },
+    {
+      "id": "box-beschraenkt",
+      "type": "rectangle",
+      "x": 660,
+      "y": 315,
+      "width": 280,
+      "height": 110,
+      "backgroundColor": "#eff6ff",
+      "strokeColor": "#3b82f6",
+      "label": "Sonderregime (§ 1 Abs. 2, 3, § 1a) & Beschränkte Steuerpflicht (§ 1 Abs. 4 i.V.m. § 49 EStG)"
+    },
+    {
+      "id": "box-stufenschema",
+      "type": "rectangle",
+      "x": 80,
+      "y": 520,
+      "width": 840,
+      "height": 135,
+      "backgroundColor": "#f8fafc",
+      "strokeColor": "#6366f1",
+      "label": "3. Synthetische Einkommensermittlung (§ 2 EStG): 7 Einkunftsarten -> Summe d. E. -> GdE -> Einkommen -> zvE -> Tarif"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  }
+}

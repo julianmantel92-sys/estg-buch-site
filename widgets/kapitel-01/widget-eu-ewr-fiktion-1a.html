@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interaktiver Simulator: § 1a EStG – Europarechtliche Durchbrechungen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff6a00;
+      --primary-hover: #e05d00;
+      --primary-subtle: #fff5eb;
+      --primary-border: #ffcaa6;
+      --dark: #1f2937;
+      --text: #2b2b2b;
+      --text-muted: #6b7280;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --info: #2563eb;
+      --info-bg: #eff6ff;
+      --radius: 10px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .widget-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .widget-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(to right, #ffffff, var(--primary-subtle));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .widget-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .widget-title span.badge {
+      font-size: 0.75rem;
+      background: var(--primary);
+      color: white;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .widget-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Tab switcher */
+    .tab-bar {
+      display: flex;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 8px;
+      gap: 4px;
+    }
+    .tab-btn {
+      font-family: var(--font);
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    /* Layout */
+    .tab-content {
+      display: none;
+      padding: 22px;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 780px) {
+      .grid-2col { grid-template-columns: 1fr; }
+    }
+
+    /* Panels */
+    .input-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .output-panel {
+      background: #fafbfc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--dark);
+      display: flex;
+      justify-content: space-between;
+    }
+    .form-label span.note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: normal;
+    }
+
+    .input-field {
+      font-family: var(--font);
+      font-size: 0.88rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      outline: none;
+      background: white;
+      transition: border-color 0.15s;
+    }
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+
+    /* Checkbox list */
+    .check-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .check-card:hover {
+      border-color: var(--primary);
+    }
+    .check-card input[type="checkbox"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+    .check-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .check-title {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+    .check-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Diagram flow in panel */
+    .parties-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+    .party-box {
+      flex: 1;
+      padding: 8px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .party-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .party-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin: 2px 0;
+    }
+    .party-role {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .arrow-box {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    /* Status badge */
+    .status-box {
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .status-box.allowed {
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .status-box.denied {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .status-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Calculation Row */
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .metric-val {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hint-box {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 6px;
+      border-left: 3px solid #64748b;
+    }
+  </style>
+</head>
+<body>
+
+<div class="widget-card">
+  <!-- Header -->
+  <div class="widget-header">
+    <div>
+      <div class="widget-title">
+        <span>Europarechtliche Durchbrechungen</span>
+        <span class="badge">§ 1a EStG</span>
+      </div>
+      <div class="widget-subtitle">Interaktive Simulation von Realsplitting & Ehegattenveranlagung im EU-/EWR-Kontext</div>
+    </div>
+    <!-- Tabs -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tabBtn1" onclick="switchTab('realsplitting')">1. Realsplitting (§ 1a Abs. 1 Nr. 1)</button>
+      <button class="tab-btn" id="tabBtn2" onclick="switchTab('splitting')">2. Ehegattensplitting (§ 1a Abs. 1 Nr. 2)</button>
+    </div>
+  </div>
+
+  <!-- TAB 1: REALSPLITTING -->
+  <div class="tab-content active" id="tabRealsplitting">
+    <div class="grid-2col">
+      <!-- Input Column -->
+      <div class="input-panel">
+        <!-- Visual Flow of Parties -->
+        <div class="parties-diagram">
+          <div class="party-box">
+            <div class="party-title">Leistender (§ 10 Abs. 1a)</div>
+            <div class="party-name">Zahlender Ex-Partner</div>
+            <div class="party-role">Inland (unbeschr. stpfl.)</div>
+          </div>
+          <div class="arrow-box">
+            <span>Unterhalt</span>
+            <span>➔</span>
+          </div>
+          <div class="party-box">
+            <div class="party-title">Leistungsempfänger</div>
+            <div class="party-name">Empfangender Ex-Partner</div>
+            <div class="party-role" id="lblEmpfaengerRole">Wohnsitz EU/EWR</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span>Gezahlter Unterhalt (Kalenderjahr)</span>
+            <span class="note">Max. 13.805 € Basisabzug</span>
+          </label>
+          <input type="number" id="inpUnterhalt" class="input-field" value="12000" min="0" step="500" oninput="calcRealsplitting()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Wohnsitzstaat des Leistungsempfängers</label>
+          <select id="selLandEmpfaenger" class="input-field" onchange="calcRealsplitting()">
+            <option value="eu">EU-/EWR-Staat (z. B. Österreich, Frankreich, Polen, Island)</option>
+            <option value="dritt">Drittstaat (z. B. Schweiz, Großbritannien, USA, Türkei)</option>
+          </select>
+        </div>
+
+        <!-- Tatbestandsmerkmale Checkboxes -->
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--dark); margin-top: 4px;">Tatbestandsvoraussetzungen:</div>
+
+        <label class="check-card">
+          <input type="checkbox" id="chkZustimmung" checked onchange="calcRealsplitting()">
+          <div class="check-text">
+            <div class="check-title">Zustimmung des Empfängers liegt vor</div>
+            <div class="check-desc">Empfänger stimmt dem Realsplitting zu (§ 10 Abs. 1a Nr. 1 Satz 2 EStG).</div>
+          </div>
+        </label>
+
+        <label class="check-card">
+          <input type="checkbox" id="chkNachweis" checked onchange="calcRealsplitting()">
+          <div class="check-text">
+            <div class="check-title">Amtliche Besteuerungsbescheinigung liegt vor</div>
+            <div class="check-desc">Nachweis über tatsächliche Besteuerung im EU-/EWR-Wohnsitzstaat (§ 1a Abs. 1 Nr. 1 Satz 2).</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Output Column -->
+      <div class="output-panel">
+        <div class="status-title" style="color: var(--dark);">Prüfungsergebnis Realsplitting:</div>
+
+        <div id="boxStatusReal" class="status-box allowed">
+          <div class="status-title" id="titleStatusReal">✅ Sonderausgabenabzug gewährt</div>
+          <div id="textStatusReal">Der inländische Steuerpflichtige darf die Unterhaltsleistungen als Sonderausgaben nach § 10 Abs. 1a Nr. 1 i. V. m. § 1a Abs. 1 Nr. 1 EStG abziehen.</div>
+        </div>
+
+        <div class="metric-row">
+          <span>Tatsächliche Zahlung:</span>
+          <span class="metric-val" id="valZahlung">12.000 €</span>
+        </div>
+
+        <div class="metric-row">
+          <span>Gesetzlicher Höchstbetrag (§ 10 Abs. 1a):</span>
+          <span class="metric-val">13.805 €</span>
+        </div>
+
+        <div class="metric-row" style="background: var(--primary-subtle); border-color: var(--primary-border);">
+          <span style="font-weight: 700; color: var(--dark);">Als Sonderausgaben abzugsfähig:</span>
+          <span class="metric-val" id="valAbzug" style="color: var(--primary); font-size: 1rem;">12.000 €</span>
+        </div>
+
+        <div class="metric-row">
+          <span>Geschätzte Steuerentlastung (bei ~35% Tarif):</span>
+          <span class="metric-val" id="valErsparnis" style="color: var(--success);">4.200 €</span>
+        </div>
+
+        <div class="hint-box" id="hintKorrespondenz">
+          <strong>💡 Korrespondenzprinzip:</strong> Der Sonderausgabenabzug beim Leistenden wird europarechtlich nur gewährt, weil die Unterhaltszahlungen beim Empfänger im EU-Ausland tatsächlich als Einnahme versteuert werden. Fehlt die Bescheinigung, drohen „weiße Einkünfte“ – das Finanzamt verweigert den Abzug zwingend!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: EHEGATTENSPLITTING -->
+  <div class="tab-content" id="tabSplitting">
+    <div class="grid-2col">
+      <!-- Input Column -->
+      <div class="input-panel">
+        <div class="parties-diagram">
+          <div class="party-box">
+            <div class="party-title">Ehegatte A</div>
+            <div class="party-name">Inlandstätig</div>
+            <div class="party-role">Inländische Einkünfte</div>
+          </div>
+          <div class="arrow-box">
+            <span>Ehe</span>
+            <span>💍</span>
+          </div>
+          <div class="party-box">
+            <div class="party-title">Ehegatte B</div>
+            <div class="party-name">Im EU-/EWR-Ausland</div>
+            <div class="party-role">Auslandseinkünfte</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span>Inländische Einkünfte (Ehegatte A)</span>
+            <span class="note">Unterliegt dt. ESt</span>
+          </label>
+          <input type="number" id="inpEheA" class="input-field" value="65000" min="0" step="1000" oninput="calcSplitting()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span>Ausländische Einkünfte (Ehegatte B)</span>
+            <span class="note">Nicht dt. Steuer unterliegend</span>
+          </label>
+          <input type="number" id="inpEheB" class="input-field" value="8000" min="0" step="500" oninput="calcSplitting()">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            <span>Wohnsitzstaat & BMF-Ländergruppe (Ehegatte B)</span>
+          </label>
+          <select id="selGruppeEhe" class="input-field" onchange="calcSplitting()">
+            <option value="1">Gruppe 1: Voller Grundfreibetrag (100 %) – z. B. AT, FR, NL, ES</option>
+            <option value="0.75">Gruppe 2: 75 % – z. B. Griechenland, Portugal, Tschechien</option>
+            <option value="0.5">Gruppe 3: 50 % – z. B. Polen, Ungarn, Kroatien, Slowakei</option>
+            <option value="0.25">Gruppe 4: 25 % – z. B. Bulgarien, Rumänien</option>
+          </select>
+        </div>
+
+        <label class="check-card">
+          <input type="checkbox" id="chkEheNichtGetrennt" checked onchange="calcSplitting()">
+          <div class="check-text">
+            <div class="check-title">Nicht dauernd getrennt lebend</div>
+            <div class="check-desc">Ehe besteht fort; räumliche Trennung beruht auf Beruf/Familie.</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Output Column -->
+      <div class="output-panel">
+        <div class="status-title" style="color: var(--dark);">Prüfung nach § 1a Abs. 1 Nr. 2 i. V. m. § 1 Abs. 3 EStG:</div>
+
+        <div id="boxStatusSplitting" class="status-box allowed">
+          <div class="status-title" id="titleStatusSplitting">✅ Zusammenveranlagung zulässig</div>
+          <div id="textStatusSplitting">Die Ehegatten können das Splittingverfahren nach § 26 Abs. 1 EStG grenzüberschreitend anwenden!</div>
+        </div>
+
+        <div class="metric-row">
+          <span>Gemeinsame Gesamteinkünfte (A + B):</span>
+          <span class="metric-val" id="valGemeinsam">73.000 €</span>
+        </div>
+
+        <div class="metric-row">
+          <span>1. Relative Wesentlichkeitsgrenze (Mind. 90 %):</span>
+          <span class="metric-val" id="valRelQuote">89,04 %</span>
+        </div>
+
+        <div class="metric-row">
+          <span>2. Absolute Grenze (Doppelter Grundfreibetrag):</span>
+          <span class="metric-val" id="valDoppelGFB">24.168 €</span>
+        </div>
+
+        <div class="metric-row">
+          <span>Tatsächliche Auslandseinkünfte:</span>
+          <span class="metric-val" id="valAuslandIst">8.000 €</span>
+        </div>
+
+        <div class="hint-box">
+          <strong>💡 Doppelter Grundfreibetrag:</strong> Bei der Ehegattenveranlagung nach § 1a Abs. 1 Nr. 2 EStG wird der Grenzbetrag des Grundfreibetrags (12.084 € im VZ 2026) für das gemeinsame Einkommen auf <strong>24.168 €</strong> verdoppelt (vor Abzug der Ländergruppenkürzung).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const GFB_2026 = 12084;
+  const HOECHSTBETRAG_REALSPLITTING = 13805;
+
+  function formatEur(val) {
+    return Math.round(val).toLocaleString('de-DE') + ' €';
+  }
+
+  function switchTab(tab) {
+    const tabBtn1 = document.getElementById('tabBtn1');
+    const tabBtn2 = document.getElementById('tabBtn2');
+    const viewReal = document.getElementById('tabRealsplitting');
+    const viewSplit = document.getElementById('tabSplitting');
+
+    if (tab === 'realsplitting') {
+      tabBtn1.classList.add('active');
+      tabBtn2.classList.remove('active');
+      viewReal.classList.add('active');
+      viewSplit.classList.remove('active');
+      calcRealsplitting();
+    } else {
+      tabBtn1.classList.remove('active');
+      tabBtn2.classList.add('active');
+      viewReal.classList.remove('active');
+      viewSplit.classList.add('active');
+      calcSplitting();
+    }
+    sendHeight();
+  }
+
+  // Calculation Tab 1
+  function calcRealsplitting() {
+    const zahlung = parseFloat(document.getElementById('inpUnterhalt').value) || 0;
+    const land = document.getElementById('selLandEmpfaenger').value;
+    const zustimmung = document.getElementById('chkZustimmung').checked;
+    const nachweis = document.getElementById('chkNachweis').checked;
+
+    const lblRole = document.getElementById('lblEmpfaengerRole');
+    lblRole.textContent = land === 'eu' ? 'Wohnsitz EU/EWR' : 'Wohnsitz Drittstaat';
+
+    const box = document.getElementById('boxStatusReal');
+    const title = document.getElementById('titleStatusReal');
+    const text = document.getElementById('textStatusReal');
+    const valZahlung = document.getElementById('valZahlung');
+    const valAbzug = document.getElementById('valAbzug');
+    const valErsparnis = document.getElementById('valErsparnis');
+
+    valZahlung.textContent = formatEur(zahlung);
+
+    let abzugsfähig = 0;
+    let allowed = false;
+    let reason = "";
+
+    if (land !== 'eu') {
+      allowed = false;
+      reason = "❌ Abzug verwehrt: § 1a Abs. 1 Nr. 1 EStG gilt ausschließlich für Empfänger im EU-/EWR-Raum. Bei Drittstaaten (z. B. Schweiz) ist kein Sonderausgabenabzug nach Realsplitting möglich (höchstens außergewöhnliche Belastungen nach § 33a EStG unter strengen Grenzen).";
+    } else if (!zustimmung) {
+      allowed = false;
+      reason = "❌ Abzug verwehrt: Der Leistungsempfänger muss dem Sonderausgabenabzug zivil- bzw. steuerrechtlich wirksam zustimmen (§ 10 Abs. 1a Nr. 1 Satz 2 EStG).";
+    } else if (!nachweis) {
+      allowed = false;
+      reason = "❌ Abzug verwehrt: Nach § 1a Abs. 1 Nr. 1 Satz 2 EStG ist zwingend eine amtliche Bescheinigung der zuständigen EU-/EWR-Finanzbehörde vorzulegen, dass die Unterhaltszahlungen beim Empfänger der Besteuerung unterliegen!";
+    } else {
+      allowed = true;
+      abzugsfähig = Math.min(zahlung, HOECHSTBETRAG_REALSPLITTING);
+      reason = "✅ Sonderausgabenabzug gewährt: Sämtliche Voraussetzungen des § 1a Abs. 1 Nr. 1 EStG sind erfüllt. Der Abzug ist bis zum gesetzlichen Höchstbetrag von 13.805 € wirksam.";
+    }
+
+    if (allowed) {
+      box.className = "status-box allowed";
+      title.textContent = "✅ Sonderausgabenabzug zulässig";
+      text.textContent = reason;
+      valAbzug.textContent = formatEur(abzugsfähig);
+      valErsparnis.textContent = formatEur(abzugsfähig * 0.35);
+    } else {
+      box.className = "status-box denied";
+      title.textContent = "❌ Kein Realsplitting-Abzug";
+      text.textContent = reason;
+      valAbzug.textContent = "0 €";
+      valErsparnis.textContent = "0 €";
+    }
+  }
+
+  // Calculation Tab 2
+  function calcSplitting() {
+    const eheA = parseFloat(document.getElementById('inpEheA').value) || 0;
+    const eheB = parseFloat(document.getElementById('inpEheB').value) || 0;
+    const faktor = parseFloat(document.getElementById('selGruppeEhe').value) || 1.0;
+    const nichtGetrennt = document.getElementById('chkEheNichtGetrennt').checked;
+
+    const box = document.getElementById('boxStatusSplitting');
+    const title = document.getElementById('titleStatusSplitting');
+    const text = document.getElementById('textStatusSplitting');
+
+    const summe = eheA + eheB;
+    const doppelGFB = 2 * GFB_2026 * faktor;
+    const inlandsQuote = summe > 0 ? (eheA / summe) * 100 : 0;
+
+    document.getElementById('valGemeinsam').textContent = formatEur(summe);
+    document.getElementById('valRelQuote').textContent = inlandsQuote.toFixed(2) + ' % ' + (inlandsQuote >= 90 ? '✅ (≥ 90 %)' : '❌ (< 90 %)');
+    document.getElementById('valDoppelGFB').textContent = formatEur(doppelGFB);
+    document.getElementById('valAuslandIst').textContent = formatEur(eheB);
+
+    if (!nichtGetrennt) {
+      box.className = "status-box denied";
+      title.textContent = "❌ Zusammenveranlagung ausgeschlossen";
+      text.textContent = "Voraussetzung für die Ehegattenveranlagung (§ 26 Abs. 1 EStG) ist, dass die Ehegatten nicht dauernd getrennt leben.";
+      return;
+    }
+
+    const relErfuellt = inlandsQuote >= 90;
+    const absErfuellt = eheB <= doppelGFB;
+
+    if (relErfuellt || absErfuellt) {
+      box.className = "status-box allowed";
+      title.textContent = "✅ Zusammenveranlagung zulässig";
+      let details = [];
+      if (relErfuellt) details.push(`Relative Grenze erfüllt (${inlandsQuote.toFixed(1)} % ≥ 90 %)`);
+      if (absErfuellt) details.push(`Absolute Grenze erfüllt (Ausland ${formatEur(eheB)} ≤ ${formatEur(doppelGFB)})`);
+      text.innerHTML = `Die Voraussetzungen nach <strong>§ 1a Abs. 1 Nr. 2 i. V. m. § 1 Abs. 3 EStG</strong> sind gegeben (${details.join(', ')}). Ehegatte A und B können gemeinsam nach dem <strong>Splittingtarif (§ 32a Abs. 5 EStG)</strong> veranlagt werden.`;
+    } else {
+      box.className = "status-box denied";
+      title.textContent = "❌ Splittingtarif nicht anwendbar";
+      text.textContent = `Beide Wesentlichkeitsgrenzen wurden verfehlt: Die Inlandsquote liegt unter 90 % (${inlandsQuote.toFixed(1)} %) und die Auslandseinkünfte übersteigen den doppelten Grundfreibetrag (${formatEur(eheB)} > ${formatEur(doppelGFB)}). Nur Einzelveranlagung möglich.`;
+    }
+  }
+
+  // Initialize
+  calcRealsplitting();
+  calcSplitting();
+
+  // Auto-resize
+  function sendHeight() {
+    const height = document.documentElement.scrollHeight;
+    window.parent.postMessage({ frameHeight: height }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+</script>
+
+</body>
+</html>

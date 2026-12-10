@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Freiberufler-Status-, Stempeltheorie- &amp; Rechtsform-Simulator (§ 18 EStG)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#ff6a00; --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --success:#10b981; --success-bg:#ecfdf5; --danger:#ef4444; --danger-bg:#fef2f2; --warning:#f59e0b; --warning-bg:#fffbeb; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter', -apple-system, sans-serif; background:var(--bg); color:var(--text); padding:16px; line-height:1.5; }
+    .widget-container { max-width:860px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; box-shadow:0 4px 14px rgba(15,23,42,0.06); overflow:hidden; }
+    .widget-header { background:linear-gradient(135deg, #1e293b, #0f172a); color:#fff; padding:18px 24px; }
+    .widget-header h2 { font-size:1.18rem; font-weight:700; margin-bottom:4px; }
+    .widget-header p { font-size:0.83rem; color:#94a3b8; }
+    .tabs { display:flex; border-bottom:1px solid var(--border); background:#f1f5f9; }
+    .tab-btn { flex:1; padding:11px 14px; background:none; border:none; font-weight:600; font-size:0.87rem; color:var(--muted); cursor:pointer; }
+    .tab-btn.active { color:var(--primary); background:#fff; border-bottom:2px solid var(--primary); }
+    .tab-content { padding:20px 24px; display:none; }
+    .tab-content.active { display:block; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(310px, 1fr)); gap:14px; }
+    .form-group { margin-bottom:12px; }
+    .form-group label { display:block; font-size:0.84rem; font-weight:600; margin-bottom:5px; }
+    .form-control { width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; font-family:inherit; background:#fff; }
+    .result-box { margin-top:16px; padding:16px; border-radius:8px; border-left:4px solid var(--primary); background:#f8fafc; font-size:0.89rem; }
+    .result-box.alert-success { background:var(--success-bg); border-color:var(--success); color:#065f46; }
+    .result-box.alert-danger { background:var(--danger-bg); border-color:var(--danger); color:#991b1b; }
+    .result-box.alert-warning { background:var(--warning-bg); border-color:var(--warning); color:#92400e; }
+    .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.74rem; font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+    .badge-success { background:#d1fae5; color:#065f46; }
+    .badge-danger { background:#fee2e2; color:#991b1b; }
+    .badge-warning { background:#fef3c7; color:#92400e; }
+    .meta-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px; margin-top:10px; }
+    .meta-item { background:rgba(255,255,255,0.75); border:1px solid rgba(0,0,0,0.08); border-radius:6px; padding:8px 10px; font-size:0.82rem; }
+  </style>
+</head>
+<body>
+<div class="widget-container">
+  <div class="widget-header">
+    <h2>Freiberufler-Status- &amp; Stempeltheorie-Simulator (§ 18 vs. § 15 EStG)</h2>
+    <p>Prüfen Sie Katalogberufe, ähnliche Berufe, Stempeltheorie, Trennungs- vs. Abfärbetheorie und Berufsfremde</p>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('t1', this)">1. Berufs- &amp; Katalog-Check (§ 18 Abs. 1)</button>
+    <button class="tab-btn" onclick="switchTab('t2', this)">2. Stempeltheorie &amp; Rechtsform-Check</button>
+  </div>
+
+  <div id="t1" class="tab-content active">
+    <div class="form-group">
+      <label for="beruf-sel">Tätigkeit / Berufsbild auswählen:</label>
+      <select id="beruf-sel" class="form-control" onchange="evalBeruf()">
+        <option value="wing-beratung">Wirtschaftsingenieur (konzeptionelle Projektplanung &amp; Unternehmensberatung)</option>
+        <option value="wing-operativ">Wirtschaftsingenieur (reine operative Projektsteuerung / Termin-Controlling)</option>
+        <option value="ingenieur">Diplom-Ingenieur / Architekt (Bauplanung &amp; Statik)</option>
+        <option value="psychologe">Diplom-Psychologe (klinische Psychotherapie)</option>
+        <option value="apotheker">Apotheker (Betrieb einer öffentlichen Apotheke)</option>
+        <option value="testament">Testamentsvollstrecker / Insolvenzverwalter / Aufsichtsrat</option>
+        <option value="makler">Immobilienmakler / Versicherungsvertreter</option>
+        <option value="it-architekt">IT-Systemarchitekt (komplexe Systementwicklung, Diplom-Niveau)</option>
+        <option value="webshop">Software-Händler / Webshop für Standardsoftware</option>
+        <option value="fitness">Betreiber eines Fitnessstudios (Gerätevermietung ohne Einzelunterricht)</option>
+      </select>
+    </div>
+    <div id="beruf-res" class="result-box"></div>
+  </div>
+
+  <div id="t2" class="tab-content">
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="rf">Rechtsform:</label>
+        <select id="rf" class="form-control" onchange="evalRechtsform()">
+          <option value="einzel">Einzelunternehmer (Einzelpraxis)</option>
+          <option value="persg">Personengesellschaft (GbR / PartG)</option>
+          <option value="gmbh">Kapitalgesellschaft (GmbH / UG)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="stempel">Mitarbeitereinsatz (§ 18 Abs. 1 Nr. 1 S. 3):</label>
+        <select id="stempel" class="form-control" onchange="evalRechtsform()">
+          <option value="ok">Leitend &amp; eigenverantwortlich (Stempeltheorie gewahrt)</option>
+          <option value="vertreten">Vorübergehende Vertretung bei Krankheit (Satz 4)</option>
+          <option value="fail">Nur noch kaufmännische Verwaltung / Delegation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fremd">Berufsfremder Gesellschafter (nur PersG):</label>
+        <select id="fremd" class="form-control" onchange="evalRechtsform()">
+          <option value="no">Nein — alle Partner sind Berufsträger</option>
+          <option value="yes">Ja — mind. 1 Partner ohne Berufsqualifikation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="neben">Gewerbliche Nebentätigkeit (z. B. Produktverkauf):</label>
+        <select id="neben" class="form-control" onchange="evalRechtsform()">
+          <option value="none">Keine gewerbliche Nebentätigkeit</option>
+          <option value="small">Geringfügig (&le; 3,0 % UND &le; 24.500 € Nettoumsatz)</option>
+          <option value="large">Über Bagatellgrenze (&gt; 3,0 % ODER &gt; 24.500 €)</option>
+        </select>
+      </div>
+    </div>
+    <div id="rf-res" class="result-box"></div>
+  </div>
+</div>
+<script>
+  const berufe = {
+    "wing-beratung": { ok:true, norm:"§ 18 Abs. 1 Nr. 1 Satz 2 EStG (Ingenieur / beratender Betriebswirt)", gewst:"0 € (befreit)", eeur:"Dauerhaft zulässig (§ 4 Abs. 3)", text:"<strong>Praxis-Highlight für Wirtschaftsingenieure!</strong> Berät ein Wirtschaftsingenieur Unternehmen <em>konzeptionell</em> auf Basis ingenieurmäßiger Fachkenntnisse (z. B. Produktions-, Logistik- oder Anlagenplanung) oder in mindestens einem Hauptbereich der BWL (Organisation, Controlling, Finanzen), erfüllt er den Katalogberuf des <strong>Ingenieurs</strong> bzw. <strong>beratenden Betriebswirts</strong> nach § 18 Abs. 1 Nr. 1 Satz 2 EStG!" },
+    "wing-operativ": { ok:false, norm:"§ 15 Abs. 2 EStG (Abgrenzungsfalle Projektmanagement!)", gewst:"Ja (§ 2 Abs. 1 GewStG)", eeur:"Nur bei Unterschreiten § 241a HGB / § 141 AO", text:"<strong>Wichtige BFH-Abgrenzung!</strong> Übernimmt der Wirtschaftsingenieur dagegen überwiegend <em>operative</em> Projektsteuerung, bloßes Termin-/Budget-Controlling, Einkauf oder die laufende Umsetzung vor Ort ohne eigene ingenieurmäßige Entwicklungs- oder breite betriebswirtschaftliche Konzeptionsberatung, stuft der BFH dies als gewerbliche Dienstleistung nach <strong>§ 15 Abs. 2 EStG</strong> ein." },
+    ingenieur: { ok:true, norm:"§ 18 Abs. 1 Nr. 1 Satz 2 EStG (Katalogberuf)", gewst:"0 € (befreit)", eeur:"Dauerhaft zulässig (§ 4 Abs. 3)", text:"Ingenieure und Architekten sind ausdrücklich im Katalog des § 18 Abs. 1 Nr. 1 Satz 2 EStG aufgeführt. Reine Planungs-, Beratungs- und Überwachungsleistungen unterliegen weder der Gewerbesteuer noch der Buchführungspflicht nach §§ 140, 141 AO." },
+    psychologe: { ok:true, norm:"§ 18 Abs. 1 Nr. 1 Satz 2 EStG (Ähnlicher Beruf)", gewst:"0 € (befreit)", eeur:"Dauerhaft zulässig (§ 4 Abs. 3)", text:"Diplom-Psychologen stehen zwar nicht wörtlich im Katalog, sind aber in Hochschulausbildung und heilkundlicher Tätigkeit den Ärzten vergleichbar &rarr; anerkannter <strong>ähnlicher Beruf</strong> nach § 18 Abs. 1 Nr. 1 EStG." },
+    apotheker: { ok:false, norm:"§ 15 Abs. 2 EStG (Klassische Klausurfalle!)", gewst:"Ja (§ 2 Abs. 1 GewStG)", eeur:"Nur bei Unterschreiten § 241a HGB / § 141 AO", text:"<strong>Klausurfalle!</strong> Apotheker betreiben Arzneimittelhandel und stehen bewusst <em>nicht</em> im Katalog des § 18 EStG. Sie erzielen stets Einkünfte aus Gewerbebetrieb nach § 15 EStG." },
+    testament: { ok:true, norm:"§ 18 Abs. 1 Nr. 3 EStG (Sonstige selbständige Arbeit)", gewst:"0 € (befreit)", eeur:"Dauerhaft zulässig (§ 4 Abs. 3)", text:"Testamentsvollstrecker, Vermögensverwalter, Insolvenzverwalter und Aufsichtsratsmitglieder nehmen fremde Interessen eigenverantwortlich wahr &rarr; Einkünfte nach § 18 Abs. 1 Nr. 3 EStG." },
+    makler: { ok:false, norm:"§ 15 Abs. 2 EStG (Vermittlungsgewerbe)", gewst:"Ja (§ 2 Abs. 1 GewStG)", eeur:"Abhängig von §§ 140, 141 AO", text:"Immobilienmakler, Versicherungsvertreter und Handelsvertreter üben eine gewerbliche Vermittlungstätigkeit aus — weder Katalogberuf noch sonstige selbständige Arbeit nach § 18 Abs. 1 Nr. 3 EStG." },
+    "it-architekt": { ok:true, norm:"§ 18 Abs. 1 Nr. 1 Satz 2 EStG (Ingenieurähnlicher Beruf)", gewst:"0 € (befreit)", eeur:"Dauerhaft zulässig (§ 4 Abs. 3)", text:"Ein selbständiger Systemarchitekt mit ingenieurmäßiger Hochschul- oder autodidaktischer Qualifikation, der komplexe Software-Architekturen entwickelt, erzielt ingenieurähnliche Einkünfte nach § 18 Abs. 1 Nr. 1 EStG." },
+    webshop: { ok:false, norm:"§ 15 Abs. 2 EStG (Warenhandel)", gewst:"Ja (§ 2 Abs. 1 GewStG)", eeur:"Abhängig von §§ 140, 141 AO", text:"Der Vertrieb von Standardsoftware oder Hardware ohne individuelle schöpferische Entwicklungsleistung ist gewerblicher Handel nach § 15 Abs. 2 EStG." },
+    fitness: { ok:false, norm:"§ 15 Abs. 2 EStG (Gewerblicher Dienstleistungsbetrieb)", gewst:"Ja (§ 2 Abs. 1 GewStG)", eeur:"Abhängig von §§ 140, 141 AO", text:"Die bloße Bereitstellung von Trainingsgeräten steht im Vordergrund, nicht eine persönliche unterrichtende Tätigkeit &rarr; Gewerbebetrieb nach § 15 Abs. 2 EStG." }
+  };
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
+    sendHeight();
+  }
+
+  function evalBeruf() {
+    const b = berufe[document.getElementById('beruf-sel').value];
+    const el = document.getElementById('beruf-res');
+    el.className = 'result-box ' + (b.ok ? 'alert-success' : 'alert-danger');
+    el.innerHTML = `
+      <span class="badge ${b.ok ? 'badge-success' : 'badge-danger'}">${b.ok ? '✅ Selbständige Arbeit (§ 18 EStG)' : '🏢 Gewerbebetrieb (§ 15 EStG)'}</span>
+      <div><strong>Rechtsgrundlage:</strong> ${b.norm}</div>
+      <p style="margin-top:6px;">${b.text}</p>
+      <div class="meta-grid">
+        <div class="meta-item"><strong>Gewerbesteuer:</strong><br>${b.gewst}</div>
+        <div class="meta-item"><strong>EÜR (§ 4 Abs. 3):</strong><br>${b.eeur}</div>
+      </div>
+    `;
+    sendHeight();
+  }
+
+  function evalRechtsform() {
+    const rf = document.getElementById('rf').value;
+    const st = document.getElementById('stempel').value;
+    const fr = document.getElementById('fremd').value;
+    const nb = document.getElementById('neben').value;
+    const el = document.getElementById('rf-res');
+
+    if (rf === 'gmbh') {
+      el.className = 'result-box alert-danger';
+      el.innerHTML = `<span class="badge badge-danger">🏢 Stets Gewerbebetrieb kraft Rechtsform</span><p>Eine Kapitalgesellschaft (GmbH, UG, AG) erzielt gemäß <strong>§ 8 Abs. 2 KStG i. V. m. § 2 Abs. 2 GewStG</strong> stets gewerbliche Einkünfte — selbst wenn alle Gesellschafter Freiberufler sind! Volle GewSt- und Bilanzierungspflicht (§ 6 HGB).</p>`;
+      sendHeight(); return;
+    }
+    if (st === 'fail') {
+      el.className = 'result-box alert-danger';
+      el.innerHTML = `<span class="badge badge-danger">🏢 Verstoß gegen Stempeltheorie &rarr; § 15 EStG</span><p>Da der Berufsträger nicht mehr aufgrund eigener Fachkenntnisse leitend und eigenverantwortlich tätig wird (<strong>§ 18 Abs. 1 Nr. 1 Satz 3 EStG</strong> verletzt), kippt die gesamte Tätigkeit in den <strong>Gewerbebetrieb (§ 15 EStG)</strong>!</p>`;
+      sendHeight(); return;
+    }
+    if (rf === 'persg' && fr === 'yes') {
+      el.className = 'result-box alert-danger';
+      el.innerHTML = `<span class="badge badge-danger">🏢 Berufsfremder Mitunternehmer &rarr; Volle Gewerblichkeit!</span><p>Nach <strong>§ 18 Abs. 4 Satz 2 EStG</strong> müssen <em>alle</em> Mitunternehmer die persönliche Qualifikation erfüllen. Schon ein einziger berufsfremder Gesellschafter macht die gesamte GbR/PartG gewerblich (§ 15 EStG) — <strong>ohne Bagatellgrenze</strong>!</p>`;
+      sendHeight(); return;
+    }
+    if (rf === 'einzel' && nb !== 'none') {
+      el.className = 'result-box alert-warning';
+      el.innerHTML = `<span class="badge badge-warning">⚖️ Trennungstheorie (Einzelunternehmer)</span><p>Da ein <strong>Einzelunternehmer</strong> vorliegt, gilt <strong>§ 15 Abs. 3 Nr. 1 EStG NICHT!</strong> Bei sachlicher und buchhalterischer Trennbarkeit bleibt die freiberufliche Praxis vollständig im <strong>§ 18 EStG</strong> (0 € GewSt) und nur der gewerbliche Nebenzweig wird separat nach § 15 EStG besteuert.</p>`;
+      sendHeight(); return;
+    }
+    if (rf === 'persg' && nb === 'large') {
+      el.className = 'result-box alert-danger';
+      el.innerHTML = `<span class="badge badge-danger">🏢 Vollinfektion durch Abfärbetheorie (§ 15 Abs. 3 Nr. 1)</span><p>Die gewerbliche Nebentätigkeit überschreitet die kumulative BFH-Bagatellgrenze (&gt; 3,0 % ODER &gt; 24.500 €) &rarr; <strong>sämtliche Einkünfte</strong> der Gesellschaft gelten als Gewerbebetrieb mit voller GewSt-Pflicht! <em>Rettung: Auslagerung auf eine Schwester-GbR.</em></p>`;
+      sendHeight(); return;
+    }
+    el.className = 'result-box alert-success';
+    el.innerHTML = `<span class="badge badge-success">✅ Rein freiberuflich (§ 18 EStG)</span><p>Alle Voraussetzungen des <strong>§ 18 Abs. 1 Nr. 1 EStG</strong> sind erfüllt${st === 'vertreten' ? ' (vorübergehende Vertretung ist nach Satz 4 unschädlich)' : ''}${rf === 'persg' && nb === 'small' ? ' und die gewerbliche Nebentätigkeit bleibt innerhalb der BFH-Bagatellgrenze (&le; 3,0 % UND &le; 24.500 €)' : ''}. Ergebnis: <strong>0 € Gewerbesteuer</strong> und dauerhaftes <strong>EÜR-Wahlrecht (§ 4 Abs. 3 EStG)</strong>!</p>`;
+    sendHeight();
+  }
+
+  function sendHeight() {
+    const height = document.documentElement.scrollHeight;
+    window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+  }
+  window.addEventListener('load', () => { evalBeruf(); evalRechtsform(); });
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+</script>
+</body>
+</html>
+

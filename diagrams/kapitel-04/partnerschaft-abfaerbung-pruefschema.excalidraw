@@ -1,0 +1,76 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "quarto-lecture-steuerlehre",
+  "elements": [
+    {
+      "id": "node-start",
+      "type": "rectangle",
+      "x": 230,
+      "y": 54,
+      "width": 500,
+      "height": 54,
+      "backgroundColor": "#f8fafc",
+      "strokeColor": "#cbd5e1",
+      "label": "Zusammenschluss von Freiberuflern (GbR / PartG / PartG mbB)"
+    },
+    {
+      "id": "node-step1",
+      "type": "rectangle",
+      "x": 110,
+      "y": 142,
+      "width": 440,
+      "height": 68,
+      "backgroundColor": "#eff6ff",
+      "strokeColor": "#2563eb",
+      "label": "Stufe 1: Qualifikation aller Partner (§ 18 Abs. 1 Nr. 1 EStG) & Stempeltheorie"
+    },
+    {
+      "id": "node-step2",
+      "type": "rectangle",
+      "x": 110,
+      "y": 252,
+      "width": 440,
+      "height": 64,
+      "backgroundColor": "#eff6ff",
+      "strokeColor": "#2563eb",
+      "label": "Stufe 2: Beteiligung an gewerblicher PersG (§ 15 Abs. 3 Nr. 1 Alt. 2 EStG - Aufwärtsinfektion)"
+    },
+    {
+      "id": "node-step3",
+      "type": "rectangle",
+      "x": 110,
+      "y": 358,
+      "width": 440,
+      "height": 72,
+      "backgroundColor": "#eff6ff",
+      "strokeColor": "#2563eb",
+      "label": "Stufe 3: Gewerbliche Nebentätigkeit > 3 % ODER > 24.500 € (BFH GrS 1/13 - Seitwärtsinfektion)"
+    },
+    {
+      "id": "node-red",
+      "type": "rectangle",
+      "x": 630,
+      "y": 142,
+      "width": 300,
+      "height": 288,
+      "backgroundColor": "#fef2f2",
+      "strokeColor": "#dc2626",
+      "label": "Vollständige Gewerblichkeit (§ 15 Abs. 3 Nr. 1 EStG)"
+    },
+    {
+      "id": "node-green",
+      "type": "rectangle",
+      "x": 110,
+      "y": 494,
+      "width": 440,
+      "height": 114,
+      "backgroundColor": "#ecfdf5",
+      "strokeColor": "#059669",
+      "label": "Einheitlich freiberufliche Einkünfte (§ 18 Abs. 1 Nr. 1 EStG)"
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#ffffff"
+  }
+}

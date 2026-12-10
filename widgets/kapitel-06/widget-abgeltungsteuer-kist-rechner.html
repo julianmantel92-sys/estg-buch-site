@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abgeltungsteuer-, Kirchensteuer- &amp; Günstigerprüfungs-Rechner (§ 32d EStG)</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --border: #e2e8f0;
+    --surface: #f8fafc;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--slate-900); padding: 4px; background: transparent; line-height: 1.5; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%); color: #fff; padding: 16px 20px; }
+  .header h2 { font-size: 1.05rem; font-weight: 700; }
+  .header p { font-size: 0.82rem; color: #c7d2fe; margin-top: 2px; }
+  .body { padding: 18px 20px; }
+  .formula-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+  .formula-label { font-size: 0.74rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .formula-body { font-size: 1rem; font-weight: 600; color: #1e293b; font-family: 'Cambria Math', 'Times New Roman', serif; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--slate-700); margin-bottom: 4px; }
+  .field input, .field select { width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-family: inherit; }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--primary); }
+  .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .box { border: 1.5px solid var(--border); border-radius: 10px; padding: 14px; background: var(--surface); }
+  .box.win { background: var(--green-bg); border-color: var(--green); }
+  .box h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .badge-win { background: var(--green); color: #fff; }
+  .badge-std { background: #e2e8f0; color: var(--slate-700); }
+  .row { display: flex; justify-content: space-between; font-size: 0.84rem; padding: 4px 0; border-bottom: 1px dashed #cbd5e1; }
+  .row:last-child { border-bottom: none; font-weight: 700; font-size: 0.92rem; padding-top: 8px; }
+  .verdict { background: var(--blue-bg); border: 1px solid #bfdbfe; border-left: 4px solid var(--blue); border-radius: 8px; padding: 10px 14px; font-size: 0.83rem; color: #1e3a8a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h2>Abgeltungsteuer-, Kirchensteuer- &amp; Günstigerprüfungs-Rechner (§ 32d EStG)</h2>
+    <p>Berechnung nach § 32d Abs. 1 Satz 4 (Kirchensteuerformel), § 32d Abs. 5 (ausländische Quellensteuer) &amp; § 32d Abs. 6 (Günstigerprüfung)</p>
+  </div>
+  <div class="body">
+    <div class="formula-card">
+      <div class="formula-label">Gesetzliche Berechnungsformel (§ 32d Abs. 1 Satz 4 EStG)</div>
+      <div class="formula-body">ESt = (e &minus; 4 &middot; q) / (4 + k) &nbsp;&nbsp;|&nbsp;&nbsp; SolZ = 5,5 % &middot; ESt &nbsp;&nbsp;|&nbsp;&nbsp; KiSt = k &middot; ESt</div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="brutto">Brutto-Kapitalerträge (&euro;)</label>
+        <input type="number" id="brutto" value="11000" min="0" step="250" />
+      </div>
+      <div class="field">
+        <label for="pb">Sparer-Pauschbetrag (§ 20 Abs. 9)</label>
+        <select id="pb">
+          <option value="1000">1.000 &euro; (Einzelveranlagung)</option>
+          <option value="2000">2.000 &euro; (Zusammenveranlagung)</option>
+          <option value="0">0 &euro; (bereits ausgeschöpft)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="qst">Ausl. Quellensteuer q (&euro;, max. 25 %)</label>
+        <input type="number" id="qst" value="1500" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="kist">Kirchensteuersatz k</label>
+        <select id="kist">
+          <option value="0">0 % (konfessionslos)</option>
+          <option value="0.08" selected>8 % (Bayern / Baden-Württemberg)</option>
+          <option value="0.09">9 % (übrige Bundesländer)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="spers">Persönlicher Grenzsteuersatz (%)</label>
+        <input type="number" id="spers" value="20" min="0" max="45" step="1" />
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="box" id="boxAbg">
+        <h3>Abgeltungsteuer (§ 32d Abs. 1) <span class="badge" id="badgeAbg"></span></h3>
+        <div class="row"><span>Steuerpfl. Kapitaleinkünfte (e)</span><span id="abgE"></span></div>
+        <div class="row"><span>Anrechenbare ausl. Steuer (q)</span><span id="abgQ"></span></div>
+        <div class="row"><span>Ermäßigte Einkommensteuer</span><span id="abgEst"></span></div>
+        <div class="row"><span>Solidaritätszuschlag (5,5 %)</span><span id="abgSolz"></span></div>
+        <div class="row"><span>Kirchensteuer</span><span id="abgKist"></span></div>
+        <div class="row"><span>Deutsche Steuerbelastung gesamt</span><span id="abgGes"></span></div>
+      </div>
+
+      <div class="box" id="boxTarif">
+        <h3>Günstigerprüfung (§ 32d Abs. 6) <span class="badge" id="badgeTarif"></span></h3>
+        <div class="row"><span>Steuerpfl. Kapitaleinkünfte (e)</span><span id="tarE"></span></div>
+        <div class="row"><span>Anrechenbare ausl. Steuer (q)</span><span id="tarQ"></span></div>
+        <div class="row"><span>Tarifliche ESt (nach Anrechnung q)</span><span id="tarEst"></span></div>
+        <div class="row"><span>Solidaritätszuschlag (falls über FG)</span><span id="tarSolz"></span></div>
+        <div class="row"><span>Kirchensteuer</span><span id="tarKist"></span></div>
+        <div class="row"><span>Deutsche Steuerbelastung gesamt</span><span id="tarGes"></span></div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdictBox"></div>
+  </div>
+</div>
+
+<script>
+const fmt = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
+function calc() {
+  const brutto = Math.max(0, Number(document.getElementById('brutto').value) || 0);
+  const pb = Number(document.getElementById('pb').value) || 0;
+  const qstRaw = Math.max(0, Number(document.getElementById('qst').value) || 0);
+  const k = Number(document.getElementById('kist').value) || 0;
+  const sPers = Math.min(45, Math.max(0, Number(document.getElementById('spers').value) || 0));
+
+  const e = Math.max(0, brutto - pb);
+  const qCap = e * 0.25;
+  const q = Math.min(qstRaw, qCap);
+
+  // Abgeltungsteuer § 32d Abs. 1 S. 4
+  const abgEst = Math.max(0, (e - 4 * q) / (4 + k));
+  const abgSolz = abgEst * 0.055;
+  const abgKist = abgEst * k;
+  const abgGes = abgEst + abgSolz + abgKist;
+
+  // Günstigerprüfung § 32d Abs. 6 (mit identischem e nach § 20 Abs. 9!)
+  const tarEstBrutto = e * (sPers / 100);
+  const qTarif = Math.min(q, tarEstBrutto);
+  const tarEst = Math.max(0, tarEstBrutto - qTarif);
+  const tarSolz = sPers >= 42 ? tarEst * 0.055 : 0;
+  const tarKist = tarEst * k;
+  const tarGes = tarEst + tarSolz + tarKist;
+
+  document.getElementById('abgE').textContent = fmt(e);
+  document.getElementById('abgQ').textContent = fmt(q) + (qstRaw > qCap ? ' (gedeckelt auf 25 %)' : '');
+  document.getElementById('abgEst').textContent = fmt(abgEst);
+  document.getElementById('abgSolz').textContent = fmt(abgSolz);
+  document.getElementById('abgKist').textContent = fmt(abgKist);
+  document.getElementById('abgGes').textContent = fmt(abgGes);
+
+  document.getElementById('tarE').textContent = fmt(e);
+  document.getElementById('tarQ').textContent = fmt(qTarif);
+  document.getElementById('tarEst').textContent = fmt(tarEst);
+  document.getElementById('tarSolz').textContent = fmt(tarSolz);
+  document.getElementById('tarKist').textContent = fmt(tarKist);
+  document.getElementById('tarGes').textContent = fmt(tarGes);
+
+  const tarifWins = tarGes < abgGes - 0.005;
+  document.getElementById('boxAbg').className = 'box' + (!tarifWins ? ' win' : '');
+  document.getElementById('boxTarif').className = 'box' + (tarifWins ? ' win' : '');
+  document.getElementById('badgeAbg').className = 'badge ' + (!tarifWins ? 'badge-win' : 'badge-std');
+  document.getElementById('badgeTarif').className = 'badge ' + (tarifWins ? 'badge-win' : 'badge-std');
+  document.getElementById('badgeAbg').textContent = !tarifWins ? 'Günstiger' : 'Teurer';
+  document.getElementById('badgeTarif').textContent = tarifWins ? 'Günstiger' : 'Teurer';
+
+  const diff = Math.abs(abgGes - tarGes);
+  document.getElementById('verdictBox').innerHTML = tarifWins
+    ? '<strong>Ergebnis (§ 32d Abs. 6 EStG):</strong> Die <strong>Günstigerprüfung lohnt sich</strong> und spart <strong>' + fmt(diff) + '</strong> gegenüber der Abgeltungsteuer! Beachten Sie: Auch bei der Günstigerprüfung bleiben das Werbungskostenabzugsverbot (§ 20 Abs. 9) und die Verlusttöpfe (§ 20 Abs. 6) unverändert bestehen (BFH VIII R 13/13).'
+    : '<strong>Ergebnis (§ 32d Abs. 1 EStG):</strong> Die <strong>Abgeltungsteuer ist günstiger</strong> (Vorteil: <strong>' + fmt(diff) + '</strong>). Ein Antrag auf Günstigerprüfung nach § 32d Abs. 6 EStG wäre wirkungslos bzw. gilt als nicht gestellt.';
+
+  sendHeight();
+}
+
+document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calc));
+
+function sendHeight() {
+  const height = document.documentElement.scrollHeight;
+  window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+calc();
+</script>
+</body>
+</html>
