@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Abschluss-Klausurfall (Freifeld-Rechentrainer): Dienstwagenregelung (Ingenieurbüro Hartmann)</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-light: #eef2ff;
+    --primary-dark: #3730a3;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --border: #e2e8f0;
+    --surface: #f8fafc;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --green-border: #a7f3d0;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+    --amber-border: #fde68a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--slate-900); background: transparent; line-height: 1.55; padding: 4px; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%); color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .header-title { font-size: 1.08rem; font-weight: 700; }
+  .header-sub { font-size: 0.82rem; color: #c7d2fe; margin-top: 2px; }
+  .score-pill { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28); border-radius: 999px; padding: 5px 14px; font-size: 0.84rem; font-weight: 600; white-space: nowrap; }
+  .progress-wrap { height: 5px; background: #e2e8f0; width: 100%; }
+  .progress-bar { height: 100%; background: var(--primary); width: 14.3%; transition: width 0.3s ease; }
+
+  .case-box { background: var(--surface); border-bottom: 1px solid var(--border); padding: 14px 22px; }
+  .case-toggle { display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-size: 0.88rem; font-weight: 700; color: var(--primary-dark); user-select: none; }
+  .case-body { margin-top: 10px; font-size: 0.84rem; color: var(--slate-700); display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .case-body.collapsed { display: none; }
+  .case-col { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 8px; padding: 10px 13px; }
+  .case-col h4 { font-size: 0.82rem; color: var(--slate-900); margin-bottom: 5px; }
+  .case-col ul { padding-left: 16px; }
+  .case-col li { margin-bottom: 3px; }
+
+  .main { padding: 20px 22px; }
+  .step-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .step-badge { background: var(--primary-light); color: var(--primary-dark); font-size: 0.76rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.03em; }
+  .law-badge { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); font-size: 0.75rem; font-weight: 600; padding: 2px 9px; border-radius: 6px; cursor: pointer; }
+  .law-badge:hover { background: #d1fae5; }
+  .law-popover { display: none; background: #0f172a; color: #f8fafc; font-size: 0.8rem; padding: 10px 14px; border-radius: 8px; margin: 8px 0 12px 0; line-height: 1.45; }
+  .law-popover.open { display: block; }
+  .question-text { font-size: 0.98rem; font-weight: 600; color: var(--slate-900); margin-bottom: 14px; }
+
+  .inputs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .input-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--slate-700); margin-bottom: 5px; }
+  .input-wrap { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 9px; background: #fff; overflow: hidden; }
+  .input-wrap:focus-within { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+  .input-wrap.ok { border-color: var(--green); background: var(--green-bg); }
+  .input-wrap.err { border-color: var(--red); background: var(--red-bg); }
+  .input-wrap input { flex: 1; border: none; background: transparent; padding: 10px 12px; font-size: 0.96rem; font-weight: 600; font-family: inherit; color: var(--slate-900); outline: none; }
+  .input-unit { padding: 0 12px; font-size: 0.86rem; font-weight: 700; color: var(--slate-500); background: var(--surface); border-left: 1px solid var(--border); align-self: stretch; display: flex; align-items: center; }
+  .input-hint { font-size: 0.76rem; color: var(--slate-500); margin-top: 4px; }
+  .action-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .parse-err { font-size: 0.82rem; color: var(--red); font-weight: 600; display: none; }
+  .parse-err.show { display: inline; }
+
+  .feedback { margin-top: 16px; border-radius: 10px; padding: 14px 16px; font-size: 0.87rem; display: none; }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-bg); border: 1px solid var(--green-border); color: #064e3b; }
+  .feedback.err { background: var(--amber-bg); border: 1px solid var(--amber-border); color: #78350f; }
+  .feedback-title { font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; }
+  .formula-card { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .formula-label { font-size: 0.74rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .formula-body { font-size: 0.95rem; font-weight: 600; color: #1e293b; font-family: 'Cambria Math', 'Times New Roman', serif; }
+
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 14px 22px; background: var(--surface); border-top: 1px solid var(--border); gap: 10px; }
+  .btn { border: 1px solid var(--border); background: #fff; color: var(--slate-700); padding: 8px 16px; border-radius: 8px; font-size: 0.86rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+  .btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); color: #fff; }
+  .btn-check { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn-check:hover:not(:disabled) { background: #047857; color: #fff; }
+
+  .summary { display: none; padding: 20px 22px; }
+  .summary.show { display: block; }
+  .summary-banner { background: var(--primary-light); border: 1px solid #c7d2fe; border-radius: 10px; padding: 16px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .summary-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .summary-table th, .summary-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  .summary-table th { background: var(--surface); font-weight: 700; color: var(--slate-700); }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <div>
+      <div class="header-title">Abschluss-Klausurfall (Freifeld-Rechentrainer): Ingenieurbüro Hartmann (VZ 2026)</div>
+      <div class="header-sub">7 aufeinander aufbauende Rechenstufen &middot; Arbeitnehmer-Dienstwagen &amp; Einzelunternehmer-Entnahme</div>
+    </div>
+    <div class="score-pill" id="scorePill">Punkte: 0 / 7</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+  <div class="case-box">
+    <div class="case-toggle" id="caseToggle">
+      <span>📋 Klausursachverhalt: Ingenieurbüro Dipl.-Ing. Lukas Hartmann (VZ 2026)</span>
+      <span id="caseToggleIcon">▾ Ausblenden</span>
+    </div>
+    <div class="case-body" id="caseBody">
+      <div class="case-col">
+        <h4>🚗 Fahrzeug 1 &mdash; Arbeitnehmerin Jana Weber (Projektleiterin)</h4>
+        <ul>
+          <li>Rein elektrischer Pkw (BEV), neu angeschafft im <strong>August 2025</strong>; BLP: <strong>92.000 &euro;</strong></li>
+          <li>Entfernung Wohnung &ndash; 1. Tätigkeitsstätte: <strong>25 km</strong> (einfach); nur <strong>3 Fahrten/Monat</strong> (= 36 Tage/Jahr; 0,002-%-Einzelbewertung)</li>
+          <li>Monatliche Zuzahlung durch Jana Weber: <strong>100,00 &euro;</strong>; kein Fahrtenbuch</li>
+        </ul>
+      </div>
+      <div class="case-col">
+        <h4>🚙 Fahrzeug 2 &mdash; Einzelunternehmer Dipl.-Ing. Lukas Hartmann</h4>
+        <ul>
+          <li>Verbrenner-Pkw (mit Vorsteuerabzug angeschafft), BLP: <strong>90.000 &euro;</strong>; 65 % betrieblich / 35 % privat (kein ordnungsgemäßes Fahrtenbuch)</li>
+          <li>Keine Fahrten Wohnung &ndash; Betriebsstätte (Büro im eigenen Haus)</li>
+          <li>Gesamtkosten 2026: <strong>8.400 &euro;/Jahr</strong> (= 700 &euro;/Monat), davon <strong>2.400 &euro;/Jahr</strong> (= 200 &euro;/Monat) ohne Vorsteuer (Steuer &amp; Versicherung)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="main" id="quizMain">
+    <div class="step-meta" id="stepMeta"></div>
+    <div class="law-popover" id="lawPopover"></div>
+    <div class="question-text" id="questionText"></div>
+    <div class="inputs-grid" id="inputsWrap"></div>
+    <div class="action-row">
+      <button type="button" class="btn btn-check" id="checkBtn">✓ Ergebnis prüfen</button>
+      <span class="parse-err" id="parseErr">Bitte geben Sie in jedes Feld eine gültige Zahl ein (z. B. 125 oder 125,50).</span>
+    </div>
+    <div class="feedback" id="feedbackBox"></div>
+  </div>
+
+  <div class="summary" id="summaryBox">
+    <div class="summary-banner">
+      <div>
+        <div style="font-size:1.05rem; font-weight:700; color:#1e1b4b;" id="summaryHeadline">Klausurfall abgeschlossen!</div>
+        <div style="font-size:0.86rem; color:#334155;" id="summarySub"></div>
+      </div>
+      <button class="btn btn-primary" id="restartBtn">↻ Klausurfall neu starten</button>
+    </div>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th style="width:12%;">Stufe</th>
+          <th style="width:30%;">Prüfungsgegenstand</th>
+          <th style="width:24%;">Musterlösung</th>
+          <th style="width:34%;">Rechtsgrundlage</th>
+        </tr>
+      </thead>
+      <tbody id="summaryRows"></tbody>
+    </table>
+  </div>
+
+  <div class="nav" id="navBar">
+    <button class="btn" id="prevBtn">&larr; Zurück</button>
+    <span style="font-size:0.82rem; color:#64748b;" id="stepCounter">Teilaufgabe 1 von 7</span>
+    <button class="btn btn-primary" id="nextBtn">Nächste Teilaufgabe &rarr;</button>
+  </div>
+</div>
+<script>
+const QUESTIONS = [
+  {
+    stage: "Stufe 1 · Arbeitnehmer (LSt)",
+    topic: "E-Auto-Förderung & Privatnutzung (Jana Weber)",
+    laws: [
+      { label: "§ 8 Abs. 2 S. 2 EStG", text: "§ 8 Abs. 2 Satz 2 EStG: Für die private Nutzung eines betrieblichen Kfz gilt § 6 Abs. 1 Nr. 4 Satz 2 EStG entsprechend." },
+      { label: "§ 6 Abs. 1 Nr. 4 S. 2 Nr. 3", text: "§ 6 Abs. 1 Nr. 4 Satz 2 Nr. 3 EStG: Bei reinen E-Autos wird ein Viertel (0,25 %) angesetzt, wenn der BLP bei Anschaffung nach dem 30.06.2025 höchstens 100.000 € beträgt." }
+    ],
+    q: "Berechnen Sie den monatlichen geldwerten Vorteil für die reine Privatnutzung des im August 2025 angeschafften E-Dienstwagens (BLP 92.000 €, vor Zuzahlung):",
+    fields: [
+      { label: "Privatnutzung pro Monat (LSt)", unit: "€", placeholder: "Betrag in €", expected: 230, tol: 0.05, display: "230,00 €" }
+    ],
+    formulaTitle: "Bemessungsgrundlage E-Auto (§ 6 Abs. 1 Nr. 4 S. 2 Nr. 3 EStG)",
+    formula: "92.000 &euro; &middot; 25 % = 23.000 &euro; &nbsp;&rarr;&nbsp; 1 % &middot; 23.000 &euro; = 230,00 &euro;/Monat",
+    feedback: "Für reine E-Autos ab 01.07.2025 liegt der Deckel bei <strong>100.000 &euro;</strong>. Da 92.000 &euro; &le; 100.000 &euro; ist, wird der BLP geviertelt (23.000 &euro;) &rarr; 1 % = <strong>230,00 &euro;/Monat</strong>.",
+    summaryResult: "230,00 &euro;/Monat (0,25-%-Regel)",
+    summaryLaw: "§ 8 Abs. 2 S. 2, § 6 Abs. 1 Nr. 4 S. 2 Nr. 3 EStG"
+  },
+  {
+    stage: "Stufe 2 · Arbeitnehmer (LSt)",
+    topic: "0,002-%-Einzelbewertung & Zuzahlung (Jana Weber)",
+    laws: [
+      { label: "BMF 04.04.2018 (0,002 %)", text: "BMF 04.04.2018: Einzelbewertung mit 0,002 % des (ggf. geviertelten) BLP je Entfernungskilometer und tatsächlicher Fahrt (max. 180 Tage/Jahr)." }
+    ],
+    q: "Jana Weber fährt nur 3-mal/Monat ins Büro (25 km einfach; 0,002-%-Einzelbewertung) und zahlt monatlich 100,00 € zu. Berechnen Sie den gesamten lohnsteuerpflichtigen Sachbezug pro Monat:",
+    fields: [
+      { label: "Lohnsteuerpflichtiger Sachbezug/Monat", unit: "€", placeholder: "Betrag in €", expected: 164.5, tol: 0.05, display: "164,50 €" }
+    ],
+    formulaTitle: "Lohnsteuerpflichtiger Sachbezug inkl. Wege &amp; Zuzahlung",
+    formula: "Wege: 3 &middot; 25 km &middot; 0,002 % &middot; 23.000 &euro; = 34,50 &euro; &nbsp;&rarr;&nbsp; 230,00 + 34,50 &minus; 100,00 = 164,50 &euro;/Monat",
+    feedback: "Wege-Einzelbewertung auf Basis der geviertelten BMG (23.000 &euro;): 3 &middot; 25 &middot; 0,002 % &middot; 23.000 = <strong>34,50 &euro;</strong>. Abzgl. 100,00 &euro; Zuzahlung (BMF 18.11.2009) = <strong>164,50 &euro;/Monat</strong>.",
+    summaryResult: "164,50 &euro;/Monat",
+    summaryLaw: "§ 8 Abs. 2 S. 3 EStG, BMF 04.04.2018 &amp; 18.11.2009"
+  },
+  {
+    stage: "Stufe 3 · Arbeitnehmer (Anlage N)",
+    topic: "Entfernungspauschale bei 0,002-%-Einzelbewertung",
+    laws: [
+      { label: "§ 9 Abs. 1 S. 3 Nr. 4 S. 2", text: "§ 9 Abs. 1 Satz 3 Nr. 4 Satz 2 EStG (VZ 2026): Einheitliche Entfernungspauschale von 0,38 € ab dem 1. vollen Kilometer für jeden tatsächlich gefahrenen Arbeitstag." }
+    ],
+    q: "Berechnen Sie die abziehbare Entfernungspauschale (Anlage N) für Jana Webers 36 tatsächlich gefahrene Bürotage im Jahr 2026 (25 km einfach):",
+    fields: [
+      { label: "Entfernungspauschale (Jahr 2026)", unit: "€", placeholder: "Betrag in €", expected: 342, tol: 0.05, display: "342,00 €" }
+    ],
+    formulaTitle: "Entfernungspauschale VZ 2026 (§ 9 Abs. 1 S. 3 Nr. 4 S. 2 EStG)",
+    formula: "36 Tage &middot; 25 km &middot; 0,38 &euro;/km = 342,00 &euro;",
+    feedback: "Weil 0,002 % auf der Lohnabrechnung versteuert wurden, steht für alle 36 tatsächlich gefahrenen Tage die einheitliche Entfernungspauschale (0,38 &euro;/km ab km 1) zu: 36 &middot; 25 &middot; 0,38 = <strong>342,00 &euro;</strong>.",
+    summaryResult: "342,00 &euro;/Jahr",
+    summaryLaw: "§ 9 Abs. 1 S. 3 Nr. 4 S. 2 EStG (0,38 &euro;/km)"
+  },
+  {
+    stage: "Stufe 4 · Arbeitgeber (USt)",
+    topic: "USt auf Jana Webers E-Dienstwagen (Doppel-Falle!)",
+    laws: [
+      { label: "Abschn. 1.8 Abs. 8 UStAE", text: "Abschn. 1.8 Abs. 8 UStAE: Kein E-Auto-Rabatt in der USt (Satz 3); AN-Zuzahlungen mindern USt-BMG nicht (Satz 4); Pauschalwert = Bruttobetrag (÷ 1,19)." }
+    ],
+    q: "Berechnen Sie für das Ingenieurbüro die monatliche umsatzsteuerliche Netto-Bemessungsgrundlage und die fällige Umsatzsteuer (19 %) für Jana Webers E-Dienstwagen (kein E-Auto-Rabatt, keine Minderung durch Zuzahlung!):",
+    fields: [
+      { label: "Monatliche USt-Netto-BMG", unit: "€", placeholder: "Betrag in €", expected: 889.08, tol: 0.05, display: "889,08 €" },
+      { label: "Monatliche Umsatzsteuer (19 %)", unit: "€", placeholder: "Betrag in €", expected: 168.92, tol: 0.05, display: "168,92 €" }
+    ],
+    formulaTitle: "USt beim Arbeitgeber — Tauschähnlicher Umsatz (Abschn. 1.8 Abs. 8 UStAE)",
+    formula: "Brutto: (92.000 &middot; 1 %) + (3 &middot; 25 &middot; 0,002 % &middot; 92.000) = 1.058,00 &euro; &nbsp;&rarr;&nbsp; &divide; 1,19 = 889,08 &euro; Netto | 168,92 &euro; USt",
+    feedback: "In der USt gelten weder die 0,25-%-Viertelung noch die Zuzahlungs-Minderung! Aus dem ungekürzten Bruttowert von 1.058,00 &euro; werden 19 % herausgerechnet &rarr; <strong>889,08 &euro;</strong> Netto und <strong>168,92 &euro;</strong> USt.",
+    summaryResult: "BMG 889,08 &euro; | USt 168,92 &euro;",
+    summaryLaw: "§ 3 Abs. 12 S. 2 UStG, Abschn. 1.8 Abs. 8 UStAE"
+  },
+  {
+    stage: "Stufe 5 · Einzelunternehmer (EStG)",
+    topic: "Kostendeckelung ohne Fahrtenbuch (Lukas Hartmann)",
+    laws: [
+      { label: "BMF 18.11.2009", text: "BMF 18.11.2009: Übersteigt der 1-%-Wert die tatsächlichen Gesamtkosten, wird ertragsteuerlich auf 100 % der Gesamtkosten gedeckelt (ohne ordnungsgemäßes Fahrtenbuch keine Kürzung auf den Privatanteil!)." }
+    ],
+    q: "Lukas Hartmann nutzt seinen bereits vollständig abgeschriebenen Pkw (ab Jahr 7, AfA & § 15a UStG = 0 €; BLP 90.000 €, 65 % betrieblich / 35 % privat, kein Fahrtenbuch, keine Wege) bei laufenden Gesamtkosten von 8.400 €/Jahr (700 €/Monat). Wie hoch ist die monatliche ertragsteuerliche Entnahme?",
+    fields: [
+      { label: "Monatliche EStG-Entnahme (Kostendeckelung)", unit: "€", placeholder: "Betrag in €", expected: 700, tol: 0.05, display: "700,00 €" }
+    ],
+    formulaTitle: "Ertragsteuerliche Kostendeckelung (§ 6 Abs. 1 Nr. 4 EStG, BMF 18.11.2009)",
+    formula: "1-%-Wert 900 &euro;/Monat &gt; Gesamtkosten 700 &euro;/Monat &nbsp;&rarr;&nbsp; Deckelung auf 100 % = 700,00 &euro;/Monat",
+    feedback: "Ohne ordnungsgemäßes Fahrtenbuch erfolgt ertragsteuerlich <strong>keine</strong> Kürzung auf 35 % — gedeckelt wird exakt auf <strong>100 % der Gesamtkosten = 700,00 &euro;/Monat</strong> (8.400 &euro;/Jahr).",
+    summaryResult: "700,00 &euro;/Monat (100 % Kosten)",
+    summaryLaw: "R 4.2 Abs. 1 EStR, BMF 18.11.2009"
+  },
+  {
+    stage: "Stufe 6 · Einzelunternehmer (USt)",
+    topic: "USt-Systembruch bei Kostendeckelung (Lukas Hartmann)",
+    laws: [
+      { label: "§ 10 Abs. 4 S. 1 Nr. 2 UStG", text: "§ 10 Abs. 4 Satz 1 Nr. 2 UStG: Bei Kostendeckelung entfällt die 80-%-Pauschale; Schätzung anhand der vorsteuerbelasteten Kosten × Privatanteil." }
+    ],
+    q: "Ermitteln Sie für Lukas Hartmann (vorsteuerbelastete Kosten 6.000 €/Jahr = 500 €/Monat; Privatanteil 35 %) die monatliche USt-Bemessungsgrundlage und die monatliche Umsatzsteuer (19 %):",
+    fields: [
+      { label: "Monatliche USt-BMG (Schätzung)", unit: "€", placeholder: "Betrag in €", expected: 175, tol: 0.05, display: "175,00 €" },
+      { label: "Monatliche Umsatzsteuer (19 %)", unit: "€", placeholder: "Betrag in €", expected: 33.25, tol: 0.05, display: "33,25 €" }
+    ],
+    formulaTitle: "Sachgerechte Schätzung (§ 10 Abs. 4 S. 1 Nr. 2 UStG)",
+    formula: "500 &euro;/Monat &middot; 35 % = 175,00 &euro; Netto-BMG &nbsp;&rarr;&nbsp; &times; 19 % = 33,25 &euro;/Monat USt",
+    feedback: "Bei Kostendeckelung entfällt die 80-%-Pauschale. Nur die vorsteuerbelasteten Kosten (500 &euro;/Monat) werden mit 35 % multipliziert &rarr; <strong>175,00 &euro;</strong> BMG und <strong>33,25 &euro;</strong> USt.",
+    summaryResult: "BMG 175,00 &euro; | USt 33,25 &euro;",
+    summaryLaw: "§ 3 Abs. 9a Nr. 1, § 10 Abs. 4 S. 1 Nr. 2 UStG"
+  },
+  {
+    stage: "Stufe 7 · Einzelunternehmer (SKR 03)",
+    topic: "Monatliche SKR-03-Buchung bei Kostendeckelung",
+    laws: [
+      { label: "SKR 03: 1880 / 8921 / 8924", text: "8921 = Verwendung von Gegenständen 19 % USt (Netto-BMG); 8924 = Verwendung von Gegenständen ohne USt (Differenz bis zur gedeckelten ESt-Entnahme)." }
+    ],
+    q: "Teilen Sie die monatliche EStG-Entnahme (700,00 €) korrekt auf die beiden Ertragskonten 8921 (19 % USt) und 8924 (ohne USt) im SKR 03 auf:",
+    fields: [
+      { label: "Konto 8921 (19 % USt, netto)", unit: "€", placeholder: "Betrag in €", expected: 175, tol: 0.05, display: "175,00 €" },
+      { label: "Konto 8924 (ohne USt)", unit: "€", placeholder: "Betrag in €", expected: 525, tol: 0.05, display: "525,00 €" }
+    ],
+    formulaTitle: "SKR-03-Aufteilung (monatlich)",
+    formula: "8921: 175,00 &euro; (+ 33,25 &euro; auf 1776) &nbsp;|&nbsp; 8924: 700,00 &minus; 175,00 = 525,00 &euro; &nbsp;(1880 Soll: 733,25 &euro;)",
+    feedback: "Auf <strong>8921</strong> steht exakt die USt-BMG (<strong>175,00 &euro;</strong> + 33,25 &euro; USt auf 1776); die Differenz bis zur gedeckelten Entnahme (700 &minus; 175 = <strong>525,00 &euro;</strong>) wird ohne USt auf <strong>8924</strong> gebucht!",
+    summaryResult: "8921: 175,00 &euro; | 8924: 525,00 &euro;",
+    summaryLaw: "SKR 03 (1880 an 8921 / 8924 / 1776)"
+  }
+];
+
+function parseGermanNumber(raw) {
+  let s = String(raw || "").trim().replace(/€|EUR/gi, "").replace(/\s+/g, "");
+  if (!s) return NaN;
+  if (s.includes(",") && s.includes(".")) s = s.replace(/\./g, "").replace(",", ".");
+  else if (s.includes(",")) s = s.replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  const n = Number(s);
+  return Number.isFinite(n) ? n : NaN;
+}
+
+let current = 0;
+const state = QUESTIONS.map(q => ({ checked: false, passed: false, values: q.fields.map(() => ""), fieldOk: q.fields.map(() => false) }));
+
+const scorePill = document.getElementById("scorePill");
+const progressBar = document.getElementById("progressBar");
+const stepMeta = document.getElementById("stepMeta");
+const lawPopover = document.getElementById("lawPopover");
+const questionText = document.getElementById("questionText");
+const inputsWrap = document.getElementById("inputsWrap");
+const checkBtn = document.getElementById("checkBtn");
+const parseErr = document.getElementById("parseErr");
+const feedbackBox = document.getElementById("feedbackBox");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const stepCounter = document.getElementById("stepCounter");
+const quizMain = document.getElementById("quizMain");
+const summaryBox = document.getElementById("summaryBox");
+const navBar = document.getElementById("navBar");
+
+document.getElementById("caseToggle").addEventListener("click", () => {
+  const body = document.getElementById("caseBody");
+  const icon = document.getElementById("caseToggleIcon");
+  body.classList.toggle("collapsed");
+  icon.textContent = body.classList.contains("collapsed") ? "▸ Einblenden" : "▾ Ausblenden";
+  sendHeight();
+});
+
+function getScore() { return state.reduce((acc, s) => acc + (s.passed ? 1 : 0), 0); }
+
+function checkCurrent() {
+  const item = QUESTIONS[current];
+  const st = state[current];
+  const inputs = Array.from(inputsWrap.querySelectorAll("input"));
+  const parsed = inputs.map(inp => parseGermanNumber(inp.value));
+  if (parsed.some(v => Number.isNaN(v))) { parseErr.classList.add("show"); sendHeight(); return; }
+  parseErr.classList.remove("show");
+  st.values = inputs.map(inp => inp.value);
+  st.fieldOk = item.fields.map((f, idx) => Math.abs(parsed[idx] - f.expected) <= f.tol);
+  st.checked = true;
+  st.passed = st.fieldOk.every(Boolean);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  quizMain.style.display = "block";
+  navBar.style.display = "flex";
+  summaryBox.classList.remove("show");
+
+  const item = QUESTIONS[current];
+  const st = state[current];
+  scorePill.textContent = "Punkte: " + getScore() + " / " + QUESTIONS.length;
+  progressBar.style.width = (((current + 1) / QUESTIONS.length) * 100).toFixed(1) + "%";
+  stepCounter.textContent = "Teilaufgabe " + (current + 1) + " von " + QUESTIONS.length;
+
+  lawPopover.classList.remove("open");
+  lawPopover.innerHTML = "";
+  parseErr.classList.remove("show");
+
+  stepMeta.innerHTML = '<span class="step-badge">' + item.stage + '</span>' +
+    item.laws.map((l, idx) => '<button type="button" class="law-badge" data-idx="' + idx + '">' + l.label + '</button>').join("");
+
+  stepMeta.querySelectorAll(".law-badge").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const law = item.laws[Number(btn.dataset.idx)];
+      if (lawPopover.classList.contains("open") && lawPopover.dataset.active === btn.dataset.idx) {
+        lawPopover.classList.remove("open");
+      } else {
+        lawPopover.innerHTML = "<strong>" + law.label + ":</strong> " + law.text;
+        lawPopover.dataset.active = btn.dataset.idx;
+        lawPopover.classList.add("open");
+      }
+      sendHeight();
+    });
+  });
+
+  questionText.textContent = (current + 1) + ". " + item.q;
+  inputsWrap.innerHTML = item.fields.map((f, idx) => {
+    let wrapCls = "input-wrap";
+    if (st.checked) wrapCls += st.fieldOk[idx] ? " ok" : " err";
+    const hint = st.checked
+      ? (st.fieldOk[idx] ? "✓ Korrekt (" + f.display + ")" : "✗ Erwartet: " + f.display)
+      : "Komma oder Punkt zulässig (z. B. 125,50)";
+    return '<div class="input-group">' +
+      '<label for="fld_' + idx + '">' + f.label + '</label>' +
+      '<div class="' + wrapCls + '">' +
+        '<input type="text" inputmode="decimal" id="fld_' + idx + '" placeholder="' + f.placeholder + '" value="' + st.values[idx].replace(/"/g, "&quot;") + '"' + (st.checked ? " disabled" : "") + ' />' +
+        '<span class="input-unit">' + f.unit + '</span>' +
+      '</div>' +
+      '<div class="input-hint">' + hint + '</div>' +
+    '</div>';
+  }).join("");
+
+  inputsWrap.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("keydown", e => { if (e.key === "Enter" && !st.checked) checkCurrent(); });
+  });
+
+  checkBtn.disabled = st.checked;
+  checkBtn.style.display = st.checked ? "none" : "inline-block";
+
+  if (st.checked) {
+    feedbackBox.className = "feedback show " + (st.passed ? "ok" : "err");
+    feedbackBox.innerHTML =
+      '<div class="feedback-title">' + (st.passed ? "✓ Exakt berechnet!" : "✗ Abweichung — Musterlösung:") + '</div>' +
+      '<div class="formula-card"><div class="formula-label">' + item.formulaTitle + '</div><div class="formula-body">' + item.formula + '</div></div>' +
+      '<div>' + item.feedback + '</div>';
+  } else {
+    feedbackBox.className = "feedback";
+    feedbackBox.innerHTML = "";
+  }
+
+  prevBtn.disabled = current === 0;
+  nextBtn.textContent = current === QUESTIONS.length - 1 ? "Gutachten-Übersicht anzeigen →" : "Nächste Teilaufgabe →";
+  sendHeight();
+}
+
+function renderSummary() {
+  quizMain.style.display = "none";
+  navBar.style.display = "none";
+  summaryBox.classList.add("show");
+  const sc = getScore();
+  scorePill.textContent = "Punkte: " + sc + " / " + QUESTIONS.length;
+  progressBar.style.width = "100%";
+
+  document.getElementById("summaryHeadline").textContent = "Gesamtergebnis: " + sc + " von " + QUESTIONS.length + " Punkten";
+  document.getElementById("summarySub").textContent =
+    sc === QUESTIONS.length ? "Hervorragend! Alle 7 Rechenstufen fehlerfrei berechnet."
+    : sc >= 5 ? "Sehr solide Klausurleistung! Prüfen Sie unten die markierten Details."
+    : "Wiederholen Sie die USt-Systembrüche (E-Auto & Kostendeckelung) und starten Sie einen zweiten Durchlauf.";
+
+  document.getElementById("summaryRows").innerHTML = QUESTIONS.map((item, i) => {
+    const ok = state[i].passed;
+    return '<tr><td><strong>Stufe ' + (i + 1) + '</strong> ' + (ok ? '<span style="color:#059669;">✓</span>' : '<span style="color:#dc2626;">✗</span>') + '</td>' +
+      '<td>' + item.topic + '</td><td><strong>' + item.summaryResult + '</strong></td><td>' + item.summaryLaw + '</td></tr>';
+  }).join("");
+  sendHeight();
+}
+
+checkBtn.addEventListener("click", checkCurrent);
+prevBtn.addEventListener("click", () => { if (current > 0) { current--; renderQuestion(); } });
+nextBtn.addEventListener("click", () => {
+  if (current < QUESTIONS.length - 1) { current++; renderQuestion(); }
+  else { renderSummary(); }
+});
+document.getElementById("restartBtn").addEventListener("click", () => {
+  state.forEach((s, i) => { s.checked = false; s.passed = false; s.values = QUESTIONS[i].fields.map(() => ""); s.fieldOk = QUESTIONS[i].fields.map(() => false); });
+  current = 0;
+  renderQuestion();
+});
+
+function sendHeight() {
+  const height = document.documentElement.scrollHeight;
+  window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+renderQuestion();
+</script>
+</body>
+</html>

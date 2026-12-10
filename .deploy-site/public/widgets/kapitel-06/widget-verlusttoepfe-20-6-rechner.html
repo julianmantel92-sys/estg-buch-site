@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verlustverrechnungstöpfe (§ 20 Abs. 6 &amp; Abs. 9 EStG)</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-bg: #eef2ff;
+    --accent: #ff6a00;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --border: #e2e8f0;
+    --surface: #f8fafc;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --amber: #d97706;
+    --amber-bg: #fffbeb;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--slate-900); padding: 4px; background: transparent; line-height: 1.5; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%); color: #fff; padding: 16px 20px; }
+  .header h2 { font-size: 1.05rem; font-weight: 700; }
+  .header p { font-size: 0.82rem; color: #c7d2fe; margin-top: 2px; }
+  .body { padding: 18px 20px; }
+  .formula-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; }
+  .formula-label { font-size: 0.74rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .formula-body { font-size: 0.94rem; font-weight: 600; color: #1e293b; font-family: 'Cambria Math', 'Times New Roman', serif; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--slate-700); margin-bottom: 4px; }
+  .field input, .field select { width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-family: inherit; }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--primary); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px; }
+  .kpi-title { font-size: 0.74rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; }
+  .kpi-val { font-size: 1.15rem; font-weight: 800; margin-top: 3px; color: var(--slate-900); }
+  .kpi.green { background: var(--green-bg); border-color: #a7f3d0; }
+  .kpi.green .kpi-val { color: var(--green); }
+  .kpi.red { background: var(--red-bg); border-color: #fecaca; }
+  .kpi.red .kpi-val { color: var(--red); }
+  .kpi.amber { background: var(--amber-bg); border-color: #fde68a; }
+  .kpi.amber .kpi-val { color: var(--amber); }
+  .steps-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-bottom: 12px; }
+  .steps-table th, .steps-table td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+  .steps-table th { background: var(--surface); color: var(--slate-700); font-weight: 700; }
+  .steps-table td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+  .notice { background: var(--amber-bg); border: 1px solid #fde68a; border-left: 4px solid var(--amber); border-radius: 8px; padding: 10px 13px; font-size: 0.82rem; color: #78350f; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h2>Verlustverrechnungstopf-Simulator (§ 20 Abs. 6 &amp; Abs. 9 EStG)</h2>
+    <p>Aktienverlusttopf, allgemeiner Verlusttopf, vorrangige Verlustverrechnung vor Sparer-Pauschbetrag &amp; Brandmauer zu § 19 EStG</p>
+  </div>
+  <div class="body">
+    <div class="formula-card">
+      <div class="formula-label">Gesetzliche Prüfungsreihenfolge (§ 20 Abs. 6 &amp; Abs. 9 Satz 4 EStG)</div>
+      <div class="formula-body">1. Aktienverluste nur mit Aktiengewinnen &nbsp;&rarr;&nbsp; 2. Sonstige Verluste mit allen positiven Erträgen &nbsp;&rarr;&nbsp; 3. Sparer-Pauschbetrag (max. bis 0 &euro;)</div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="aktGew">Aktienveräußerungsgewinne (&euro;)</label>
+        <input type="number" id="aktGew" value="3000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="sonstErt">Zinsen, Dividenden &amp; Anleihegewinne (&euro;)</label>
+        <input type="number" id="sonstErt" value="4500" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="aktVerl">Aktienveräußerungsverluste (&euro;, § 20 VI S. 4)</label>
+        <input type="number" id="aktVerl" value="6000" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="allgVerl">Sonstige Kapitalverluste (&euro;, Anleihen/Derivate)</label>
+        <input type="number" id="allgVerl" value="1200" min="0" step="100" />
+      </div>
+      <div class="field">
+        <label for="veranl">Veranlagungsform (§ 20 Abs. 9)</label>
+        <select id="veranl">
+          <option value="1000">Einzelveranlagung (1.000 &euro; Sparer-PB)</option>
+          <option value="2000">Zusammenveranlagung (2.000 &euro; Sparer-PB)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="gehalt">Positive Einkünfte § 19 EStG (&euro;, Brandmauer)</label>
+        <input type="number" id="gehalt" value="55000" min="0" step="1000" />
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi green">
+        <div class="kpi-title">Steuerpfl. Einkünfte § 20</div>
+        <div class="kpi-val" id="kpiEink">0,00 &euro;</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-title">AbgSt + SolZ (26,375 %)</div>
+        <div class="kpi-val" id="kpiSteuer">0,00 &euro;</div>
+      </div>
+      <div class="kpi red">
+        <div class="kpi-title">Aktien-Verlustvortrag</div>
+        <div class="kpi-val" id="kpiAktVortrag">0,00 &euro;</div>
+      </div>
+      <div class="kpi amber">
+        <div class="kpi-title">Allg. Verlustvortrag</div>
+        <div class="kpi-val" id="kpiAllgVortrag">0,00 &euro;</div>
+      </div>
+    </div>
+
+    <table class="steps-table">
+      <thead>
+        <tr>
+          <th>Rechenschritt nach § 20 Abs. 6 &amp; Abs. 9 EStG</th>
+          <th style="text-align:right;">Betrag</th>
+        </tr>
+      </thead>
+      <tbody id="stepsBody"></tbody>
+    </table>
+
+    <div class="notice" id="noticeBox"></div>
+  </div>
+</div>
+
+<script>
+const fmt = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
+function calc() {
+  const aktGew = Math.max(0, Number(document.getElementById('aktGew').value) || 0);
+  const sonstErt = Math.max(0, Number(document.getElementById('sonstErt').value) || 0);
+  const aktVerl = Math.max(0, Number(document.getElementById('aktVerl').value) || 0);
+  const allgVerl = Math.max(0, Number(document.getElementById('allgVerl').value) || 0);
+  const pbMax = Number(document.getElementById('veranl').value) || 1000;
+  const gehalt = Math.max(0, Number(document.getElementById('gehalt').value) || 0);
+
+  // 1. Aktienverlusttopf (§ 20 Abs. 6 S. 4): nur mit Aktiengewinnen
+  const verrAkt = Math.min(aktGew, aktVerl);
+  const restAktGew = aktGew - verrAkt;
+  const aktVortrag = aktVerl - verrAkt;
+
+  // 2. Allgemeiner Verlusttopf: mit sonstigen Erträgen UND verbleibenden Aktiengewinnen
+  const poolPos = sonstErt + restAktGew;
+  const verrAllg = Math.min(poolPos, allgVerl);
+  const zwSumme = poolPos - verrAllg;
+  const allgVortrag = allgVerl - verrAllg;
+
+  // 3. Sparer-Pauschbetrag (§ 20 Abs. 9 S. 4): nach Verlustverrechnung, max bis 0
+  const pbGenutzt = Math.min(zwSumme, pbMax);
+  const stpflEink = zwSumme - pbGenutzt;
+  const steuer = stpflEink * 0.26375;
+
+  document.getElementById('kpiEink').textContent = fmt(stpflEink);
+  document.getElementById('kpiSteuer').textContent = fmt(steuer);
+  document.getElementById('kpiAktVortrag').textContent = fmt(aktVortrag);
+  document.getElementById('kpiAllgVortrag').textContent = fmt(allgVortrag);
+
+  document.getElementById('stepsBody').innerHTML =
+    '<tr><td>1. Aktiengewinne (' + fmt(aktGew) + ') &minus; verrechenbare Aktienverluste (§ 20 Abs. 6 S. 4)</td><td class="num">' + fmt(restAktGew) + '</td></tr>' +
+    '<tr><td>2. Zzgl. Zinsen, Dividenden &amp; sonstige Kapitalerträge</td><td class="num">' + fmt(sonstErt) + '</td></tr>' +
+    '<tr><td>3. Abzgl. verrechenbare sonstige Kapitalverluste (allgemeiner Topf)</td><td class="num">&minus; ' + fmt(verrAllg) + '</td></tr>' +
+    '<tr><td>4. Zwischensumme vor Sparer-Pauschbetrag</td><td class="num">' + fmt(zwSumme) + '</td></tr>' +
+    '<tr><td>5. Abzgl. genutzter Sparer-Pauschbetrag (§ 20 Abs. 9 S. 4, max. ' + fmt(pbMax) + ')</td><td class="num">&minus; ' + fmt(pbGenutzt) + '</td></tr>' +
+    '<tr><td><strong>6. Steuerpflichtige Einkünfte aus Kapitalvermögen (§ 20 EStG)</strong></td><td class="num"><strong>' + fmt(stpflEink) + '</strong></td></tr>';
+
+  let msg = '<strong>Brandmauer (§ 20 Abs. 6 S. 1 EStG):</strong> Das Gehalt von ' + fmt(gehalt) + ' bleibt zu 100 % unberührt — Kapitalverluste dürfen niemals mit § 19 EStG verrechnet und nicht zurückgetragen werden.';
+  if (aktVortrag > 0 && sonstErt > 0) {
+    msg += ' <strong>Aktien-Falle aktiv:</strong> ' + fmt(aktVortrag) + ' Aktienverlust bleiben trotz positiver Zinsen/Dividenden im Aktienverlusttopf eingesperrt!';
+  }
+  if (aktVortrag > 0 || allgVortrag > 0) {
+    msg += ' Für eine bankübergreifende Verrechnung muss bis zum <strong>15. Dezember</strong> eine Verlustbescheinigung (§ 43a Abs. 3 S. 4 EStG) beantragt werden.';
+  }
+  document.getElementById('noticeBox').innerHTML = msg;
+  sendHeight();
+}
+
+document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calc));
+
+function sendHeight() {
+  const height = document.documentElement.scrollHeight;
+  window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+calc();
+</script>
+</body>
+</html>

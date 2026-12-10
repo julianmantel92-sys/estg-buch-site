@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandantenfall: Gewinnermittlung &amp; Buchführungspflicht (§§ 4, 5 EStG, AO/HGB)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary:#ff6a00; --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --success:#10b981; --success-bg:#ecfdf5; --danger:#ef4444; --danger-bg:#fef2f2; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Inter', -apple-system, sans-serif; background:var(--bg); color:var(--text); padding:16px; line-height:1.5; }
+    .widget-container { max-width:860px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; box-shadow:0 4px 14px rgba(15,23,42,0.06); overflow:hidden; }
+    .widget-header { background:linear-gradient(135deg, #1e293b, #0f172a); color:#fff; padding:20px 24px; }
+    .widget-header h2 { font-size:1.2rem; font-weight:700; margin-bottom:4px; }
+    .widget-header p { font-size:0.84rem; color:#94a3b8; }
+    .case-progress { display:flex; background:#f1f5f9; border-bottom:1px solid var(--border); }
+    .step-pill { flex:1; text-align:center; padding:10px 6px; font-size:0.82rem; font-weight:600; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; transition:all 0.2s; }
+    .step-pill.active { color:var(--primary); background:#fff; border-bottom-color:var(--primary); }
+    .step-pill.completed { color:#059669; }
+    .case-body { padding:20px 24px; }
+    .mandant-box { background:#f8fafc; border:1px solid var(--border); border-left:4px solid #6366f1; border-radius:8px; padding:12px 16px; font-size:0.88rem; margin-bottom:16px; }
+    .option-card { display:block; padding:11px 14px; border:1px solid var(--border); border-radius:8px; margin-bottom:8px; cursor:pointer; font-size:0.89rem; transition:all 0.15s; }
+    .option-card:hover { border-color:var(--primary); background:#fff7ed; }
+    .option-card input { margin-right:8px; }
+    .btn { padding:9px 18px; border:none; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; font-family:inherit; background:var(--primary); color:#fff; margin-top:8px; }
+    .feedback-box { margin-top:14px; padding:14px; border-radius:8px; font-size:0.88rem; display:none; }
+    .feedback-box.show { display:block; }
+    .feedback-box.correct { background:var(--success-bg); border-left:4px solid var(--success); color:#065f46; }
+    .feedback-box.incorrect { background:var(--danger-bg); border-left:4px solid var(--danger); color:#991b1b; }
+  </style>
+</head>
+<body>
+<div class="widget-container">
+  <div class="widget-header">
+    <h2>Mandantenfall: Metallbau Weber e. K. &amp; Kanzlei Weber (§§ 4, 5 EStG, AO/HGB)</h2>
+    <p>4-stufiges Prüfschema: Buchführungspflicht, BV-Vergleich, § 4 Abs. 5 &amp; Überentnahmen (§ 4 Abs. 4a)</p>
+  </div>
+  <div class="case-progress">
+    <div class="step-pill active" id="pill-1" onclick="showStage(1)">Stufe 1: Buchführung</div>
+    <div class="step-pill" id="pill-2" onclick="showStage(2)">Stufe 2: BV-Vergleich</div>
+    <div class="step-pill" id="pill-3" onclick="showStage(3)">Stufe 3: § 4 Abs. 5</div>
+    <div class="step-pill" id="pill-4" onclick="showStage(4)">Stufe 4: § 4 Abs. 4a</div>
+  </div>
+  <div class="case-body">
+    <div class="mandant-box">
+      <strong>Mandanten-Profil:</strong> Maschinenbau-Meister Lukas Weber betreibt einen gewerblichen Metallbaubetrieb (Einzelunternehmen). Seine Schwester Anna Weber betreibt eine freiberufliche Ingenieurkanzlei (§ 18 EStG) mit 950.000 € Umsatz und 320.000 € Gewinn.
+    </div>
+
+    <div id="stage-1" class="stage-section">
+      <h3 style="font-size:1.05rem; margin-bottom:8px;">Stufe 1: Buchführungspflicht nach §§ 140, 141 AO &amp; § 241a HGB</h3>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+        Das Finanzamt fordert Anna (freiberufliche Ingenieurin, 950.000 € Umsatz / 320.000 € Gewinn) zur Bilanzierung nach § 141 AO auf. Gleichzeitig überschreitet Lukas als eingetragener Einzelkaufmann (e. K.) mit 740.000 € Umsatz und 72.000 € Gewinn seit zwei Jahren die HGB-Befreiungsgrenzen nicht. Wer ist buchführungspflichtig?
+      </p>
+      <label class="option-card"><input type="radio" name="s1" value="A"><strong>Option A:</strong> Beide sind buchführungspflichtig — Anna wegen § 141 AO, Lukas wegen seiner Eintragung im Handelsregister.</label>
+      <label class="option-card"><input type="radio" name="s1" value="B"><strong>Option B:</strong> Keiner von beiden ist buchführungspflichtig — Anna ist als Freiberuflerin (§ 18 EStG) dauerhaft von §§ 140, 141 AO ausgenommen; Lukas ist als Einzelkaufmann über § 241a HGB (&le; 800.000 € Umsatz und &le; 80.000 € Gewinn) befreit.</label>
+      <label class="option-card"><input type="radio" name="s1" value="C"><strong>Option C:</strong> Nur Lukas muss bilanzieren, weil § 241a HGB nur für Kapitalgesellschaften gilt.</label>
+      <button class="btn" onclick="check(1,'B')">Prüfen &amp; Subsumieren</button>
+      <div id="fb-1" class="feedback-box"></div>
+    </div>
+
+    <div id="stage-2" class="stage-section" style="display:none;">
+      <h3 style="font-size:1.05rem; margin-bottom:8px;">Stufe 2: Betriebsvermögensvergleich nach § 4 Abs. 1 Satz 1 EStG</h3>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+        Lukas bilanziert freiwillig nach § 4 Abs. 1 EStG. Sein Betriebsvermögen steigt von BV<sub>t&minus;1</sub> = 190.000 € auf BV<sub>t</sub> = 250.000 €. Im laufenden Jahr entnahm er 45.000 € privat und legte 15.000 € aus Privatvermögen ein. Wie hoch ist sein steuerlicher Gewinn?
+      </p>
+      <label class="option-card"><input type="radio" name="s2" value="A"><strong>Option A:</strong> 60.000 € (nur Differenz BV<sub>t</sub> &minus; BV<sub>t&minus;1</sub>).</label>
+      <label class="option-card"><input type="radio" name="s2" value="B"><strong>Option B:</strong> 30.000 € (60.000 € &minus; 45.000 € + 15.000 €).</label>
+      <label class="option-card"><input type="radio" name="s2" value="C"><strong>Option C:</strong> 90.000 € ((250.000 € &minus; 190.000 €) + 45.000 € Entnahmen &minus; 15.000 € Einlagen).</label>
+      <button class="btn" onclick="check(2,'C')">Prüfen &amp; Subsumieren</button>
+      <div id="fb-2" class="feedback-box"></div>
+    </div>
+
+    <div id="stage-3" class="stage-section" style="display:none;">
+      <h3 style="font-size:1.05rem; margin-bottom:8px;">Stufe 3: Nicht abziehbare Betriebsausgaben (§ 4 Abs. 5 EStG)</h3>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+        Im Gewinn von Lukas sind zwei gebuchte Aufwendungen enthalten: (1) ein Weihnachtsgeschenk an Großkunde K über 58 € netto, (2) ein ordnungsgemäß nachgewiesenes Geschäftsessen über 3.000 € netto. Wie hoch ist die gesamte außerbilanzielle Gewinnerhöhung?
+      </p>
+      <label class="option-card"><input type="radio" name="s3" value="A"><strong>Option A:</strong> +908 € (8 € übersteigender Geschenkbetrag + 900 € Bewirtungsanteil).</label>
+      <label class="option-card"><input type="radio" name="s3" value="B"><strong>Option B:</strong> +958 € (volle 58 € wegen Überschreitens der 50-€-Freigrenze + 30 % von 3.000 € = 900 € Bewirtung).</label>
+      <label class="option-card"><input type="radio" name="s3" value="C"><strong>Option C:</strong> 0 € (beide Posten sind voll abziehbar nach § 4 Abs. 4 EStG).</label>
+      <button class="btn" onclick="check(3,'B')">Prüfen &amp; Subsumieren</button>
+      <div id="fb-3" class="feedback-box"></div>
+    </div>
+
+    <div id="stage-4" class="stage-section" style="display:none;">
+      <h3 style="font-size:1.05rem; margin-bottom:8px;">Stufe 4: Schuldzinsenabzug bei Überentnahmen (§ 4 Abs. 4a EStG)</h3>
+      <p style="font-size:0.88rem; color:var(--muted); margin-bottom:12px;">
+        Lukas weist kumulierte Überentnahmen von 50.000 € auf. Seine betrieblichen Schuldzinsen betragen 8.500 €, davon 3.500 € für ein Darlehen zum Kauf einer CNC-Fräsmaschine (Anlagevermögen). Wie hoch ist die außerbilanzielle Hinzurechnung nach § 4 Abs. 4a EStG?
+      </p>
+      <label class="option-card"><input type="radio" name="s4" value="A"><strong>Option A:</strong> +3.000 € (pauschal 6 % von 50.000 € ohne Deckelung).</label>
+      <label class="option-card"><input type="radio" name="s4" value="B"><strong>Option B:</strong> +2.950 € (typisierte 3.000 € werden durch die Deckelung 5.000 € maßgebliche Zinsen &minus; 2.050 € Sockelbetrag auf 2.950 € begrenzt).</label>
+      <label class="option-card"><input type="radio" name="s4" value="C"><strong>Option C:</strong> +6.450 € (8.500 € &minus; 2.050 € Sockelbetrag).</label>
+      <button class="btn" onclick="check(4,'B')">Prüfen &amp; Subsumieren</button>
+      <div id="fb-4" class="feedback-box"></div>
+    </div>
+  </div>
+</div>
+<script>
+  const texts = {
+    1: {
+      ok: "<strong>✅ Perfekt subsumiert!</strong><br>1. <strong>Anna (Freiberuflerin, § 18 EStG):</strong> Kein Handelsgewerbe (&rarr; kein § 140 AO) und vom Wortlaut des § 141 Abs. 1 AO nicht erfasst &rarr; dauerhaft EÜR-berechtigt (§ 4 Abs. 3 EStG).<br>2. <strong>Lukas (Einzelkaufmann):</strong> Befreiung nach <strong>§ 241a HGB</strong> greift (Umsatz &le; 800.000 € und Gewinn &le; 80.000 € an zwei Stichtagen) &rarr; weder § 140 AO noch § 141 AO zwingen zur Bilanzierung.",
+      err: "<strong>❌ Achtung bei § 141 AO und § 241a HGB:</strong><br>Freiberufler fallen nie unter § 141 AO, und Einzelkaufleute sind unter 800.000 € Umsatz / 80.000 € Gewinn nach § 241a HGB befreit (im Gegensatz zu Formkaufleuten wie einer GmbH)."
+    },
+    2: {
+      ok: "<strong>✅ Exakt gerechnet!</strong><br>Gewinn = (BV<sub>t</sub> &minus; BV<sub>t&minus;1</sub>) + Entnahmen &minus; Einlagen = (250.000 € &minus; 190.000 €) + 45.000 € &minus; 15.000 € = 60.000 € + 30.000 € = <strong>90.000 €</strong>.",
+      err: "<strong>❌ Vorzeichen prüfen:</strong><br>Entnahmen werden <em>hinzugerechnet</em> (+45.000 €), Einlagen werden <em>abgezogen</em> (&minus;15.000 €), damit private Vorgänge den steuerlichen Gewinn nicht verfälschen."
+    },
+    3: {
+      ok: "<strong>✅ Präzise gelöst!</strong><br>1. <strong>Geschenk 58 €:</strong> Die 50-€-Grenze des § 4 Abs. 5 Satz 1 Nr. 1 EStG ist eine <strong>Freigrenze</strong> &rarr; volles Abzugsverbot (+58 €).<br>2. <strong>Bewirtung 3.000 €:</strong> 30 % nicht abziehbar nach § 4 Abs. 5 Satz 1 Nr. 2 EStG (3.000 € &middot; 0,30 = +900 €).<br>Gesamtkorrektur: 58 € + 900 € = <strong>+958 €</strong>.",
+      err: "<strong>❌ Freigrenze vs. Freibetrag:</strong><br>Bei Überschreiten der 50-€-Freigrenze entfällt der Abzug für das Geschenk in voller Höhe (58 €, nicht nur 8 €)!"
+    },
+    4: {
+      ok: "<strong>✅ Exzellent berechnet (§ 4 Abs. 4a EStG)!</strong><br>1. Typisiert: 6 % &middot; 50.000 € = <strong>3.000 €</strong>.<br>2. Anlagevermögens-Privileg (§ 4 Abs. 4a Satz 5): Die 3.500 € Zinsen für die CNC-Maschine bleiben unberührt &rarr; maßgebliche Schuldzinsen = 8.500 € &minus; 3.500 € = 5.000 €.<br>3. Deckelung (§ 4 Abs. 4a Satz 4): 5.000 € &minus; 2.050 € Sockelbetrag = <strong>2.950 €</strong>. Da 2.950 € &lt; 3.000 €, werden nur <strong>2.950 €</strong> hinzugerechnet!",
+      err: "<strong>❌ Deckelungsrechnung prüfen:</strong><br>Ziehen Sie zuerst die Investitionsdarlehenszinsen (3.500 € für die CNC-Maschine) ab und danach den Sockelbetrag von 2.050 € &rarr; Deckel bei 2.950 €!"
+    }
+  };
+
+  function showStage(n) {
+    document.querySelectorAll('.stage-section').forEach(s => s.style.display = 'none');
+    document.querySelectorAll('.step-pill').forEach(p => p.classList.remove('active'));
+    document.getElementById('stage-' + n).style.display = 'block';
+    document.getElementById('pill-' + n).classList.add('active');
+    sendHeight();
+  }
+  function check(n, expected) {
+    const sel = document.querySelector(`input[name="s${n}"]:checked`);
+    const fb = document.getElementById('fb-' + n);
+    fb.className = 'feedback-box show';
+    if (!sel) { fb.classList.add('incorrect'); fb.innerHTML = 'Bitte wählen Sie eine Option aus.'; sendHeight(); return; }
+    if (sel.value === expected) {
+      fb.classList.add('correct'); fb.innerHTML = texts[n].ok;
+      document.getElementById('pill-' + n).classList.add('completed');
+    } else {
+      fb.classList.add('incorrect'); fb.innerHTML = texts[n].err;
+    }
+    sendHeight();
+  }
+  function sendHeight() {
+    const height = document.documentElement.scrollHeight;
+    window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+  }
+  window.addEventListener('load', sendHeight);
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+</script>
+</body>
+</html>
+

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sachbezugs-, Rabatt- &amp; Dienstwagen-Rechner (§ 8 EStG)</title>
+<style>
+  :root { --primary: #ff6a00; --primary-soft: #fff7ed; --bg: #f8fafc; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #e2e8f0; --ok: #059669; --ok-bg: #ecfdf5; --err: #dc2626; --err-bg: #fef2f2; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); padding: 18px; line-height: 1.5; }
+  .wrap { max-width: 820px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary); padding-bottom: 10px; margin-bottom: 16px; gap: 10px; flex-wrap: wrap; }
+  .hdr h2 { font-size: 1.12rem; font-weight: 700; }
+  .badge { background: var(--primary-soft); color: #c2410c; font-size: 0.74rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .tab { flex: 1; min-width: 170px; padding: 9px 12px; border: 1px solid var(--border); background: #f8fafc; border-radius: 8px; font-weight: 600; font-size: 0.86rem; cursor: pointer; color: var(--muted); transition: all .15s; }
+  .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .fcard { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+  .fcard-t { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .fcard-f { font-size: 1rem; font-weight: 600; color: #1e293b; font-family: 'Cambria Math', 'Times New Roman', serif; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  label { display: block; font-size: 0.82rem; font-weight: 600; color: #334155; margin-bottom: 4px; }
+  input[type="number"], select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.92rem; background: #fff; }
+  .chk { display: flex; align-items: center; gap: 8px; padding: 9px 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .res { border-radius: 8px; padding: 14px; border: 1px solid var(--border); background: #f8fafc; }
+  .res.ok { background: var(--ok-bg); border-color: #6ee7b7; }
+  .res.err { background: var(--err-bg); border-color: #fca5a5; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 10px; }
+  .kpi { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
+  .kpi-l { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+  .kpi-v { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+  .note { font-size: 0.84rem; color: #334155; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hdr">
+    <h2>Sachbezugs-, Rabatt- &amp; Dienstwagen-Rechner</h2>
+    <span class="badge">§ 8 Abs. 2, 3 &amp; 4 EStG</span>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(0)">1. 50-&euro;-Freigrenze (§ 8 Abs. 2 S. 11)</button>
+    <button class="tab" onclick="showTab(1)">2. Belegschaftsrabatt (§ 8 Abs. 3)</button>
+    <button class="tab" onclick="showTab(2)">3. Dienstwagen (§ 8 Abs. 2 S. 2–3)</button>
+  </div>
+
+  <!-- Tab 1: 50 € Freigrenze -->
+  <div class="panel active" id="p0">
+    <div class="fcard">
+      <div class="fcard-t">Freigrenzen-Regel (§ 8 Abs. 2 Satz 11 &amp; Abs. 4 EStG)</div>
+      <div class="fcard-f">Vorteil = Sachbezugswert &minus; Zuzahlung &nbsp;|&nbsp; Steuerfrei nur bei Vorteil &le; 50,00 &euro;/Monat (+ Zusätzlichkeit bei Gutscheinen)</div>
+    </div>
+    <div class="grid">
+      <div><label>Sachbezugswert im Monat (&euro;)</label><input type="number" id="sb_val" value="50" step="0.01" min="0" oninput="calcSB()"></div>
+      <div><label>Zuzahlung Arbeitnehmer (&euro;)</label><input type="number" id="sb_zuz" value="0" step="0.01" min="0" oninput="calcSB()"></div>
+      <div style="display:flex;align-items:flex-end;">
+        <label class="chk"><input type="checkbox" id="sb_add" checked onchange="calcSB()"> Zusätzlich zum geschuldeten Lohn (§ 8 Abs. 4)</label>
+      </div>
+    </div>
+    <div class="res" id="sb_res"></div>
+  </div>
+
+  <!-- Tab 2: Belegschaftsrabatt -->
+  <div class="panel" id="p1">
+    <div class="fcard">
+      <div class="fcard-t">Gesetzliche Berechnungsformel (§ 8 Abs. 3 EStG)</div>
+      <div class="fcard-f">Steuerpflichtiger Vorteil = max(0 ; Endpreis &middot; 0,96 &minus; Zuzahlung &minus; 1.080 &euro;)</div>
+    </div>
+    <div class="grid">
+      <div><label>Üblicher Endpreis (&euro;)</label><input type="number" id="rb_end" value="25000" step="100" min="0" oninput="calcRB()"></div>
+      <div><label>Gezahlter Mitarbeiterpreis (&euro;)</label><input type="number" id="rb_zuz" value="21500" step="100" min="0" oninput="calcRB()"></div>
+    </div>
+    <div class="res" id="rb_res"></div>
+  </div>
+
+  <!-- Tab 3: Dienstwagen -->
+  <div class="panel" id="p2">
+    <div class="fcard">
+      <div class="fcard-t">Pauschalierte Nutzungsbewertung (§ 8 Abs. 2 S. 2–3 i. V. m. § 6 Abs. 1 Nr. 4 EStG)</div>
+      <div class="fcard-f">Monatswert = (BLP &middot; Faktor) + (BLP &middot; 0,03 % &middot; Entfernungskilometer &middot; Faktor-Anteil)</div>
+    </div>
+    <div class="grid">
+      <div><label>Bruttolistenpreis BLP (&euro;)</label><input type="number" id="dw_blp" value="50000" step="1000" min="0" oninput="calcDW()"></div>
+      <div>
+        <label>Antriebsart (§ 6 Abs. 1 Nr. 4 S. 2 EStG)</label>
+        <select id="dw_type" onchange="calcDW()">
+          <option value="1">Verbrenner (100 % BLP &rarr; 1,00 % / 0,03 %)</option>
+          <option value="0.5">Plug-in-Hybrid / E-Kfz &gt; 70.000 &euro; (50 % BLP &rarr; 0,50 %)</option>
+          <option value="0.25">Reines E-Kfz &le; 70.000 &euro; (25 % BLP &rarr; 0,25 %)</option>
+        </select>
+      </div>
+      <div><label>Entfernung Wohnung &ndash; 1. Tätigkeitsstätte (km)</label><input type="number" id="dw_km" value="20" step="1" min="0" oninput="calcDW()"></div>
+    </div>
+    <div class="res" id="dw_res"></div>
+  </div>
+</div>
+
+<script>
+const fmt = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+function showTab(i) {
+  document.querySelectorAll('.tab').forEach((t, idx) => t.classList.toggle('active', idx === i));
+  document.querySelectorAll('.panel').forEach((p, idx) => p.classList.toggle('active', idx === i));
+  sendHeight();
+}
+function calcSB() {
+  const val = Math.max(0, parseFloat(document.getElementById('sb_val').value) || 0);
+  const zuz = Math.max(0, parseFloat(document.getElementById('sb_zuz').value) || 0);
+  const add = document.getElementById('sb_add').checked;
+  const vorteil = Math.max(0, val - zuz);
+  const free = add && vorteil <= 50.00;
+  const stpfl = free ? 0 : vorteil;
+  const box = document.getElementById('sb_res');
+  box.className = 'res ' + (free ? 'ok' : 'err');
+  let msg = '';
+  if (!add) msg = '<strong>Keine Zusätzlichkeit (§ 8 Abs. 4 EStG):</strong> Bei Gehaltsumwandlung greift die 50-€-Freigrenze für Gutscheine/Geldkarten nicht &rarr; voller Betrag steuerpflichtig!';
+  else if (vorteil <= 50) msg = '<strong>Innerhalb der Freigrenze (&le; 50,00 €):</strong> Der Sachbezug bleibt komplett steuerfrei.';
+  else msg = '<strong>Kippeffekt ausgelöst (&gt; 50,00 €):</strong> Da es sich um eine <em>Freigrenze</em> handelt, ist der <strong>gesamte Vorteil</strong> von ' + fmt(vorteil) + ' ab dem ersten Cent steuerpflichtig!';
+  box.innerHTML = '<div class="kpis"><div class="kpi"><div class="kpi-l">Monatlicher Vorteil</div><div class="kpi-v">' + fmt(vorteil) + '</div></div><div class="kpi"><div class="kpi-l">Steuerpflichtiger Arbeitslohn</div><div class="kpi-v" style="color:' + (free ? 'var(--ok)' : 'var(--err)') + '">' + fmt(stpfl) + '</div></div></div><div class="note">' + msg + '</div>';
+}
+function calcRB() {
+  const end = Math.max(0, parseFloat(document.getElementById('rb_end').value) || 0);
+  const zuz = Math.max(0, parseFloat(document.getElementById('rb_zuz').value) || 0);
+  const bew = end * 0.96;
+  const vort = Math.max(0, bew - zuz);
+  const stpfl = Math.max(0, vort - 1080);
+  const box = document.getElementById('rb_res');
+  box.className = 'res ' + (stpfl === 0 ? 'ok' : '');
+  box.innerHTML = '<div class="kpis"><div class="kpi"><div class="kpi-l">Bewerteter Preis (96 %)</div><div class="kpi-v">' + fmt(bew) + '</div></div><div class="kpi"><div class="kpi-l">Vorteil vor Freibetrag</div><div class="kpi-v">' + fmt(vort) + '</div></div><div class="kpi"><div class="kpi-l">Steuerpflichtig (&gt; 1.080 €)</div><div class="kpi-v" style="color:' + (stpfl === 0 ? 'var(--ok)' : '#c2410c') + '">' + fmt(stpfl) + '</div></div></div><div class="note">Nach Abzug des 4-%-Abschlags und des <strong>Rabattfreibetrags von 1.080 €</strong> (§ 8 Abs. 3 EStG) bleiben ' + fmt(Math.min(vort, 1080)) + ' steuerfrei.</div>';
+}
+function calcDW() {
+  const blp = Math.max(0, parseFloat(document.getElementById('dw_blp').value) || 0);
+  let fac = parseFloat(document.getElementById('dw_type').value);
+  const km = Math.max(0, parseFloat(document.getElementById('dw_km').value) || 0);
+  let capWarn = '';
+  if (fac === 0.25 && blp > 70000) {
+    fac = 0.5;
+    capWarn = ' <strong style="color:#dc2626;">Hinweis (§ 6 Abs. 1 Nr. 4 S. 2 Nr. 3 EStG):</strong> Da der BLP 70.000 € übersteigt, greift statt der Viertelung (0,25 %) automatisch die Halbierung (0,50 %)!';
+  }
+  const baseBlp = blp * fac;
+  const priv = baseBlp * 0.01;
+  const weg = baseBlp * 0.0003 * km;
+  const mon = priv + weg;
+  const box = document.getElementById('dw_res');
+  box.className = 'res';
+  box.innerHTML = '<div class="kpis"><div class="kpi"><div class="kpi-l">Privatfahrten / Monat</div><div class="kpi-v">' + fmt(priv) + '</div></div><div class="kpi"><div class="kpi-l">Wohnung &ndash; Arbeit / Monat</div><div class="kpi-v">' + fmt(weg) + '</div></div><div class="kpi"><div class="kpi-l">Geldwerter Vorteil / Monat</div><div class="kpi-v" style="color:var(--primary)">' + fmt(mon) + '</div></div><div class="kpi"><div class="kpi-l">Jahreswert (12 Monate)</div><div class="kpi-v">' + fmt(mon * 12) + '</div></div></div><div class="note">Maßgebliche Bemessungsgrundlage: <strong>' + fmt(baseBlp) + '</strong> (' + (fac * 100) + ' % des BLP).' + capWarn + ' Alternativ ist die Fahrtenbuchmethode (§ 8 Abs. 2 S. 4 EStG) zulässig.</div>';
+}
+calcSB(); calcRB(); calcDW();
+function sendHeight() {
+  const height = document.documentElement.scrollHeight;
+  window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+if (window.ResizeObserver) { new ResizeObserver(sendHeight).observe(document.body); }
+</script>
+</body>
+</html>

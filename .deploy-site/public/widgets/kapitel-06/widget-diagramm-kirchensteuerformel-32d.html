@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interaktives Diagramm: Kirchensteuerformel &amp; Quellensteuer (§ 32d Abs. 1 &amp; 5 EStG)</title>
+  <style>
+    :root {
+      --primary: #ff6a00;
+      --primary-soft: #fff7ed;
+      --blue: #2563eb;
+      --amber: #f59e0b;
+      --purple: #7c3aed;
+      --green: #16a34a;
+      --slate: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #ffffff;
+      --card: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      color: var(--slate);
+      background: transparent;
+      padding: 4px;
+      line-height: 1.45;
+    }
+    .widget-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .header-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: var(--primary-soft);
+      color: #c2410c;
+      border: 1px solid #fed7aa;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--slate);
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preset-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--primary); color: #c2410c; background: var(--primary-soft); }
+    .preset-btn.active { background: var(--primary); border-color: var(--primary); color: #ffffff; }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .ctrl label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .ctrl .val { color: var(--primary); font-weight: 700; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    select {
+      width: 100%;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      background: #ffffff;
+      color: var(--slate);
+    }
+
+    .formula-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 11px 15px;
+      margin-bottom: 14px;
+    }
+    .formula-kicker {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .formula-live {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #1e293b;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      line-height: 1.5;
+    }
+    .formula-hint {
+      font-size: 0.78rem;
+      color: #475569;
+      margin-top: 4px;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .chart-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .chart-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--slate);
+      margin-bottom: 8px;
+    }
+    .chart-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .kpi .k-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .kpi .k-num { font-size: 0.96rem; font-weight: 700; color: var(--slate); margin-top: 2px; }
+    .kpi.accent { background: var(--primary-soft); border-color: #fdba74; }
+    .kpi.accent .k-num { color: #c2410c; }
+    .kpi.netto { background: #f0fdf4; border-color: #86efac; }
+    .kpi.netto .k-num { color: #15803d; }
+
+    .insight-bar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: #1e3a8a;
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-box">
+    <div class="header-col">
+      <div class="title-row">
+        <span class="badge">Interaktives Diagramm</span>
+        <h2>Kirchensteuerformel &amp; ausl. Quellensteuer (&sect; 32d Abs. 1 &amp; 5 EStG)</h2>
+      </div>
+      <div class="preset-bar">
+        <button type="button" class="preset-btn active" data-e="10000" data-q="15" data-k="0.08">Skript-Beispiel (BY 8 %, 15 % QSt)</button>
+        <button type="button" class="preset-btn" data-e="10000" data-q="0" data-k="0.09">Inland ohne QSt (9 % KiSt)</button>
+        <button type="button" class="preset-btn" data-e="10000" data-q="25" data-k="0.08">Volle Anrechnung (25 % QSt)</button>
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <div class="ctrl">
+        <label for="inp-e">Kapitaleink&uuml;nfte e (nach PB) <span class="val" id="lbl-e">10.000 &euro;</span></label>
+        <input id="inp-e" type="range" min="1000" max="50000" step="500" value="10000">
+      </div>
+      <div class="ctrl">
+        <label for="inp-q">Ausl. Quellensteuer q (max. 25 %) <span class="val" id="lbl-q">15 % (1.500 &euro;)</span></label>
+        <input id="inp-q" type="range" min="0" max="25" step="1" value="15">
+      </div>
+      <div class="ctrl">
+        <label for="sel-k">Kirchensteuersatz k</label>
+        <select id="sel-k">
+          <option value="0">0 % (konfessionslos)</option>
+          <option value="0.08" selected>8 % (Bayern / BW)</option>
+          <option value="0.09">9 % (&uuml;brige L&auml;nder)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="formula-kicker">Live-Formel (&sect; 32d Abs. 1 Satz 4 EStG)</div>
+      <div class="formula-live" id="formula-live"></div>
+      <div class="formula-hint" id="formula-hint"></div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-panel">
+        <div class="chart-title">1. Aufteilung Ihrer Kapitaleink&uuml;nfte (Steuer-Komponenten vs. Netto)</div>
+        <svg id="svg-bar" viewBox="0 0 420 215" role="img" aria-label="Balkendiagramm der Steuerkomponenten nach § 32d Abs. 1 EStG"></svg>
+      </div>
+      <div class="chart-panel">
+        <div class="chart-title">2. Warum die Gesamtsteuer mit steigender ausl. QSt sogar sinkt</div>
+        <svg id="svg-curve" viewBox="0 0 420 215" role="img" aria-label="Funktionskurve der Gesamtsteuerbelastung in Abhängigkeit von der ausländischen Quellensteuer"></svg>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k-lbl">Ausl. QSt (q)</div><div class="k-num" id="kpi-q">1.500,00 &euro;</div></div>
+      <div class="kpi"><div class="k-lbl">Erm&auml;&szlig;igte dt. ESt</div><div class="k-num" id="kpi-est">980,39 &euro;</div></div>
+      <div class="kpi"><div class="k-lbl">SolZ (5,5 %)</div><div class="k-num" id="kpi-solz">53,92 &euro;</div></div>
+      <div class="kpi"><div class="k-lbl">KiSt (k)</div><div class="k-num" id="kpi-kist">78,43 &euro;</div></div>
+      <div class="kpi accent"><div class="k-lbl">Gesamtsteuer</div><div class="k-num" id="kpi-total">2.612,74 &euro;</div></div>
+      <div class="kpi netto"><div class="k-lbl">Netto-Auszahlung</div><div class="k-num" id="kpi-netto">7.387,26 &euro;</div></div>
+    </div>
+
+    <div class="insight-bar" id="insight-bar"></div>
+  </div>
+  <script>
+    (function () {
+      const inpE = document.getElementById('inp-e');
+      const inpQ = document.getElementById('inp-q');
+      const selK = document.getElementById('sel-k');
+      const lblE = document.getElementById('lbl-e');
+      const lblQ = document.getElementById('lbl-q');
+      const formulaLive = document.getElementById('formula-live');
+      const formulaHint = document.getElementById('formula-hint');
+      const svgBar = document.getElementById('svg-bar');
+      const svgCurve = document.getElementById('svg-curve');
+      const kpiQ = document.getElementById('kpi-q');
+      const kpiEst = document.getElementById('kpi-est');
+      const kpiSolz = document.getElementById('kpi-solz');
+      const kpiKist = document.getElementById('kpi-kist');
+      const kpiTotal = document.getElementById('kpi-total');
+      const kpiNetto = document.getElementById('kpi-netto');
+      const insightBar = document.getElementById('insight-bar');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+
+      function fmtEur(v) {
+        return v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' \u20ac';
+      }
+      function fmtIntEur(v) {
+        return Math.round(v).toLocaleString('de-DE') + ' \u20ac';
+      }
+      function fmtPct(v) {
+        return v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' %';
+      }
+
+      function calc(e, qPct, k) {
+        const safeE = Math.max(0, Number(e) || 0);
+        const safeQPct = Math.min(25, Math.max(0, Number(qPct) || 0));
+        const safeK = Math.max(0, Number(k) || 0);
+        const q = safeE * (safeQPct / 100);
+        const num = Math.max(0, safeE - 4 * q);
+        const den = 4 + safeK;
+        const est = num / den;
+        const solz = est * 0.055;
+        const kist = est * safeK;
+        const deTotal = est + solz + kist;
+        const total = q + deTotal;
+        const netto = Math.max(0, safeE - total);
+        const totalPct = safeE > 0 ? (total / safeE) * 100 : 0;
+        const estEffPct = safeE > 0 ? (est / safeE) * 100 : 0;
+        return { e: safeE, qPct: safeQPct, k: safeK, q, num, den, est, solz, kist, deTotal, total, netto, totalPct, estEffPct };
+      }
+
+      function renderBarSvg(r) {
+        const maxTax = Math.max(r.e * 0.30, r.total, 1);
+        const barX = 128;
+        const barMaxW = 210;
+        const items = [
+          { label: 'Ausl. QSt (q)', val: r.q, color: '#2563eb' },
+          { label: 'Erm\u00e4\u00dfigte dt. ESt', val: r.est, color: '#ff6a00' },
+          { label: 'SolZ (5,5 %)', val: r.solz, color: '#f59e0b' },
+          { label: 'KiSt (' + Math.round(r.k * 100) + ' %)', val: r.kist, color: '#7c3aed' },
+          { label: 'Gesamtsteuer', val: r.total, color: '#0f172a', bold: true }
+        ];
+        let out = '<rect x="0" y="0" width="420" height="215" fill="#ffffff" rx="6" />';
+        items.forEach(function (it, idx) {
+          const y = 16 + idx * 32;
+          const w = Math.max(2, (it.val / maxTax) * barMaxW);
+          const pct = r.e > 0 ? (it.val / r.e) * 100 : 0;
+          const fw = it.bold ? '700' : '500';
+          out += '<text x="120" y="' + (y + 14) + '" text-anchor="end" font-size="11" font-weight="' + fw + '" fill="#334155">' + it.label + '</text>';
+          out += '<rect x="' + barX + '" y="' + y + '" width="' + barMaxW + '" height="20" rx="4" fill="#f1f5f9" />';
+          out += '<rect x="' + barX + '" y="' + y + '" width="' + w.toFixed(1) + '" height="20" rx="4" fill="' + it.color + '" />';
+          out += '<text x="' + (barX + barMaxW + 6) + '" y="' + (y + 14) + '" font-size="10.5" font-weight="' + fw + '" fill="#0f172a">' + fmtPct(pct) + '</text>';
+        });
+        // Stacked 100% ribbon at bottom (Steuer vs. Netto)
+        const taxShare = r.e > 0 ? (r.total / r.e) * 388 : 0;
+        const netShare = Math.max(0, 388 - taxShare);
+        out += '<text x="16" y="185" font-size="10.5" font-weight="700" fill="#475569">Anteil an e: Steuer (' + fmtPct(r.totalPct) + ') vs. Netto (' + fmtPct(100 - r.totalPct) + ')</text>';
+        out += '<rect x="16" y="191" width="' + taxShare.toFixed(1) + '" height="14" rx="3" fill="#ff6a00" />';
+        out += '<rect x="' + (16 + taxShare).toFixed(1) + '" y="191" width="' + netShare.toFixed(1) + '" height="14" rx="3" fill="#16a34a" />';
+        svgBar.innerHTML = out;
+      }
+
+      function renderCurveSvg(r) {
+        const padL = 46, padR = 16, padT = 18, padB = 34;
+        const W = 420 - padL - padR;
+        const H = 215 - padT - padB;
+        const yMin = 24.5, yMax = 28.5;
+        function xPos(qPct) { return padL + (qPct / 25) * W; }
+        function yPos(pct) { return padT + ((yMax - pct) / (yMax - yMin)) * H; }
+
+        let out = '<rect x="0" y="0" width="420" height="215" fill="#ffffff" rx="6" />';
+        // Horizontal grid
+        [25, 26, 27, 28].forEach(function (yv) {
+          const yy = yPos(yv);
+          out += '<line x1="' + padL + '" y1="' + yy.toFixed(1) + '" x2="' + (420 - padR) + '" y2="' + yy.toFixed(1) + '" stroke="#e2e8f0" stroke-width="1" />';
+          out += '<text x="' + (padL - 6) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#64748b">' + yv + ' %</text>';
+        });
+        // X-axis ticks
+        [0, 5, 10, 15, 20, 25].forEach(function (xv) {
+          const xx = xPos(xv);
+          out += '<line x1="' + xx.toFixed(1) + '" y1="' + (padT + H) + '" x2="' + xx.toFixed(1) + '" y2="' + (padT + H + 4) + '" stroke="#94a3b8" stroke-width="1" />';
+          out += '<text x="' + xx.toFixed(1) + '" y="' + (padT + H + 16) + '" text-anchor="middle" font-size="10" fill="#64748b">' + xv + ' %</text>';
+        });
+        out += '<text x="' + (padL + W / 2) + '" y="211" text-anchor="middle" font-size="10" font-weight="600" fill="#475569">Anrechenbare ausl. Quellensteuer q (in % von e)</text>';
+
+        // 3 curves for k = 0, 0.08, 0.09
+        const curves = [
+          { k: 0, color: '#94a3b8', label: '0 % KiSt' },
+          { k: 0.08, color: '#2563eb', label: '8 % KiSt' },
+          { k: 0.09, color: '#7c3aed', label: '9 % KiSt' }
+        ];
+        curves.forEach(function (c) {
+          const p0 = calc(10000, 0, c.k).totalPct;
+          const p25 = calc(10000, 25, c.k).totalPct;
+          const active = Math.abs(c.k - r.k) < 0.001;
+          out += '<line x1="' + xPos(0).toFixed(1) + '" y1="' + yPos(p0).toFixed(1) + '" x2="' + xPos(25).toFixed(1) + '" y2="' + yPos(p25).toFixed(1) + '" stroke="' + c.color + '" stroke-width="' + (active ? '3' : '1.6') + '" stroke-dasharray="' + (active ? '' : '4,3') + '" />';
+        });
+
+        // Current crosshair & live dot
+        const cx = xPos(r.qPct);
+        const cy = yPos(Math.min(yMax, Math.max(yMin, r.totalPct)));
+        out += '<line x1="' + cx.toFixed(1) + '" y1="' + padT + '" x2="' + cx.toFixed(1) + '" y2="' + (padT + H) + '" stroke="#ff6a00" stroke-width="1.2" stroke-dasharray="3,3" />';
+        out += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5.5" fill="#ff6a00" stroke="#ffffff" stroke-width="2" />';
+        const tagX = cx > 290 ? cx - 68 : cx + 8;
+        const tagY = Math.max(padT + 14, cy - 8);
+        out += '<rect x="' + tagX.toFixed(1) + '" y="' + (tagY - 11).toFixed(1) + '" width="60" height="16" rx="4" fill="#0f172a" />';
+        out += '<text x="' + (tagX + 30).toFixed(1) + '" y="' + (tagY + 1).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">' + fmtPct(r.totalPct) + '</text>';
+
+        // Mini legend top-right
+        out += '<text x="404" y="13" text-anchor="end" font-size="9.5" fill="#475569">Linien: <tspan fill="#7c3aed" font-weight="700">9 %</tspan> · <tspan fill="#2563eb" font-weight="700">8 %</tspan> · <tspan fill="#64748b" font-weight="700">0 % KiSt</tspan></text>';
+        svgCurve.innerHTML = out;
+      }
+
+      function update() {
+        const r = calc(inpE.value, inpQ.value, selK.value);
+        lblE.textContent = fmtIntEur(r.e);
+        lblQ.textContent = r.qPct + ' % (' + fmtIntEur(r.q) + ')';
+
+        formulaLive.innerHTML =
+          'ESt = (e &minus; 4 &middot; q) / (4 + k) = (' +
+          fmtIntEur(r.e) + ' &minus; 4 &middot; ' + fmtIntEur(r.q) + ') / (4 + ' +
+          r.k.toFixed(2).replace('.', ',') + ') = ' +
+          fmtIntEur(r.num) + ' / ' + r.den.toFixed(2).replace('.', ',') +
+          ' = <strong style="color:#ff6a00;">' + fmtEur(r.est) + '</strong>';
+
+        const estRateNoQ = (1 / r.den) * 100;
+        formulaHint.innerHTML =
+          'Z&auml;hler: 4 &middot; q zieht die ausl. Quellensteuer 1:1 von der 25-%-ESt ab. ' +
+          'Nenner: +k (' + Math.round(r.k * 100) + ' % KiSt) senkt den reinen ESt-Satz von 25,00 % auf <strong>' +
+          fmtPct(estRateNoQ) + '</strong> (Sonderausgabenabzugseffekt nach &sect; 10 Abs. 1 Nr. 4 Hs. 2 EStG).';
+
+        kpiQ.textContent = fmtEur(r.q);
+        kpiEst.textContent = fmtEur(r.est);
+        kpiSolz.textContent = fmtEur(r.solz);
+        kpiKist.textContent = fmtEur(r.kist);
+        kpiTotal.textContent = fmtEur(r.total) + ' (' + fmtPct(r.totalPct) + ')';
+        kpiNetto.textContent = fmtEur(r.netto);
+
+        const baseNoQ = calc(r.e, 0, r.k);
+        const saved = Math.max(0, baseNoQ.total - r.total);
+        insightBar.innerHTML =
+          '<strong>Aha-Effekt:</strong> Weil SolZ (5,5 %) und KiSt (' + Math.round(r.k * 100) +
+          ' %) nur auf die <em>erm&auml;&szlig;igte deutsche ESt</em> anfallen, sinkt Ihre Gesamtsteuer bei ' +
+          r.qPct + ' % ausl. QSt gegen&uuml;ber einem Inlands-Ertrag ohne QSt (' + fmtEur(baseNoQ.total) +
+          ') um <strong>' + fmtEur(saved) + '</strong> auf <strong>' + fmtPct(r.totalPct) + '</strong>.';
+
+        renderBarSvg(r);
+        renderCurveSvg(r);
+        sendHeight();
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          presetBtns.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          inpE.value = btn.dataset.e;
+          inpQ.value = btn.dataset.q;
+          selK.value = btn.dataset.k;
+          update();
+        });
+      });
+
+      [inpE, inpQ, selK].forEach(function (el) {
+        el.addEventListener('input', function () {
+          presetBtns.forEach(function (b) { b.classList.remove('active'); });
+          update();
+        });
+        el.addEventListener('change', update);
+      });
+
+      function sendHeight() {
+        const height = document.documentElement.scrollHeight;
+        window.parent.postMessage({
+          iframeHeight: height,
+          frameHeight: height,
+          height: height,
+          type: 'resize-iframe',
+          src: window.location.pathname
+        }, '*');
+      }
+      window.addEventListener('load', function () {
+        update();
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(sendHeight);
+        }
+      });
+      window.addEventListener('resize', sendHeight);
+      if (window.ResizeObserver) {
+        new ResizeObserver(sendHeight).observe(document.body);
+      }
+      update();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grenzpendler-Simulator (§ 1 Abs. 3 & § 1a EStG)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff6a00;
+      --primary-hover: #e05d00;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --info: #0284c7;
+      --info-bg: #f0f9ff;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+
+    .widget-container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .widget-header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-bottom: 3px solid var(--primary);
+    }
+    .widget-header h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .widget-header p {
+      font-size: 0.875rem;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .widget-body {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 768px) {
+      .widget-body { grid-template-columns: 1fr; }
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background-color: #f8fafc;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #ffffff;
+    }
+
+    /* Result Card */
+    .result-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      align-self: flex-start;
+    }
+    .status-pass { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
+    .status-fail { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+
+    .test-criterion {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .test-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .test-badge {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+    .badge-ok { background: #dcfce7; color: #15803d; }
+    .badge-no { background: #fee2e2; color: #b91c1c; }
+
+    .progress-bar-bg {
+      background: #e2e8f0;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--info);
+      transition: width 0.3s;
+    }
+    .progress-bar-fill.pass { background: var(--success); }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+      margin-bottom: 14px;
+    }
+    .stat-pill {
+      background: #f1f5f9;
+      padding: 8px 10px;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .stat-pill-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
+    .stat-pill-val { font-size: 0.95rem; font-weight: 700; color: #0f172a; margin-top: 2px; }
+
+    .summary-box {
+      background: #fffaf5;
+      border-left: 4px solid var(--primary);
+      padding: 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.84rem;
+      color: #334155;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+<div class="widget-container">
+  <div class="widget-header">
+    <h3>⚖️ Grenzpendler-Simulator (§ 1 Abs. 3 & § 1a EStG)</h3>
+    <p>Prüfung der Einkunftsgrenzen für die fiktive unbeschränkte Steuerpflicht</p>
+  </div>
+
+  <div class="widget-body">
+    <!-- Input Form -->
+    <div class="form-col">
+      <div class="form-group">
+        <label for="income-domestic">Inländische Einkünfte (§ 49 EStG in €)</label>
+        <input type="number" id="income-domestic" value="65000" min="0" step="1000" oninput="calcGrenzpendler()">
+      </div>
+
+      <div class="form-group">
+        <label for="income-foreign">Ausländische Einkünfte (im Wohnsitzstaat in €)</label>
+        <input type="number" id="income-foreign" value="5000" min="0" step="500" oninput="calcGrenzpendler()">
+      </div>
+
+      <div class="form-group">
+        <label for="marital-status">Familienstand & Regime</label>
+        <select id="marital-status" onchange="calcGrenzpendler()">
+          <option value="single">Alleinstehend (§ 1 Abs. 3 EStG)</option>
+          <option value="married-eu">Verheiratet mit EU-/EWR-Ehegatte (§ 1a Abs. 1 Nr. 2)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="country-group">Ländergruppe des Wohnsitzstaates</label>
+        <select id="country-group" onchange="calcGrenzpendler()">
+          <option value="1">Gruppe 1 (100 %: z. B. Österreich, Frankreich, Schweiz)</option>
+          <option value="0.75">Gruppe 2 (75 %: z. B. Tschechien, Polen, Spanien)</option>
+          <option value="0.5">Gruppe 3 (50 %: z. B. Bulgarien, Rumänien)</option>
+          <option value="0.25">Gruppe 4 (25 %: übrige Staaten)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Output / Evaluation -->
+    <div class="result-card">
+      <span class="status-badge status-pass" id="res-status-badge">ANTRAG MÖGLICH</span>
+      <h4 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 12px;" id="res-status-text">Fiktiv unbeschränkte Steuerpflicht</h4>
+
+      <!-- Test 1: Relative 90-%-Grenze -->
+      <div class="test-criterion">
+        <div class="test-header">
+          <span>Kriterium 1: Mind. 90 % Inlandsanteil</span>
+          <span class="test-badge badge-ok" id="badge-crit1">ERFÜLLT</span>
+        </div>
+        <div style="font-size: 0.85rem; color: #475569;">
+          Inlandsquote: <strong id="val-ratio">92,86 %</strong> (Soll: &ge; 90,00 %)
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill pass" id="bar-crit1" style="width: 92.86%;"></div>
+        </div>
+      </div>
+
+      <!-- Test 2: Absolute Grundfreibetragsgrenze -->
+      <div class="test-criterion">
+        <div class="test-header">
+          <span>Kriterium 2: Absolute Auslandseinkünfte</span>
+          <span class="test-badge badge-ok" id="badge-crit2">ERFÜLLT</span>
+        </div>
+        <div style="font-size: 0.85rem; color: #475569;">
+          Ausland: <strong id="val-foreign">5.000 €</strong> &le; Grenze: <strong id="val-allowance">11.784 €</strong>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="comparison-grid">
+        <div class="stat-pill">
+          <div class="stat-pill-label">Gesamteinkünfte</div>
+          <div class="stat-pill-val" id="val-total">70.000 €</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-pill-label">Grundfreibetrag</div>
+          <div class="stat-pill-val" id="val-benefit">Gewährt ✅</div>
+        </div>
+      </div>
+
+      <div class="summary-box" id="res-summary">
+        <strong>Konsequenz:</strong> Auf Antrag nach § 1 Abs. 3 EStG wird der Steuerpflichtige wie ein unbeschränkt Steuerpflichtiger behandelt. Voller Sonderausgabenabzug und Existenzminimumfreistellung!
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const BASE_GRUNDFREIBETRAG = 11784; // Grundfreibetrag 2026/2025
+
+  function fmt(val) {
+    return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(val);
+  }
+
+  function calcGrenzpendler() {
+    const domestic = parseFloat(document.getElementById('income-domestic').value) || 0;
+    const foreign = parseFloat(document.getElementById('income-foreign').value) || 0;
+    const status = document.getElementById('marital-status').value;
+    const countryFactor = parseFloat(document.getElementById('country-group').value);
+
+    const total = domestic + foreign;
+    const ratio = total > 0 ? (domestic / total) * 100 : 0;
+
+    let baseLimit = BASE_GRUNDFREIBETRAG;
+    if (status === 'married-eu') {
+      baseLimit = BASE_GRUNDFREIBETRAG * 2; // Verdoppelung gem. § 1a Abs. 1 Nr. 2 Satz 3
+    }
+    const adjustedLimit = Math.round(baseLimit * countryFactor);
+
+    const crit1Pass = ratio >= 90.0;
+    const crit2Pass = foreign <= adjustedLimit;
+    const eligible = crit1Pass || crit2Pass;
+
+    // UI Updates
+    document.getElementById('val-total').innerText = fmt(total);
+    document.getElementById('val-foreign').innerText = fmt(foreign);
+    document.getElementById('val-allowance').innerText = fmt(adjustedLimit);
+    document.getElementById('val-ratio').innerText = ratio.toFixed(2) + ' %';
+
+    // Bar 1
+    const bar1 = document.getElementById('bar-crit1');
+    const badgeCrit1 = document.getElementById('badge-crit1');
+    const clampedRatio = Math.min(100, Math.max(0, ratio));
+    bar1.style.width = clampedRatio + '%';
+    if (crit1Pass) {
+      bar1.className = 'progress-bar-fill pass';
+      badgeCrit1.className = 'test-badge badge-ok';
+      badgeCrit1.innerText = 'ERFÜLLT';
+    } else {
+      bar1.className = 'progress-bar-fill';
+      badgeCrit1.className = 'test-badge badge-no';
+      badgeCrit1.innerText = 'NICHT ERFÜLLT';
+    }
+
+    // Bar 2
+    const badgeCrit2 = document.getElementById('badge-crit2');
+    if (crit2Pass) {
+      badgeCrit2.className = 'test-badge badge-ok';
+      badgeCrit2.innerText = 'ERFÜLLT';
+    } else {
+      badgeCrit2.className = 'test-badge badge-no';
+      badgeCrit2.innerText = 'NICHT ERFÜLLT';
+    }
+
+    // Overall Status
+    const statusBadge = document.getElementById('res-status-badge');
+    const statusText = document.getElementById('res-status-text');
+    const benefitText = document.getElementById('val-benefit');
+    const summary = document.getElementById('res-summary');
+
+    if (eligible) {
+      statusBadge.className = 'status-badge status-pass';
+      statusBadge.innerText = 'ANTRAG MÖGLICH';
+      statusText.innerText = status === 'married-eu' ? 'Fiktiv unbeschränkt (inkl. Splitting § 1a)' : 'Fiktive unbeschränkte Steuerpflicht (§ 1 Abs. 3)';
+      benefitText.innerText = 'Gewährt ✅';
+      benefitText.style.color = '#10b981';
+
+      let reason = crit1Pass && crit2Pass ? 'Beide Kriterien (90-%-Quote & Freibetragsgrenze) sind erfüllt.' : (crit1Pass ? 'Die 90-%-Wesentlichkeitsgrenze ist erfüllt.' : 'Die Auslandseinkünfte liegen unter dem Grenzbetrag.');
+      summary.innerHTML = '<strong>Antrag erfolgreich:</strong> ' + reason + ' Der Steuerpflichtige profitiert vom vollen Sonderausgabenabzug und dem Grundfreibetrag!';
+    } else {
+      statusBadge.className = 'status-badge status-fail';
+      statusBadge.innerText = 'ANTRAG ABGELEHNT';
+      statusText.innerText = 'Beschränkte Steuerpflicht verbleibt (§ 1 Abs. 4)';
+      benefitText.innerText = 'Versagt ❌';
+      benefitText.style.color = '#ef4444';
+
+      summary.innerHTML = '<strong>Rechtsfolge:</strong> Weder die 90-%-Quote noch die absolute Freigrenze wurden eingehalten. Der Steuerpflichtige bleibt beschränkt steuerpflichtig. Gemäß § 50 Abs. 1 Satz 4 EStG sind Sonderausgaben ausgeschlossen und das zvE wird nach § 50 Abs. 1 Satz 2 EStG um den Grundfreibetrag erhöht.';
+    }
+
+    sendHeight();
+  }
+
+  function sendHeight() {
+    const height = document.documentElement.scrollHeight;
+    window.parent.postMessage({ frameHeight: height }, '*');
+  }
+  window.addEventListener('load', () => { calcGrenzpendler(); sendHeight(); });
+  window.addEventListener('resize', sendHeight);
+  if (window.ResizeObserver) {
+    new ResizeObserver(sendHeight).observe(document.body);
+  }
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vergleichsrechner: Pkw-Besteuerung Einzelunternehmer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-light: rgba(99, 102, 241, 0.08);
+      --secondary: #1e293b;
+      --bg: #ffffff;
+      --text: #343a40;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.08);
+      --warning: #d97706;
+      --warning-light: rgba(245, 158, 11, 0.09);
+      --danger: #dc2626;
+      --danger-light: rgba(239, 68, 68, 0.08);
+      --sky: #0284c7;
+      --sky-light: rgba(2, 132, 199, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background-color: transparent;
+      padding: 8px;
+      line-height: 1.45;
+    }
+
+    .widget-container {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      padding: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .widget-header {
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .widget-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .widget-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Preset Toolbar */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .preset-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .preset-btn {
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .preset-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Classification Banner */
+    .classification-banner {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .class-necessary-bv {
+      background: var(--success-light);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #065f46;
+    }
+
+    .class-chosen-bv {
+      background: var(--warning-light);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #92400e;
+    }
+
+    .class-private {
+      background: var(--danger-light);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: #991b1b;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 780px) {
+      .grid-layout {
+        grid-template-columns: 1.05fr 1fr;
+      }
+    }
+
+    /* Form Styles */
+    .inputs-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--secondary);
+      border-left: 3px solid var(--primary);
+      padding-left: 8px;
+      margin-top: 2px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .label-val {
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .mini-action {
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: none;
+      border-radius: 4px;
+      padding: 2px 6px;
+      cursor: pointer;
+    }
+
+    .mini-action:hover {
+      background: rgba(99, 102, 241, 0.16);
+    }
+
+    input[type="number"], select {
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--secondary);
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    input[type="number"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #e2e8f0;
+      outline: none;
+      margin: 6px 0 2px;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.18);
+    }
+
+    /* Cost Summary Pill Box */
+    .cost-summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cost-summary-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+    }
+
+    .cost-summary-row strong {
+      color: var(--secondary);
+    }
+
+    .cost-summary-row.highlight {
+      border-top: 1px dashed var(--border);
+      padding-top: 4px;
+      margin-top: 2px;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .usage-breakdown {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    /* Results Styles */
+    .results-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comparison-card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .comparison-card.recommended {
+      border-color: var(--success);
+      background: var(--success-light);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);
+    }
+
+    .comparison-card.card-locked {
+      border-color: rgba(220, 38, 38, 0.28);
+      background: #fef2f2;
+    }
+
+    .recommendation-badge {
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      background: var(--success);
+      color: white;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .locked-badge {
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      background: var(--danger);
+      color: white;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .law-note {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .benefit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.78rem;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .benefit-row span:last-child {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .benefit-row.subtotal {
+      font-weight: 600;
+      color: var(--secondary);
+      border-top: 1px solid rgba(148, 163, 184, 0.25);
+      padding-top: 5px;
+      margin-top: 4px;
+    }
+
+    .benefit-row.tax-row {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .benefit-row.total {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--secondary);
+      border-top: 1.5px solid var(--secondary);
+      padding-top: 7px;
+      margin-top: 7px;
+      margin-bottom: 0;
+    }
+
+    .locked-notice {
+      font-size: 0.78rem;
+      color: #991b1b;
+      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(220, 38, 38, 0.2);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .savings-alert {
+      background: var(--sky-light);
+      border: 1px solid rgba(2, 132, 199, 0.2);
+      color: var(--sky);
+      padding: 11px 12px;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .system-break-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.76rem;
+      color: #92400e;
+      line-height: 1.45;
+    }
+
+    .footnote {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="widget-container">
+    <div class="widget-header">
+      <div class="widget-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+        Dienstwagen-Vergleichsrechner für Einzelunternehmer (EStG &amp; UStG)
+      </div>
+      <div class="widget-subtitle">
+        1-%-Regelung vs. tatsächliche Kostenmethode inkl. 6-Jahres-ESt-AfA (§ 7 Abs. 1 EStG), 5-Jahres-USt-Verteilung (§ 15a UStG), Kostendeckelung (R 4.12 EStR) und E-Auto-Förderung.
+      </div>
+    </div>
+
+    <!-- Quick Presets -->
+    <div class="preset-bar">
+      <span class="preset-label">Szenario laden:</span>
+      <button type="button" class="preset-btn active" id="preset-mayer">Dr. Mayer (voll abgeschr., Jahr ≥ 7)</button>
+      <button type="button" class="preset-btn" id="preset-neuwagen">Neuwagen (Jahr 1–5, mit AfA &amp; § 15a)</button>
+      <button type="button" class="preset-btn" id="preset-jahr6">Jahr 6 (nur ESt-AfA, § 15a vorbei)</button>
+      <button type="button" class="preset-btn" id="preset-eauto">E-Auto 70k (Jahr 1–5: 0,25% vs. USt)</button>
+      <button type="button" class="preset-btn" id="preset-bruch50">50:50-Bruch (ESt 1 % + USt 50 % o. Nachweis)</button>
+    </div>
+
+    <!-- Classification Banner -->
+    <div id="class-banner" class="classification-banner class-necessary-bv">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="flex-shrink:0;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      <span id="class-text">Zwingend notwendiges Betriebsvermögen (betriebliche Nutzung: 65%) — 1-%-Regel zulässig</span>
+    </div>
+
+    <div class="grid-layout">
+      <!-- Input Panel -->
+      <div class="inputs-panel">
+        <div class="section-title">1. Fahrzeug, Antrieb &amp; Abschreibung (AfA)</div>
+
+        <div class="form-group">
+          <label for="blp">Bruttolistenpreis (BLP) <span class="label-val" id="blp-val">70.000 €</span></label>
+          <input type="range" id="blp" min="15000" max="150000" step="1000" value="70000">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="antrieb">Antriebsart (§ 6 Abs. 1 Nr. 4)</label>
+            <select id="antrieb">
+              <option value="verbrenner" selected>Verbrenner (1 % / 100 % AfA)</option>
+              <option value="ev">E-Auto (0,25 % ≤ 100k*)</option>
+              <option value="phev">Plug-in-Hybrid (0,5 %)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="nutzungsjahr">Nutzungsjahr (AfA-Status)</label>
+            <select id="nutzungsjahr">
+              <option value="1-5">Jahr 1–5 (1/6 ESt | 1/5 USt)</option>
+              <option value="6">Jahr 6 (1/6 ESt | 0 € USt)</option>
+              <option value="7+" selected>Ab Jahr 7 / voll abgeschr. (0 €)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="netto-ak">
+            <span>Anschaffungskosten (Netto, für AfA &amp; § 15a UStG)</span>
+            <button type="button" class="mini-action" id="sync-ak-btn">BLP ÷ 1,19 übernehmen</button>
+          </label>
+          <input type="number" id="netto-ak" value="58824" min="0" step="500">
+        </div>
+
+        <div class="section-title">2. Laufende Kfz-Kosten p.a. (ohne AfA)</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="running-vat">Mit Vorsteuer (Netto, €)</label>
+            <input type="number" id="running-vat" value="6000" min="0" step="100">
+          </div>
+          <div class="form-group">
+            <label for="running-nonvat">Ohne Vorsteuer (Vers., Kfz-St., €)</label>
+            <input type="number" id="running-nonvat" value="2200" min="0" step="100">
+          </div>
+        </div>
+
+        <!-- Live Transparent Cost Breakdown -->
+        <div class="cost-summary-box">
+          <div class="cost-summary-row">
+            <span>Lineare ESt-AfA (1/6 über 6 Jahre, § 7 Abs. 1 EStG):</span>
+            <strong id="sum-afa-est">0,00 €</strong>
+          </div>
+          <div class="cost-summary-row" id="sum-afa-fb-row" style="display: none;">
+            <span>ESt-AfA im Fahrtenbuch (E-Auto/Hybrid-Kürzung):</span>
+            <strong id="sum-afa-fb">0,00 €</strong>
+          </div>
+          <div class="cost-summary-row">
+            <span>USt-Verteilung (1/5 in Jahren 1–5, § 15a UStG):</span>
+            <strong id="sum-afa-ust">0,00 €</strong>
+          </div>
+          <div class="cost-summary-row highlight">
+            <span>ESt-Gesamtkosten p.a. (Basis Kostendeckelung):</span>
+            <strong id="sum-total-est">8.200,00 €</strong>
+          </div>
+          <div class="cost-summary-row highlight">
+            <span>Vorsteuerbelastete Kosten UStG (Basis 19 % USt):</span>
+            <strong id="sum-total-ust">6.000,00 €</strong>
+          </div>
+        </div>
+
+        <div class="section-title">3. Fahrten Wohnung–Betrieb &amp; Nutzungsanteile</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="distance">Entfernung Betriebsstätte <span class="label-val" id="distance-val">15 km</span></label>
+            <input type="range" id="distance" min="0" max="100" step="1" value="15">
+          </div>
+          <div class="form-group">
+            <label for="days">Pendeltage p.a. <span class="label-val" id="days-val">100 Tage</span></label>
+            <input type="range" id="days" min="0" max="230" step="5" value="100">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="p-private">Privatfahrten % (ESt / Nachweis) <span class="label-val" id="p-private-val">35%</span></label>
+            <input type="range" id="p-private" min="0" max="100" step="1" value="35">
+          </div>
+          <div class="form-group">
+            <label for="p-wege">Wege Wohnung–Betrieb % <span class="label-val" id="p-wege-val">15%</span></label>
+            <input type="range" id="p-wege" min="0" max="100" step="1" value="15">
+          </div>
+        </div>
+
+        <div class="usage-breakdown" id="usage-breakdown">
+          <span>Reine Betriebsfahrten: <strong id="u-rein">50%</strong></span>
+          <span>Wege (zählen betrieblich): <strong id="u-wege">15%</strong></span>
+          <span>Betrieblich gesamt: <strong id="u-betr">65%</strong></span>
+        </div>
+
+        <div class="form-group">
+          <label for="ust-mode">USt-Methode bei 1-%-Regel (BFH XI R 32/08)</label>
+          <select id="ust-mode">
+            <option value="auto" selected>Standard (80-%-Pauschale; bei Deckelung Schätzung)</option>
+            <option value="var5">Variante 5: Freiwillige Schätzung (3-Monats-Nachweis)</option>
+            <option value="schaetzung50">50:50-Auffangschätzung ohne Nachweis (UStAE 15.23)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="tax-rate">Persönlicher Grenzsteuersatz (ESt) <span class="label-val" id="tax-rate-val">35%</span></label>
+          <input type="range" id="tax-rate" min="0" max="45" step="1" value="35">
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="results-panel">
+        <!-- Pauschalmethode Card -->
+        <div class="comparison-card" id="card-pauschal">
+          <div class="recommendation-badge" id="badge-pauschal" style="display: none;">Günstiger</div>
+          <div class="locked-badge" id="locked-badge-pauschal" style="display: none;">Ausgeschlossen</div>
+          <div class="card-title">
+            <span>Pauschale 1-%-Regelung</span>
+            <span class="law-note">§ 6 Abs. 1 Nr. 4 S. 2 EStG</span>
+          </div>
+
+          <div id="pauschal-locked-notice" class="locked-notice" style="display: none;"></div>
+
+          <div id="pauschal-body">
+            <div class="benefit-row">
+              <span id="p-est-1p-label">Privatnutzung (1 % × 12 Mon.):</span>
+              <span id="p-est-1p">8.400,00 €</span>
+            </div>
+            <div class="benefit-row">
+              <span id="p-est-wege-label">Wege-Zuschlag (0,03 % × km × 12):</span>
+              <span id="p-est-wege">3.780,00 €</span>
+            </div>
+            <div class="benefit-row" id="p-deckel-row" style="display: none;">
+              <span>Kostendeckelung (BMF 18.11.2009):</span>
+              <span id="p-deckel-val" style="color: var(--danger); font-weight: 700;">-3.980,00 €</span>
+            </div>
+            <div class="benefit-row">
+              <span>abzgl. Entfernungspauschale (0,38 €/km, R 4.12 EStR):</span>
+              <span id="p-entfernungspauschale" style="color: var(--success);">-570,00 €</span>
+            </div>
+            <div class="benefit-row subtotal">
+              <span>Netto-Gewinnerhöhung p.a. (ESt):</span>
+              <span id="p-gewinnerhoehung">7.630,00 €</span>
+            </div>
+            <div class="benefit-row tax-row">
+              <span>Einkommensteuer-Zusatzlast p.a.:</span>
+              <span id="p-est-steuer">2.670,50 €</span>
+            </div>
+            <div class="benefit-row" style="margin-top: 6px; border-top: 1px dashed rgba(148,163,184,0.35); padding-top: 6px;">
+              <span id="p-ust-bmg-label" style="color: #2563eb; font-weight: 600;">Umsatzsteuerpflichtiger Teil (8921, Netto-BMG):</span>
+              <span id="p-ust-bmg" style="color: #2563eb; font-weight: 600;">2.100,00 €</span>
+            </div>
+            <div class="benefit-row">
+              <span id="p-ust-frei-label" style="color: #059669; font-weight: 600;">Umsatzsteuerfreier Teil (8924, ohne USt):</span>
+              <span id="p-ust-frei" style="color: #059669; font-weight: 600;">5.530,00 €</span>
+            </div>
+            <div class="benefit-row tax-row">
+              <span>Umsatzsteuer-Zahllast p.a. (19 %, Kto. 1776):</span>
+              <span id="p-ust-zahllast">399,00 €</span>
+            </div>
+            <div class="benefit-row total">
+              <span>Steuerliche Gesamtbelastung p.a.:</span>
+              <span id="p-gesamtbelastung">3.069,50 €</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tatsächliche Methode Card -->
+        <div class="comparison-card" id="card-tatsaechlich">
+          <div class="recommendation-badge" id="badge-tatsaechlich" style="display: none;">Günstiger</div>
+          <div class="locked-badge" id="locked-badge-tats" style="display: none;">Unzulässig</div>
+          <div class="card-title">
+            <span>Tatsächliche Kostenmethode</span>
+            <span class="law-note">Fahrtenbuch / Schätzung (§ 6 Abs. 1 Nr. 4 S. 3)</span>
+          </div>
+
+          <div id="tats-locked-notice" class="locked-notice" style="display: none;"></div>
+
+          <div id="tats-body">
+            <div class="benefit-row">
+              <span id="t-est-privat-label">Tatsächliche Privatentnahme (35 %):</span>
+              <span id="t-est-privat">2.870,00 €</span>
+            </div>
+            <div class="benefit-row">
+              <span id="t-wege-kosten-label">Anteilige Wege-Kosten (15 %):</span>
+              <span id="t-wege-kosten">1.230,00 €</span>
+            </div>
+            <div class="benefit-row">
+              <span>abzgl. Entfernungspauschale (0,38 €/km):</span>
+              <span id="t-entfernungspauschale" style="color: var(--success);">-570,00 €</span>
+            </div>
+            <div class="benefit-row">
+              <span>Nicht abziehbarer Wege-Aufwand (§ 4 Abs. 5 Nr. 6):</span>
+              <span id="t-wege-hinzu" style="color: var(--danger);">660,00 €</span>
+            </div>
+            <div class="benefit-row subtotal">
+              <span>Netto-Gewinnerhöhung p.a. (ESt):</span>
+              <span id="t-gewinnerhoehung">3.530,00 €</span>
+            </div>
+            <div class="benefit-row tax-row">
+              <span>Einkommensteuer-Zusatzlast p.a.:</span>
+              <span id="t-est-steuer">1.235,50 €</span>
+            </div>
+            <div class="benefit-row" style="margin-top: 6px; border-top: 1px dashed rgba(148,163,184,0.35); padding-top: 6px;">
+              <span id="t-ust-bmg-label" style="color: #2563eb; font-weight: 600;">Umsatzsteuerpflichtiger Teil (8921, Netto-BMG):</span>
+              <span id="t-ust-bmg" style="color: #2563eb; font-weight: 600;">2.100,00 €</span>
+            </div>
+            <div class="benefit-row">
+              <span id="t-ust-frei-label" style="color: #059669; font-weight: 600;">Umsatzsteuerfreier Teil (8924, ohne USt):</span>
+              <span id="t-ust-frei" style="color: #059669; font-weight: 600;">770,00 €</span>
+            </div>
+            <div class="benefit-row tax-row">
+              <span>Umsatzsteuer-Zahllast p.a. (19 %, Kto. 1776):</span>
+              <span id="t-ust-zahllast">399,00 €</span>
+            </div>
+            <div class="benefit-row total">
+              <span>Steuerliche Gesamtbelastung p.a.:</span>
+              <span id="t-gesamtbelastung">1.634,50 €</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Savings summary -->
+        <div class="savings-alert" id="savings-alert">
+          Die tatsächliche Kostenmethode spart 1.435,00 € p.a. gegenüber der 1-%-Regelung!
+        </div>
+
+        <!-- System Break / Info Box -->
+        <div class="system-break-box" id="system-break-info" style="display: none;"></div>
+
+        <div class="footnote">
+          * Hinweis: Vorsteuerabzugsberechtigter Regelbesteuerer (Laufende Kosten netto eingeben). ESt-Zusatzlast berechnet sich vereinfacht aus Netto-Gewinnerhöhung × persönlichem Grenzsteuersatz (ohne SolZ, KiSt und etwaige GewSt-Effekte). Reine E-Autos ab 01.07.2025: 0,25 % bis 100.000 € BLP (darüber 0,5 %) — in der Umsatzsteuer gilt kein E-Auto-/Hybrid-Rabatt!
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Inputs
+    const blpInput = document.getElementById('blp');
+    const antriebInput = document.getElementById('antrieb');
+    const nutzungsjahrInput = document.getElementById('nutzungsjahr');
+    const nettoAkInput = document.getElementById('netto-ak');
+    const syncAkBtn = document.getElementById('sync-ak-btn');
+    const runningVatInput = document.getElementById('running-vat');
+    const runningNonVatInput = document.getElementById('running-nonvat');
+    const distanceInput = document.getElementById('distance');
+    const daysInput = document.getElementById('days');
+    const pPrivateInput = document.getElementById('p-private');
+    const pWegeInput = document.getElementById('p-wege');
+    const ustModeInput = document.getElementById('ust-mode');
+    const taxRateInput = document.getElementById('tax-rate');
+
+    // Preset Buttons
+    const presetBtns = {
+      mayer: document.getElementById('preset-mayer'),
+      neuwagen: document.getElementById('preset-neuwagen'),
+      jahr6: document.getElementById('preset-jahr6'),
+      eauto: document.getElementById('preset-eauto'),
+      bruch50: document.getElementById('preset-bruch50')
+    };
+
+    // Display Labels
+    const blpVal = document.getElementById('blp-val');
+    const distanceVal = document.getElementById('distance-val');
+    const daysVal = document.getElementById('days-val');
+    const pPrivateVal = document.getElementById('p-private-val');
+    const pWegeVal = document.getElementById('p-wege-val');
+    const taxRateVal = document.getElementById('tax-rate-val');
+
+    // Cost Summary
+    const sumAfaEst = document.getElementById('sum-afa-est');
+    const sumAfaFbRow = document.getElementById('sum-afa-fb-row');
+    const sumAfaFb = document.getElementById('sum-afa-fb');
+    const sumAfaUst = document.getElementById('sum-afa-ust');
+    const sumTotalEst = document.getElementById('sum-total-est');
+    const sumTotalUst = document.getElementById('sum-total-ust');
+    const uRein = document.getElementById('u-rein');
+    const uWege = document.getElementById('u-wege');
+    const uBetr = document.getElementById('u-betr');
+
+    // Classification
+    const classBanner = document.getElementById('class-banner');
+    const classText = document.getElementById('class-text');
+
+    // Pauschal Outputs
+    const cardPauschal = document.getElementById('card-pauschal');
+    const badgePauschal = document.getElementById('badge-pauschal');
+    const lockedBadgePauschal = document.getElementById('locked-badge-pauschal');
+    const pauschalLockedNotice = document.getElementById('pauschal-locked-notice');
+    const pauschalBody = document.getElementById('pauschal-body');
+    const pEst1pLabel = document.getElementById('p-est-1p-label');
+    const pEstWegeLabel = document.getElementById('p-est-wege-label');
+    const pEst1p = document.getElementById('p-est-1p');
+    const pEstWege = document.getElementById('p-est-wege');
+    const pDeckelRow = document.getElementById('p-deckel-row');
+    const pDeckelVal = document.getElementById('p-deckel-val');
+    const pEntfernungspauschale = document.getElementById('p-entfernungspauschale');
+    const pGewinnerhoehung = document.getElementById('p-gewinnerhoehung');
+    const pEstSteuer = document.getElementById('p-est-steuer');
+    const pUstBmgLabel = document.getElementById('p-ust-bmg-label');
+    const pUstBmg = document.getElementById('p-ust-bmg');
+    const pUstFreiLabel = document.getElementById('p-ust-frei-label');
+    const pUstFrei = document.getElementById('p-ust-frei');
+    const pUstZahllast = document.getElementById('p-ust-zahllast');
+    const pGesamtbelastung = document.getElementById('p-gesamtbelastung');
+
+    // Tatsaechlich Outputs
+    const cardTatsaechlich = document.getElementById('card-tatsaechlich');
+    const badgeTatsaechlich = document.getElementById('badge-tatsaechlich');
+    const lockedBadgeTats = document.getElementById('locked-badge-tats');
+    const tatsLockedNotice = document.getElementById('tats-locked-notice');
+    const tatsBody = document.getElementById('tats-body');
+    const tEstPrivatLabel = document.getElementById('t-est-privat-label');
+    const tWegeKostenLabel = document.getElementById('t-wege-kosten-label');
+    const tEstPrivat = document.getElementById('t-est-privat');
+    const tWegeKosten = document.getElementById('t-wege-kosten');
+    const tEntfernungspauschale = document.getElementById('t-entfernungspauschale');
+    const tWegeHinzu = document.getElementById('t-wege-hinzu');
+    const tGewinnerhoehung = document.getElementById('t-gewinnerhoehung');
+    const tEstSteuer = document.getElementById('t-est-steuer');
+    const tUstBmgLabel = document.getElementById('t-ust-bmg-label');
+    const tUstBmg = document.getElementById('t-ust-bmg');
+    const tUstFreiLabel = document.getElementById('t-ust-frei-label');
+    const tUstFrei = document.getElementById('t-ust-frei');
+    const tUstZahllast = document.getElementById('t-ust-zahllast');
+    const tGesamtbelastung = document.getElementById('t-gesamtbelastung');
+
+    const savingsAlert = document.getElementById('savings-alert');
+    const systemBreakInfo = document.getElementById('system-break-info');
+
+    function fmtEur(val) {
+      return val.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    }
+
+    function clearPresetActive() {
+      Object.values(presetBtns).forEach(btn => btn.classList.remove('active'));
+    }
+
+    function applyPreset(name) {
+      clearPresetActive();
+      if (presetBtns[name]) presetBtns[name].classList.add('active');
+
+      if (name === 'mayer') {
+        blpInput.value = 70000;
+        antriebInput.value = 'verbrenner';
+        nutzungsjahrInput.value = '7+';
+        nettoAkInput.value = 58824;
+        runningVatInput.value = 6000;
+        runningNonVatInput.value = 2200;
+        distanceInput.value = 15;
+        daysInput.value = 100;
+        pPrivateInput.value = 35;
+        pWegeInput.value = 15;
+        ustModeInput.value = 'auto';
+        taxRateInput.value = 35;
+      } else if (name === 'neuwagen') {
+        blpInput.value = 70000;
+        antriebInput.value = 'verbrenner';
+        nutzungsjahrInput.value = '1-5';
+        nettoAkInput.value = 58824;
+        runningVatInput.value = 3000;
+        runningNonVatInput.value = 1000;
+        distanceInput.value = 15;
+        daysInput.value = 100;
+        pPrivateInput.value = 40;
+        pWegeInput.value = 10;
+        ustModeInput.value = 'auto';
+        taxRateInput.value = 35;
+      } else if (name === 'jahr6') {
+        blpInput.value = 70000;
+        antriebInput.value = 'verbrenner';
+        nutzungsjahrInput.value = '6';
+        nettoAkInput.value = 58824;
+        runningVatInput.value = 3000;
+        runningNonVatInput.value = 1000;
+        distanceInput.value = 15;
+        daysInput.value = 100;
+        pPrivateInput.value = 40;
+        pWegeInput.value = 10;
+        ustModeInput.value = 'auto';
+        taxRateInput.value = 35;
+      } else if (name === 'eauto') {
+        blpInput.value = 70000;
+        antriebInput.value = 'ev';
+        nutzungsjahrInput.value = '1-5';
+        nettoAkInput.value = 58824;
+        runningVatInput.value = 2000;
+        runningNonVatInput.value = 900;
+        distanceInput.value = 15;
+        daysInput.value = 100;
+        pPrivateInput.value = 35;
+        pWegeInput.value = 15;
+        ustModeInput.value = 'auto';
+        taxRateInput.value = 35;
+      } else if (name === 'bruch50') {
+        blpInput.value = 50000;
+        antriebInput.value = 'verbrenner';
+        nutzungsjahrInput.value = '7+';
+        nettoAkInput.value = 42017;
+        runningVatInput.value = 4200;
+        runningNonVatInput.value = 1400;
+        distanceInput.value = 0;
+        daysInput.value = 0;
+        pPrivateInput.value = 40;
+        pWegeInput.value = 0;
+        ustModeInput.value = 'schaetzung50';
+        taxRateInput.value = 35;
+      }
+      updateDisplays();
+      calculate();
+    }
+
+    presetBtns.mayer.addEventListener('click', () => applyPreset('mayer'));
+    presetBtns.neuwagen.addEventListener('click', () => applyPreset('neuwagen'));
+    presetBtns.jahr6.addEventListener('click', () => applyPreset('jahr6'));
+    presetBtns.eauto.addEventListener('click', () => applyPreset('eauto'));
+    presetBtns.bruch50.addEventListener('click', () => applyPreset('bruch50'));
+
+    syncAkBtn.addEventListener('click', () => {
+      const blp = parseFloat(blpInput.value) || 0;
+      nettoAkInput.value = Math.round(blp / 1.19);
+      clearPresetActive();
+      calculate();
+    });
+
+    const allInputs = [
+      blpInput, antriebInput, nutzungsjahrInput, nettoAkInput,
+      runningVatInput, runningNonVatInput, distanceInput, daysInput,
+      pPrivateInput, pWegeInput, ustModeInput, taxRateInput
+    ];
+
+    allInputs.forEach(input => {
+      input.addEventListener('input', () => {
+        clearPresetActive();
+        const privateShare = parseInt(pPrivateInput.value, 10) || 0;
+        const wegeShare = parseInt(pWegeInput.value, 10) || 0;
+        if (privateShare + wegeShare > 100) {
+          if (input.id === 'p-private') {
+            pWegeInput.value = 100 - privateShare;
+          } else if (input.id === 'p-wege') {
+            pPrivateInput.value = 100 - wegeShare;
+          }
+        }
+        updateDisplays();
+        calculate();
+      });
+    });
+
+    function updateDisplays() {
+      blpVal.textContent = (parseInt(blpInput.value, 10) || 0).toLocaleString('de-DE') + ' €';
+      distanceVal.textContent = distanceInput.value + ' km';
+      daysVal.textContent = daysInput.value + ' Tage';
+      pPrivateVal.textContent = pPrivateInput.value + '%';
+      pWegeVal.textContent = pWegeInput.value + '%';
+      taxRateVal.textContent = taxRateInput.value + '%';
+    }
+
+    function calculate() {
+      const blp = Math.max(0, parseFloat(blpInput.value) || 0);
+      const blpRounded = Math.floor(blp / 100) * 100;
+      const antrieb = antriebInput.value;
+      const nutzungsjahr = nutzungsjahrInput.value;
+      const nettoAk = Math.max(0, parseFloat(nettoAkInput.value) || 0);
+      const runningVat = Math.max(0, parseFloat(runningVatInput.value) || 0);
+      const runningNonVat = Math.max(0, parseFloat(runningNonVatInput.value) || 0);
+      const distance = Math.max(0, parseInt(distanceInput.value, 10) || 0);
+      const days = Math.max(0, parseInt(daysInput.value, 10) || 0);
+      const pPrivate = parseInt(pPrivateInput.value, 10) || 0;
+      const pWege = parseInt(pWegeInput.value, 10) || 0;
+      const taxRate = parseInt(taxRateInput.value, 10) || 0;
+
+      // ESt-Faktor für E-Auto / Hybrid (§ 6 Abs. 1 Nr. 4 S. 2/3 EStG; ab 01.07.2025: 0,25 % bis 100.000 € BLP)
+      let estFactor = 1.0;
+      let rateLabel1p = '1 %';
+      let rateLabelWege = '0,03 %';
+      if (antrieb === 'ev') {
+        if (blp <= 100000) {
+          estFactor = 0.25;
+          rateLabel1p = '0,25 %';
+          rateLabelWege = '0,0075 %';
+        } else {
+          estFactor = 0.5;
+          rateLabel1p = '0,5 % (BLP > 100k)';
+          rateLabelWege = '0,015 %';
+        }
+      } else if (antrieb === 'phev') {
+        estFactor = 0.5;
+        rateLabel1p = '0,5 %';
+        rateLabelWege = '0,015 %';
+      }
+
+      // 1. AfA & Kostenbasis (6 Jahre EStG vs. 5 Jahre § 15a UStG)
+      const afaEstFull = (nutzungsjahr === '1-5' || nutzungsjahr === '6') ? (nettoAk / 6) : 0;
+      const afaEstFahrtenbuch = afaEstFull * estFactor;
+      const afaUst = (nutzungsjahr === '1-5') ? (nettoAk / 5) : 0;
+
+      // Tatsächliche im Betrieb abgezogene ESt-Gesamtkosten (Basis für Kostendeckelung)
+      const totalCostsEstDeckelung = afaEstFull + runningVat + runningNonVat;
+      // Gesamtkosten für Fahrtenbuch (§ 6 Abs. 1 Nr. 4 S. 3: E-Auto/Hybrid-AfA geviertelt/halbiert)
+      const totalCostsEstFahrtenbuch = afaEstFahrtenbuch + runningVat + runningNonVat;
+      // Vorsteuerbelastete Kosten für USt (§ 10 Abs. 4 S. 1 Nr. 2 i.V.m. § 15a UStG — KEIN E-Auto-Rabatt!)
+      const vorsteuerbelastetUst = afaUst + runningVat;
+
+      sumAfaEst.textContent = fmtEur(afaEstFull);
+      if (estFactor < 1.0 && afaEstFull > 0) {
+        sumAfaFbRow.style.display = 'flex';
+        sumAfaFb.textContent = fmtEur(afaEstFahrtenbuch) + ` (${estFactor * 100} %)`;
+      } else {
+        sumAfaFbRow.style.display = 'none';
+      }
+      sumAfaUst.textContent = fmtEur(afaUst);
+      sumTotalEst.textContent = fmtEur(totalCostsEstDeckelung);
+      sumTotalUst.textContent = fmtEur(vorsteuerbelastetUst);
+
+      // 2. Nutzungsanteile & Betriebsvermögens-Zuordnung
+      const ustMode = ustModeInput.value;
+      const betrieblicheNutzung = 100 - pPrivate;
+      const reineBetriebsfahrten = Math.max(0, 100 - pPrivate - pWege);
+      const is5050Praxis = (ustMode === 'schaetzung50' && betrieblicheNutzung >= 50);
+      uRein.textContent = reineBetriebsfahrten + '%';
+      uWege.textContent = pWege + '%';
+      uBetr.textContent = betrieblicheNutzung + '%';
+
+      classBanner.className = 'classification-banner ';
+      if (is5050Praxis) {
+        classBanner.classList.add('class-necessary-bv');
+        classText.textContent = `Pragmatische 50:50-USt-Schätzung neben ESt-1-%-Regel (BFH XI R 32/08 & Abschn. 15.23 Abs. 5 Nr. 3 UStAE) — trotz scheinbarem 50-%-Bruch zulässig!`;
+      } else if (betrieblicheNutzung > 50) {
+        classBanner.classList.add('class-necessary-bv');
+        classText.textContent = `Zwingend notwendiges Betriebsvermögen (betriebliche Nutzung: ${betrieblicheNutzung} % > 50 %) — 1-%-Regel und Fahrtenbuch zulässig`;
+      } else if (betrieblicheNutzung === 50) {
+        classBanner.classList.add('class-chosen-bv');
+        classText.textContent = `Grenzfall 50 %: Gewillkürtes BV (ESt 1 % ausgeschlossen) — ODER pragmatisch geduldete 50:50-USt-Schätzung neben ESt-1-%-Regel (BFH XI R 32/08)!`;
+      } else if (betrieblicheNutzung >= 10) {
+        classBanner.classList.add('class-chosen-bv');
+        classText.textContent = `Wahlrecht: Gewillkürtes Betriebsvermögen (betriebliche Nutzung: ${betrieblicheNutzung} % ≤ 50 %) — 1-%-Regel gesetzlich ausgeschlossen!`;
+      } else {
+        classBanner.classList.add('class-private');
+        classText.textContent = `Zwingend notwendiges Privatvermögen (betriebliche Nutzung: ${betrieblicheNutzung} % < 10 %) — Keine Zuordnung zum Betrieb zulässig!`;
+      }
+
+      // 3. Entfernungspauschale (VZ 2026: einheitlich 0,38 €/km ab 1. km)
+      const pendler = distance * 0.38 * days;
+
+      // Reset Badges & Card States
+      cardPauschal.classList.remove('recommended', 'card-locked');
+      cardTatsaechlich.classList.remove('recommended', 'card-locked');
+      badgePauschal.style.display = 'none';
+      badgeTatsaechlich.style.display = 'none';
+      lockedBadgePauschal.style.display = 'none';
+      lockedBadgeTats.style.display = 'none';
+
+      // Case A: < 10 % -> Privatvermögen (beide BV-Karten sperren)
+      if (betrieblicheNutzung < 10) {
+        cardPauschal.classList.add('card-locked');
+        cardTatsaechlich.classList.add('card-locked');
+        lockedBadgePauschal.style.display = 'block';
+        lockedBadgeTats.style.display = 'block';
+        pauschalBody.style.display = 'none';
+        tatsBody.style.display = 'none';
+        pauschalLockedNotice.style.display = 'block';
+        tatsLockedNotice.style.display = 'block';
+
+        pauschalLockedNotice.innerHTML = `<strong>⛔ Privatvermögen (&lt; 10 % betriebliche Nutzung):</strong> Das Fahrzeug darf nicht im Betriebsvermögen bilanziert werden (R 4.2 Abs. 1 EStR). Die 1-%-Regelung ist ausgeschlossen.`;
+        tatsLockedNotice.innerHTML = `<strong>⛔ Kein Betriebsvermögen (&lt; 10 %):</strong> Auch die BV-Kostenmethode und der Vorsteuerabzug aus dem Kauf (§ 15 Abs. 1 S. 2 UStG) entfallen. Betriebliche Einzelfahrten sind nur als Nutzungseinlage (0,30 €/km) absetzbar.`;
+
+        savingsAlert.innerHTML = `❌ <strong>Notwendiges Privatvermögen (${betrieblicheNutzung} % betrieblich):</strong> Kein Betriebsvermögen und kein Vorsteuerabzug beim Fahrzeugkauf möglich.`;
+        savingsAlert.style.backgroundColor = 'var(--danger-light)';
+        savingsAlert.style.borderColor = 'rgba(239, 68, 68, 0.25)';
+        savingsAlert.style.color = '#991b1b';
+        systemBreakInfo.style.display = 'none';
+        sendHeight();
+        return;
+      }
+
+      // Tatsächliche Methode (gilt ab >= 10 % betrieblicher Nutzung — sowohl notwendiges als auch gewillkürtes BV)
+      tatsBody.style.display = 'block';
+      tatsLockedNotice.style.display = 'none';
+
+      const tEstPrivatVal = totalCostsEstFahrtenbuch * (pPrivate / 100);
+      const tWegeKostenVal = totalCostsEstFahrtenbuch * (pWege / 100);
+      const tWegeHinzuVal = Math.max(0, tWegeKostenVal - pendler);
+      // Falls die Entfernungspauschale die tatsächlichen Wegekosten übersteigt, wirkt der Überschuss nach R 4.12 Abs. 1 S. 2 EStR zusätzlich gewinnmindernd!
+      const tPendlerUeberhang = Math.max(0, pendler - tWegeKostenVal);
+      const gewinnerhoehungTats = Math.max(0, tEstPrivatVal + tWegeHinzuVal - tPendlerUeberhang);
+      const tEstTax = gewinnerhoehungTats * (taxRate / 100);
+
+      const ustBmgTats = vorsteuerbelastetUst * (pPrivate / 100);
+      const ustFreiTats = (nutzungsjahr === '1-5')
+        ? (runningNonVat * (pPrivate / 100))
+        : Math.max(0, tEstPrivatVal - ustBmgTats);
+      const ustZahllastTats = ustBmgTats * 0.19;
+      const gesamtTats = tEstTax + ustZahllastTats;
+
+      tEstPrivatLabel.textContent = `Tatsächliche Privatentnahme (${pPrivate} %):`;
+      tWegeKostenLabel.textContent = `Anteilige Wege-Kosten (${pWege} %):`;
+      tEstPrivat.textContent = fmtEur(tEstPrivatVal);
+      tWegeKosten.textContent = fmtEur(tWegeKostenVal);
+      tEntfernungspauschale.textContent = '-' + fmtEur(pendler);
+      tWegeHinzu.textContent = fmtEur(tWegeHinzuVal);
+      tGewinnerhoehung.textContent = fmtEur(gewinnerhoehungTats);
+      tEstSteuer.textContent = fmtEur(tEstTax);
+      tUstBmgLabel.textContent = `USt-pflichtiger Teil (8921, ${pPrivate} % VSt-Kosten):`;
+      tUstBmg.textContent = fmtEur(ustBmgTats);
+      tUstFreiLabel.textContent = (nutzungsjahr === '1-5')
+        ? `USt-freier Teil (8924, ${pPrivate} % lfd. o. VSt):`
+        : `USt-freier Teil (8924, ohne USt):`;
+      tUstFrei.textContent = fmtEur(ustFreiTats);
+      tUstZahllast.textContent = fmtEur(ustZahllastTats);
+      tGesamtbelastung.textContent = fmtEur(gesamtTats);
+
+      // Case B: 10 % <= betriebliche Nutzung <= 50 % -> Gewillkürtes BV: 1-%-Regel GESPERRT (außer im 50:50-USt-Auffangmodus bei exakt 50 %!)
+      if (betrieblicheNutzung <= 50 && !is5050Praxis) {
+        cardPauschal.classList.add('card-locked');
+        lockedBadgePauschal.style.display = 'block';
+        pauschalBody.style.display = 'none';
+        pauschalLockedNotice.style.display = 'block';
+        let extra5050Html = '';
+        if (betrieblicheNutzung === 50) {
+          extra5050Html = `<div style="margin-top:8px; padding-top:8px; border-top:1px dashed rgba(220,38,38,0.25); color:#1e293b;"><strong>⚖️ Meinen Sie die 50:50-USt-Schätzung (ohne Nachweis) neben der ESt-1-%-Regel?</strong><br>Nach <strong>BFH XI R 32/08</strong> sind ESt (&gt; 50 % betrieblich) und USt (50:50-Auffangwert nach Abschn. 15.23 Abs. 5 Nr. 3 UStAE) getrennt zu betrachten und werden von Finanzämtern pragmatisch geduldet.<br><button type="button" id="unlock-5050-btn" style="margin-top:7px; padding:6px 10px; border-radius:6px; border:none; background:#6366f1; color:#fff; font-weight:600; font-size:0.75rem; cursor:pointer; font-family:inherit;">⚖️ Jetzt als 50:50-USt-Schätzung neben ESt-1-%-Regel berechnen</button></div>`;
+        }
+        pauschalLockedNotice.innerHTML = `<strong>⛔ Gesetzlich ausgeschlossen (§ 6 Abs. 1 Nr. 4 Satz 2 EStG):</strong> Die 1-%-Regelung ist nur bei <strong>mehr als 50 %</strong> tatsächlicher betrieblicher Nutzung (notwendiges BV) zulässig. Bei nur <strong>${betrieblicheNutzung} %</strong> betrieblicher Nutzung (gewillkürtes BV) gilt ausschließlich die tatsächliche Kostenmethode.${extra5050Html}`;
+
+        const unlockBtn = document.getElementById('unlock-5050-btn');
+        if (unlockBtn) {
+          unlockBtn.addEventListener('click', () => {
+            ustModeInput.value = 'schaetzung50';
+            clearPresetActive();
+            calculate();
+          });
+        }
+
+        cardTatsaechlich.classList.add('recommended');
+        badgeTatsaechlich.style.display = 'block';
+        badgeTatsaechlich.textContent = 'Einzig zulässig';
+
+        savingsAlert.innerHTML = `⚠️ <strong>Gewillkürtes Betriebsvermögen (${betrieblicheNutzung} % betrieblich):</strong> Die 1-%-Regel ist ausgeschlossen — maßgeblich ist allein die tatsächliche Kostenmethode (Gesamtbelastung: <strong>${fmtEur(gesamtTats)}</strong> p.a.).`;
+        savingsAlert.style.backgroundColor = 'var(--warning-light)';
+        savingsAlert.style.borderColor = 'rgba(245, 158, 11, 0.3)';
+        savingsAlert.style.color = '#92400e';
+
+        let infoLines = [];
+        if (nutzungsjahr === '1-5' && nettoAk > 0) {
+          infoLines.push(`📌 <strong>AfA-Split aktiv (Jahr 1–5):</strong> In der ESt laufen 1/6 AfA (${fmtEur(afaEstFull)}), in der USt jedoch <strong>1/5 der Netto-AK (${fmtEur(afaUst)})</strong> nach § 10 Abs. 4 S. 1 Nr. 2 S. 2 i. V. m. § 15a UStG — das erklärt die hohe USt-Bemessungsgrundlage!`);
+        } else if (nutzungsjahr === '6' && nettoAk > 0) {
+          infoLines.push(`📌 <strong>Jahr-6-Effekt (§ 15a UStG ausgelaufen):</strong> Die ESt-AfA läuft noch (${fmtEur(afaEstFull)}), aber der 5-jährige Berichtigungszeitraum der USt ist beendet → USt-AfA = 0,00 €!`);
+        }
+        if (infoLines.length > 0) {
+          systemBreakInfo.style.display = 'block';
+          systemBreakInfo.innerHTML = infoLines.join('<br>');
+        } else {
+          systemBreakInfo.style.display = 'none';
+        }
+
+        sendHeight();
+        return;
+      }
+
+      // Case C: > 50 % betriebliche Nutzung -> Notwendiges BV: Beide Methoden zulässig!
+      pauschalBody.style.display = 'block';
+      pauschalLockedNotice.style.display = 'none';
+      badgeTatsaechlich.textContent = 'Günstiger';
+
+      const est1p = blpRounded * 0.01 * estFactor * 12;
+      const estWege = blpRounded * 0.0003 * estFactor * distance * 12;
+      const sumPauschalBrutto = est1p + estWege;
+
+      const deckelungAktiv = sumPauschalBrutto > totalCostsEstDeckelung;
+      let bruttoNutzungswert = sumPauschalBrutto;
+
+      if (deckelungAktiv) {
+        bruttoNutzungswert = totalCostsEstDeckelung;
+        pDeckelRow.style.display = 'flex';
+        pDeckelVal.textContent = `-${fmtEur(sumPauschalBrutto - totalCostsEstDeckelung)}`;
+      } else {
+        pDeckelRow.style.display = 'none';
+      }
+
+      // Nach R 4.12 Abs. 1 S. 2 EStR wirkt sich die Entfernungspauschale stets ungekürzt aus
+      const gewinnerhoehungPauschal = Math.max(0, bruttoNutzungswert - pendler);
+      const pEstTax = gewinnerhoehungPauschal * (taxRate / 100);
+
+      // USt unter 1-%-Regel: KEIN E-Auto-Rabatt! Stets voller BLP für 80-%-Pauschale!
+      const ust1pVoll = blpRounded * 0.01 * 12;
+      let ustBmgPauschal = 0;
+      let infoMessages = [];
+      let ustFreiPauschal = 0;
+      const estBasisFuer8924 = deckelungAktiv ? gewinnerhoehungPauschal : est1p;
+
+      if (ustMode === 'schaetzung50') {
+        // 50:50-Auffangschätzung ohne Nachweis (Abschn. 15.23 Abs. 5 Nr. 3 UStAE) trotz ESt-1-%-Regel (> 50 % betrieblich)
+        ustBmgPauschal = vorsteuerbelastetUst * 0.50;
+        ustFreiPauschal = Math.max(0, estBasisFuer8924 - ustBmgPauschal);
+        pUstBmgLabel.textContent = 'USt-pflichtiger Teil (8921, 50:50-Schätzung):';
+        pUstFreiLabel.textContent = 'USt-freier Teil (8924, Rest ohne USt):';
+        const vergleichPrivat = pPrivate < 50 ? pPrivate : 40;
+        const schaetzNachweis = vorsteuerbelastetUst * (vergleichPrivat / 100);
+        const ersparnis3Mon = Math.max(0, (ustBmgPauschal - schaetzNachweis) * 0.19);
+        infoMessages.push(`⚖️ <strong>Auflösung des 50:50-Bruchs (BFH XI R 32/08 &amp; Abschn. 15.23 Abs. 5 Nr. 3 UStAE):</strong> ESt (1-%-Regel, tats. &gt; 50 % betrieblich) und USt werden streng getrennt betrachtet. Ohne Nachweise greift USt-seitig die <strong>50:50-Auffangschätzung</strong> (${fmtEur(ustBmgPauschal)} BMG → <strong>${fmtEur(ustBmgPauschal * 0.19)} USt</strong>), die Finanzämter pragmatisch dulden. <strong>Empfehlung (3-Monats-Aufzeichnung, BMF 18.11.2009):</strong> Mit belegten ${vergleichPrivat} % Privatanteil (${fmtEur(schaetzNachweis)} BMG) lösen Sie den Widerspruch sauber auf und sparen <strong>${fmtEur(ersparnis3Mon)} USt/Jahr</strong>!`);
+      } else if (ustMode === 'var5') {
+        // Variante 5: Freiwillige sachgerechte Schätzung auch ohne Kostendeckelung (BFH XI R 32/08)
+        ustBmgPauschal = vorsteuerbelastetUst * (pPrivate / 100);
+        ustFreiPauschal = Math.max(0, estBasisFuer8924 - ustBmgPauschal);
+        pUstBmgLabel.textContent = `USt-pflichtiger Teil (8921, Var. 5: ${pPrivate} %):`;
+        pUstFreiLabel.textContent = 'USt-freier Teil (8924, Rest ohne USt):';
+        const ust80 = ust1pVoll * 0.80;
+        const diffVar5 = (ust80 - ustBmgPauschal) * 0.19;
+        infoMessages.push(`✅ <strong>Variante 5 aktiv (BFH XI R 32/08):</strong> Dank strenger Trennung von ESt (1-%-Regel) und USt darf anhand einer formlosen <strong>3-Monats-Aufzeichnung (${pPrivate} % privat)</strong> widerspruchsfrei geschätzt werden${diffVar5 > 0 ? ` — Ersparnis gegenüber 80-%-Pauschale: <strong>${fmtEur(diffVar5)} USt/Jahr</strong>` : ''}.`);
+      } else if (deckelungAktiv) {
+        // Systembruch: 80-%-Pauschale entfällt -> sachgerechte Schätzung auf Basis der vorsteuerbelasteten Kosten (inkl. 1/5 § 15a UStG!)
+        ustBmgPauschal = vorsteuerbelastetUst * (pPrivate / 100);
+        // Nach Haufe/SKR 03: Differenz bis zur gedeckelten Netto-Gewinnerhöhung wird ohne USt auf 8924 gebucht
+        ustFreiPauschal = Math.max(0, gewinnerhoehungPauschal - ustBmgPauschal);
+        pUstBmgLabel.textContent = `USt-pflichtiger Teil (8921, Schätzung ${pPrivate} %):`;
+        pUstFreiLabel.textContent = 'USt-freier Teil (8924, Rest ohne USt):';
+        infoMessages.push(`⚠️ <strong>Kostendeckelung &amp; USt-Systembruch (R 4.12 EStR / UStAE 15.23):</strong> Der ESt-Brutto-Nutzungswert wird auf die tatsächlichen Gesamtkosten (${fmtEur(totalCostsEstDeckelung)}) gedeckelt; abzgl. ${fmtEur(pendler)} Entfernungspauschale verbleiben <strong>${fmtEur(gewinnerhoehungPauschal)}</strong> Netto-Gewinnerhöhung (davon <strong>${fmtEur(ustBmgPauschal)}</strong> USt-pflichtig auf 8921 und <strong>${fmtEur(ustFreiPauschal)}</strong> USt-frei auf 8924). Ohne 3-Monats-Nachweis würde USt-seitig der 50:50-Auffangwert gelten.`);
+      } else {
+        // Standard: 80 % vom VOLLEN 1-%-Wert (Wege unterliegen nicht der USt; E-Auto-Rabatt gilt NICHT in der USt!)
+        ustBmgPauschal = ust1pVoll * 0.80;
+        ustFreiPauschal = Math.max(0, est1p - ustBmgPauschal);
+        pUstBmgLabel.textContent = antrieb === 'verbrenner'
+          ? 'USt-pflichtiger Teil (8921, 80 % von 1 %):'
+          : 'USt-pflichtiger Teil (8921, 80 % voller BLP!):';
+        pUstFreiLabel.textContent = antrieb === 'verbrenner'
+          ? 'USt-freier Teil (8924, 20 %-Abschlag):'
+          : 'USt-freier Teil (8924, ESt-Differenz):';
+
+        if (antrieb !== 'verbrenner') {
+          infoMessages.push(`⚡ <strong>E-Auto-/Hybrid-Systembruch in der USt:</strong> Ertragsteuerlich gilt ${rateLabel1p} (${fmtEur(est1p)}), aber die Umsatzsteuer gewährt <strong>keine</strong> Förderung → 80 % vom vollen 1-%-BLP = <strong>${fmtEur(ustBmgPauschal)}</strong> (bzw. volle 1/5-AfA in der Schätzung)!`);
+        }
+
+        const schaetzUst = vorsteuerbelastetUst * (pPrivate / 100);
+        if (schaetzUst < ustBmgPauschal) {
+          const ustErsparnis = (ustBmgPauschal - schaetzUst) * 0.19;
+          infoMessages.push(`💡 <strong>Praxis-Tipp (Variante 5, BFH XI R 32/08):</strong> Auch ohne Kostendeckelung dürfen Sie oben auf „Variante 5“ umschalten und mit einer 3-Monats-Aufzeichnung (${fmtEur(schaetzUst)} BMG statt ${fmtEur(ustBmgPauschal)}) <strong>${fmtEur(ustErsparnis)} USt/Jahr</strong> sparen.`);
+        }
+      }
+
+      if (nutzungsjahr === '1-5' && nettoAk > 0) {
+        infoMessages.push(`📌 <strong>6 J. EStG vs. 5 J. § 15a UStG:</strong> ESt-AfA = ${fmtEur(afaEstFull)} (1/6), USt-Verteilung = ${fmtEur(afaUst)} (1/5 in Jahren 1–5).`);
+      } else if (nutzungsjahr === '6' && nettoAk > 0) {
+        infoMessages.push(`📌 <strong>Jahr-6-Effekt:</strong> ESt-AfA läuft noch (${fmtEur(afaEstFull)}), aber der 5-jährige §-15a-UStG-Zeitraum ist abgelaufen (USt-AfA = 0,00 €).`);
+      }
+
+      if (infoMessages.length > 0) {
+        systemBreakInfo.style.display = 'block';
+        systemBreakInfo.innerHTML = infoMessages.join('<br>');
+      } else {
+        systemBreakInfo.style.display = 'none';
+      }
+
+      const ustZahllastPauschal = ustBmgPauschal * 0.19;
+      const gesamtPauschal = pEstTax + ustZahllastPauschal;
+
+      pEst1pLabel.textContent = `Privatnutzung (${rateLabel1p} × 12 Mon.):`;
+      pEstWegeLabel.textContent = `Wege-Zuschlag (${rateLabelWege} × ${distance} km × 12):`;
+      pEst1p.textContent = fmtEur(est1p);
+      pEstWege.textContent = fmtEur(estWege);
+      pEntfernungspauschale.textContent = '-' + fmtEur(pendler);
+      pGewinnerhoehung.textContent = fmtEur(gewinnerhoehungPauschal);
+      pEstSteuer.textContent = fmtEur(pEstTax);
+      pUstBmg.textContent = fmtEur(ustBmgPauschal);
+      pUstFrei.textContent = fmtEur(ustFreiPauschal);
+      pUstZahllast.textContent = fmtEur(ustZahllastPauschal);
+      pGesamtbelastung.textContent = fmtEur(gesamtPauschal);
+
+      // Recommendation comparison
+      if (gesamtPauschal < gesamtTats - 0.005) {
+        cardPauschal.classList.add('recommended');
+        badgePauschal.style.display = 'block';
+        const diff = gesamtTats - gesamtPauschal;
+        savingsAlert.innerHTML = `✅ Die <strong>pauschale 1-%-Regelung</strong> spart <strong>${fmtEur(diff)}</strong> p.a. gegenüber der tatsächlichen Kostenmethode!`;
+        savingsAlert.style.backgroundColor = 'var(--success-light)';
+        savingsAlert.style.borderColor = 'rgba(16, 185, 129, 0.25)';
+        savingsAlert.style.color = '#065f46';
+      } else if (gesamtTats < gesamtPauschal - 0.005) {
+        cardTatsaechlich.classList.add('recommended');
+        badgeTatsaechlich.style.display = 'block';
+        const diff = gesamtPauschal - gesamtTats;
+        savingsAlert.innerHTML = `✅ Die <strong>tatsächliche Kostenmethode (Fahrtenbuch)</strong> spart <strong>${fmtEur(diff)}</strong> p.a. gegenüber der 1-%-Regelung!`;
+        savingsAlert.style.backgroundColor = 'var(--success-light)';
+        savingsAlert.style.borderColor = 'rgba(16, 185, 129, 0.25)';
+        savingsAlert.style.color = '#065f46';
+      } else {
+        savingsAlert.innerHTML = `⚖️ Beide Methoden führen aktuell zur identischen steuerlichen Gesamtbelastung (${fmtEur(gesamtPauschal)} p.a.).`;
+        savingsAlert.style.backgroundColor = 'var(--sky-light)';
+        savingsAlert.style.borderColor = 'rgba(2, 132, 199, 0.2)';
+        savingsAlert.style.color = 'var(--sky)';
+      }
+
+      sendHeight();
+    }
+
+    // Initial load (Dr. Sabine Mayer preset)
+    applyPreset('mayer');
+
+    // Auto-Resize via postMessage + ResizeObserver
+    function sendHeight() {
+      const container = document.querySelector('.widget-container');
+      const rectH = container ? Math.ceil(container.getBoundingClientRect().height + 24) : 0;
+      const height = Math.max(
+        rectH,
+        document.documentElement.scrollHeight || 0,
+        document.body.scrollHeight || 0
+      );
+      window.parent.postMessage({
+        iframeHeight: height,
+        frameHeight: height,
+        height: height,
+        type: 'resize-iframe',
+        src: window.location.pathname
+      }, '*');
+    }
+    window.addEventListener('load', sendHeight);
+    window.addEventListener('resize', sendHeight);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(sendHeight).observe(document.body);
+    }
+    new MutationObserver(sendHeight).observe(document.body, { attributes: true, childList: true, subtree: true });
+  </script>
+</body>
+</html>

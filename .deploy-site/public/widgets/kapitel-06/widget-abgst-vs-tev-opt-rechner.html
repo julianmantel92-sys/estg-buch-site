@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tarifwahl-Rechner: Abgeltungsteuer vs. Teileinkünfteverfahren (§ 32d Abs. 2 Nr. 3 EStG)</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --slate-900: #0f172a;
+    --slate-700: #334155;
+    --slate-500: #64748b;
+    --border: #e2e8f0;
+    --surface: #f8fafc;
+    --green: #059669;
+    --green-bg: #ecfdf5;
+    --red: #dc2626;
+    --red-bg: #fef2f2;
+    --blue: #2563eb;
+    --blue-bg: #eff6ff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--slate-900); padding: 4px; background: transparent; line-height: 1.5; }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; box-shadow: 0 4px 16px rgba(15,23,42,0.06); overflow: hidden; }
+  .header { background: linear-gradient(135deg, #1e1b4b 0%, #3730a3 100%); color: #fff; padding: 16px 20px; }
+  .header h2 { font-size: 1.05rem; font-weight: 700; }
+  .header p { font-size: 0.82rem; color: #c7d2fe; margin-top: 2px; }
+  .body { padding: 18px 20px; }
+  .formula-card { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+  .formula-label { font-size: 0.74rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 3px; }
+  .formula-body { font-size: 0.94rem; font-weight: 600; color: #1e293b; font-family: 'Cambria Math', 'Times New Roman', serif; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+  .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--slate-700); margin-bottom: 4px; }
+  .field input, .field select { width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 0.9rem; font-family: inherit; }
+  .field input:focus, .field select:focus { outline: none; border-color: var(--primary); }
+  .elig { border-radius: 8px; padding: 9px 13px; font-size: 0.83rem; font-weight: 600; margin-bottom: 14px; }
+  .elig.ok { background: var(--green-bg); border: 1px solid #a7f3d0; color: #065f46; }
+  .elig.no { background: var(--red-bg); border: 1px solid #fecaca; color: #991b1b; }
+  .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .box { border: 1.5px solid var(--border); border-radius: 10px; padding: 14px; background: var(--surface); }
+  .box.win { background: var(--green-bg); border-color: var(--green); }
+  .box.disabled { opacity: 0.55; }
+  .box h3 { font-size: 0.9rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; }
+  .badge-win { background: var(--green); color: #fff; }
+  .badge-std { background: #e2e8f0; color: var(--slate-700); }
+  .row { display: flex; justify-content: space-between; font-size: 0.84rem; padding: 4px 0; border-bottom: 1px dashed #cbd5e1; }
+  .row:last-child { border-bottom: none; font-weight: 700; font-size: 0.92rem; padding-top: 8px; }
+  .verdict { background: var(--blue-bg); border: 1px solid #bfdbfe; border-left: 4px solid var(--blue); border-radius: 8px; padding: 10px 14px; font-size: 0.83rem; color: #1e3a8a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="header">
+    <h2>Tarifwahl-Rechner: Abgeltungsteuer vs. Teileinkünfteverfahren (§ 32d Abs. 2 Nr. 3 EStG)</h2>
+    <p>Antragsberechtigung, 60-%-Werbungskostenabzug (§ 3c Abs. 2 EStG), vertikaler Verlustausgleich &amp; exakter Liquiditätsvergleich</p>
+  </div>
+  <div class="body">
+    <div class="formula-card">
+      <div class="formula-label">Vergleichsformel (ohne Kirchensteuer, inkl. 5,5 % SolZ)</div>
+      <div class="formula-body">AbgSt = max(0; Dividende &minus; PB) &middot; 26,375 % &nbsp;&nbsp;vs.&nbsp;&nbsp; TEV = 0,60 &middot; (Dividende &minus; WK) &middot; s<sub>pers</sub> &middot; 1,055</div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="quote">Beteiligungsquote (%)</label>
+        <input type="number" id="quote" value="40" min="0" max="100" step="1" />
+      </div>
+      <div class="field">
+        <label for="einfluss">Beruflicher Einfluss (lit. b)?</label>
+        <select id="einfluss">
+          <option value="ja" selected>Ja (z. B. Geschäftsführer / Prokurist)</option>
+          <option value="nein">Nein (rein passiver Gesellschafter)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="div">Bruttodividende (&euro;)</label>
+        <input type="number" id="div" value="50000" min="0" step="1000" />
+      </div>
+      <div class="field">
+        <label for="wk">Schuldzinsen / WK (&euro;)</label>
+        <input type="number" id="wk" value="18000" min="0" step="500" />
+      </div>
+      <div class="field">
+        <label for="spers">Grenzsteuersatz ESt (%)</label>
+        <input type="number" id="spers" value="42" min="14" max="45" step="1" />
+      </div>
+      <div class="field">
+        <label for="pb">Freier Sparer-Pauschbetrag (&euro;)</label>
+        <select id="pb">
+          <option value="1000" selected>1.000 &euro; (Einzelveranlagung)</option>
+          <option value="2000">2.000 &euro; (Zusammenveranlagung)</option>
+          <option value="0">0 &euro; (bereits verbraucht)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="elig" id="eligBox"></div>
+
+    <div class="compare-grid">
+      <div class="box" id="boxAbg">
+        <h3>Abgeltungsteuer (§ 32d Abs. 1) <span class="badge" id="badgeAbg"></span></h3>
+        <div class="row"><span>Bruttodividende (100 %)</span><span id="abgDiv"></span></div>
+        <div class="row"><span>Abziehbare Schuldzinsen / WK</span><span>0,00 &euro; (§ 20 Abs. 9)</span></div>
+        <div class="row"><span>Sparer-Pauschbetrag</span><span id="abgPb"></span></div>
+        <div class="row"><span>Bemessungsgrundlage</span><span id="abgBmg"></span></div>
+        <div class="row"><span>Steuer inkl. SolZ (26,375 %)</span><span id="abgTax"></span></div>
+      </div>
+
+      <div class="box" id="boxTev">
+        <h3>TEV-Option (§ 32d Abs. 2 Nr. 3) <span class="badge" id="badgeTev"></span></h3>
+        <div class="row"><span>Steuerpfl. Dividende (60 %, § 3 Nr. 40)</span><span id="tevDiv"></span></div>
+        <div class="row"><span>Abziehbare WK (60 %, § 3c Abs. 2)</span><span id="tevWk"></span></div>
+        <div class="row"><span>Sparer-Pauschbetrag</span><span>0,00 &euro; (entfällt)</span></div>
+        <div class="row"><span>Steuerpflichtige Einkünfte TEV</span><span id="tevBmg"></span></div>
+        <div class="row"><span>Steuer inkl. SolZ (<span id="tevRate"></span>)</span><span id="tevTax"></span></div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdictBox"></div>
+  </div>
+</div>
+
+<script>
+const fmt = v => v.toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+
+function calc() {
+  const quote = Math.max(0, Math.min(100, Number(document.getElementById('quote').value) || 0));
+  const einfluss = document.getElementById('einfluss').value;
+  const div = Math.max(0, Number(document.getElementById('div').value) || 0);
+  const wk = Math.max(0, Number(document.getElementById('wk').value) || 0);
+  const sPers = Math.max(0, Math.min(45, Number(document.getElementById('spers').value) || 0));
+  const pb = Number(document.getElementById('pb').value) || 0;
+
+  const okA = quote >= 25;
+  const okB = quote >= 1 && einfluss === 'ja';
+  const eligible = okA || okB;
+
+  const eligBox = document.getElementById('eligBox');
+  if (eligible) {
+    eligBox.className = 'elig ok';
+    eligBox.innerHTML = '✓ Optionsberechtigt nach § 32d Abs. 2 Nr. 3 EStG (' +
+      (okA && okB ? 'sowohl lit. a ≥ 25 % als auch lit. b ≥ 1 % + berufl. Einfluss erfüllt' : okA ? 'lit. a: Beteiligung ≥ 25 %' : 'lit. b: Beteiligung ≥ 1 % + maßgeblicher beruflicher Einfluss') + ').';
+  } else {
+    eligBox.className = 'elig no';
+    eligBox.innerHTML = '✗ Nicht optionsberechtigt nach § 32d Abs. 2 Nr. 3 EStG (weder ≥ 25 % Beteiligung noch ≥ 1 % mit maßgeblichem beruflichen Einfluss). Es verbleibt bei der Abgeltungsteuer.';
+  }
+
+  // Abgeltungsteuer
+  const pbUsed = Math.min(div, pb);
+  const abgBmg = Math.max(0, div - pbUsed);
+  const abgTax = abgBmg * 0.26375;
+
+  // TEV
+  const tevDiv = div * 0.60;
+  const tevWk = wk * 0.60;
+  const tevBmg = tevDiv - tevWk;
+  const effRate = (sPers / 100) * 1.055;
+  const tevTax = tevBmg * effRate;
+
+  document.getElementById('abgDiv').textContent = fmt(div);
+  document.getElementById('abgPb').textContent = '− ' + fmt(pbUsed);
+  document.getElementById('abgBmg').textContent = fmt(abgBmg);
+  document.getElementById('abgTax').textContent = fmt(abgTax);
+
+  document.getElementById('tevDiv').textContent = fmt(tevDiv);
+  document.getElementById('tevWk').textContent = '− ' + fmt(tevWk);
+  document.getElementById('tevBmg').textContent = fmt(tevBmg);
+  document.getElementById('tevRate').textContent = (effRate * 100).toLocaleString('de-DE', { maximumFractionDigits: 2 }) + ' %';
+  document.getElementById('tevTax').textContent = fmt(tevTax) + (tevTax < 0 ? ' (Erstattung!)' : '');
+
+  const tevWins = eligible && (tevTax < abgTax - 0.005);
+  document.getElementById('boxAbg').className = 'box' + (!tevWins ? ' win' : '');
+  document.getElementById('boxTev').className = 'box' + (tevWins ? ' win' : '') + (!eligible ? ' disabled' : '');
+  document.getElementById('badgeAbg').className = 'badge ' + (!tevWins ? 'badge-win' : 'badge-std');
+  document.getElementById('badgeTev').className = 'badge ' + (tevWins ? 'badge-win' : 'badge-std');
+  document.getElementById('badgeAbg').textContent = !tevWins ? 'Empfohlen' : 'Teurer';
+  document.getElementById('badgeTev').textContent = !eligible ? 'Nicht zulässig' : (tevWins ? 'Empfohlen' : 'Teurer');
+
+  const diff = abgTax - tevTax;
+  if (!eligible) {
+    document.getElementById('verdictBox').innerHTML = '<strong>Hinweis:</strong> Da die Voraussetzungen des § 32d Abs. 2 Nr. 3 EStG nicht erfüllt sind, bleibt es zwingend bei der Abgeltungsteuer von <strong>' + fmt(abgTax) + '</strong>.';
+  } else if (tevWins) {
+    document.getElementById('verdictBox').innerHTML = '<strong>Gestaltungsempfehlung:</strong> Die <strong>TEV-Option (§ 32d Abs. 2 Nr. 3 EStG)</strong> spart <strong>' + fmt(diff) + '</strong> Steuern' +
+      (tevBmg < 0 ? ' (inkl. vertikalem Verlustausgleich des Werbungskostenüberschusses von ' + fmt(tevBmg) + ' mit übrigen Einkünften!)' : '') +
+      '. Antrag spätestens mit der ESt-Erklärung stellen (gilt 5 Jahre bis Widerruf; nach Widerruf kein Neuantrag!).';
+  } else {
+    document.getElementById('verdictBox').innerHTML = '<strong>Gestaltungsempfehlung:</strong> Die <strong>Abgeltungsteuer</strong> ist um <strong>' + fmt(Math.abs(diff)) + '</strong> günstiger — kein Antrag nach § 32d Abs. 2 Nr. 3 EStG stellen.';
+  }
+  sendHeight();
+}
+
+document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', calc));
+
+function sendHeight() {
+  const height = document.documentElement.scrollHeight;
+  window.parent.postMessage({ iframeHeight: height, frameHeight: height, height: height, type: 'resize-iframe', src: window.location.pathname }, '*');
+}
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+if (window.ResizeObserver) new ResizeObserver(sendHeight).observe(document.body);
+calc();
+</script>
+</body>
+</html>
